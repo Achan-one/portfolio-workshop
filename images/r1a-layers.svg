@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 385" role="img" aria-labelledby="t d"><title id="t">R1-A 방어 층</title><desc id="d">요청은 도구 허용 목록, 권한 모드 검증, 거부 규칙, 경로 판정과 사용자 승인, OS 격리, 네트워크 허용 프록시를 차례로 통과한다. 어느 층이든 깨져 있으면 서버가 시작하지 않는다.</desc>
+<style>
+  :root { --bg:#f4f5f6; --box:#ffffff; --line:#8b939c; --fg:#1f2328; --mut:#656d76; --acc:#0b57d0; --accbg:#e6efff; --warn:#b3261e; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#1d2024; --box:#15171a; --line:#7b838c; --fg:#e6e8ea; --mut:#9aa1a9; --acc:#8ab4f8; --accbg:#1e2b44; --warn:#f2b8b5; }
+  }
+  text { font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif; fill: var(--fg); }
+  .bg { fill: var(--bg); }
+  .b  { fill: var(--box); stroke: var(--line); stroke-width: 1.2; }
+  .a  { fill: var(--accbg); stroke: var(--acc); stroke-width: 1.4; }
+  .c  { fill: none; stroke: var(--line); stroke-width: 1.2; stroke-dasharray: 5 4; }
+  .ln { fill: none; stroke: var(--line); stroke-width: 1.4; }
+  .ld { fill: none; stroke: var(--line); stroke-width: 1.4; stroke-dasharray: 5 4; }
+  .la { fill: none; stroke: var(--acc); stroke-width: 1.6; }
+  .mk { fill: var(--line); }
+  .mka { fill: var(--acc); }
+  .m  { fill: var(--mut); }
+  .ac { fill: var(--acc); }
+  .wr { fill: var(--warn); }
+  .lb { paint-order: stroke; stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round; }
+  .bold { font-weight: 700; }
+</style>
+<defs>
+  <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10z" class="mk"/></marker>
+  <marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10z" class="mka"/></marker>
+</defs>
+<rect class="bg" width="640" height="385"/><rect x="18" y="14" width="218" height="42" rx="6" class="b"/><text x="127.0" y="39.9" font-size="14" text-anchor="middle" class="bold">도구 허용 목록</text><text x="256" y="40" font-size="13" text-anchor="start" class="m">열어 둔 도구만 사용, 명령 실행 도구 없음</text><path d="M127,56 L127,68" class="ln" marker-end="url(#ar)"/><rect x="18" y="68" width="218" height="42" rx="6" class="b"/><text x="127.0" y="93.9" font-size="14" text-anchor="middle" class="bold">권한 모드 고정, 검증</text><text x="256" y="94" font-size="13" text-anchor="start" class="m">승인 창을 건너뛰는 모드로 뜨면 즉시 종료</text><path d="M127,110 L127,122" class="ln" marker-end="url(#ar)"/><rect x="18" y="122" width="218" height="42" rx="6" class="b"/><text x="127.0" y="147.9" font-size="14" text-anchor="middle" class="bold">거부 규칙</text><text x="256" y="148" font-size="13" text-anchor="start" class="m">자기 코드, 설정, 키와 토큰의 읽기, 쓰기 거부</text><path d="M127,164 L127,176" class="ln" marker-end="url(#ar)"/><rect x="18" y="176" width="218" height="42" rx="6" class="b"/><text x="127.0" y="201.9" font-size="14" text-anchor="middle" class="bold">경로 판정 + 사용자 승인</text><text x="256" y="202" font-size="13" text-anchor="start" class="m">링크, 대소문자, .. 우회를 서버가 풀어서 판정</text><path d="M127,218 L127,230" class="ln" marker-end="url(#ar)"/><rect x="18" y="230" width="218" height="42" rx="6" class="a"/><text x="127.0" y="255.9" font-size="14" text-anchor="middle" class="bold">OS 격리</text><text x="256" y="256" font-size="13" text-anchor="start" class="m">위 층이 뚫려도 OS가 보호 경로와 네트워크를 차단</text><path d="M127,272 L127,284" class="ln" marker-end="url(#ar)"/><rect x="18" y="284" width="218" height="42" rx="6" class="b"/><text x="127.0" y="309.9" font-size="14" text-anchor="middle" class="bold">네트워크 허용 프록시</text><text x="256" y="310" font-size="13" text-anchor="start" class="m">허용 도메인만 통과, IP 직접 접속은 거부</text><path d="M18,342 L622,342" class="ld"/><text x="320" y="366" font-size="13" text-anchor="middle" class="wr">어느 층이든 깨져 있으면 서버가 시작을 거부한다 (실패하면 닫힘)</text></svg>
