@@ -4,15 +4,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Achan — 백엔드 개발자 포트폴리오</title>
-  <meta name="description" content="동시성, 보안, 서버 권위 설계에 강한 Java·Spring Boot 백엔드 개발자 Achan의 포트폴리오. 6개 프로젝트의 문제 해결과 성과를 소개합니다.">
+  <title>Achan | 백엔드 개발자 포트폴리오</title>
+  <meta name="description" content="Java와 Spring Boot로 서버를 만드는 백엔드 개발자 Achan의 포트폴리오입니다.">
   <meta name="author" content="Achan">
 
-  <meta property="og:title" content="Achan — 백엔드 개발자 포트폴리오">
-  <meta property="og:description" content="동시성, 보안, 서버 권위 설계에 강한 Java·Spring Boot 백엔드 개발자">
+  <meta property="og:title" content="Achan | 백엔드 개발자 포트폴리오">
+  <meta property="og:description" content="Java와 Spring Boot로 서버를 만드는 백엔드 개발자">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
-  <meta name="twitter:card" content="summary">
 
   <link rel="stylesheet" href="css/style.css">
 
@@ -20,16 +19,6 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon.png">
   <link rel="manifest" href="site.webmanifest">
-  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
-
-  <script>
-    // 첫 페인트 전에 저장된 테마를 적용해 깜빡임을 막는다.
-    try {
-      var t = localStorage.getItem('theme');
-      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
-    } catch (e) {}
-  </script>
 
   <script type="application/ld+json">
   {
@@ -38,8 +27,7 @@
     "name": "Achan",
     "jobTitle": "Backend Developer",
     "email": "mailto:bluehero99@gmail.com",
-    "sameAs": ["https://github.com/Achan-one"],
-    "knowsAbout": ["Java", "Kotlin", "Spring Boot", "MySQL", "동시성 제어", "웹 보안"]
+    "sameAs": ["https://github.com/Achan-one"]
   }
   </script>
 </head>
@@ -51,193 +39,115 @@
     <div class="wrap nav-inner">
       <a class="brand" href="#top">Achan</a>
       <ul class="nav-links">
-        <li><a href="#about">소개</a></li>
+        <li><a href="#about">기술</a></li>
         <li><a href="#projects">프로젝트</a></li>
-        <li><a href="#contact">연락</a></li>
+        <li><a href="#contact">연락처</a></li>
       </ul>
-      <button class="theme-toggle" type="button" aria-label="테마 전환" title="테마 전환">
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9c0-.5-.05-1-.14-1.47A6 6 0 0 1 12.47 3.14C12.32 3.05 12.16 3 12 3z"/></svg>
-      </button>
     </div>
   </nav>
 
-  <header class="hero" id="top">
-    <div class="wrap">
-      <p class="eyebrow">Backend Developer</p>
-      <h1>안녕하세요, Achan입니다.</h1>
-      <p class="lead">
-        "동시에 요청이 들어오면 어떻게 되지?", "이 서버를 믿어도 될까?"를 먼저 묻는 백엔드 개발자입니다.
-        Java·Spring Boot로 서버를 만들고, 락과 트랜잭션으로 데이터 정합성을 지키고,
-        인증과 권한 같은 보안을 설계 단계부터 넣는 일에 관심이 많습니다.
-      </p>
-      <p class="cta">
-        <a class="btn btn-primary" href="#projects">프로젝트 보기</a>
-        <a class="btn" href="mailto:bluehero99@gmail.com">메일 보내기</a>
-      </p>
-    </div>
+  <header class="wrap hero" id="top">
+    <h1>백엔드 개발자 Achan</h1>
+    <p>
+      Java와 Spring Boot로 서버를 만듭니다. 요청이 동시에 들어와도 데이터가 어긋나지 않게 하는 것,
+      인증과 권한 같은 보안을 처음부터 챙기는 것에 신경을 씁니다.
+    </p>
+    <p>
+      최근에는 AI 모델을 서버에 붙이는 프로젝트를 여러 개 만들었고, 모델이 틀리거나 오작동해도
+      서버가 안전하게 동작하도록 설계하는 쪽을 주로 다뤘습니다.
+    </p>
   </header>
 
   <section class="wrap section" id="about" aria-labelledby="about-title">
-    <h2 id="about-title">About</h2>
-    <div class="about">
-      <ul class="points">
-        <li><strong>정합성</strong>동시성 문제를 실제 MySQL 통합 테스트로 재현하고, 락 전략을 비교해서 고릅니다.</li>
-        <li><strong>서버 권위</strong>게임 상태와 재화는 서버가 소유하고 검증합니다. 클라이언트는 행동만 보냅니다.</li>
-        <li><strong>AI를 믿지 않는 구조</strong>LLM을 서비스에 붙일 때 승인·격리·차단을 먼저 설계합니다.</li>
-      </ul>
-      <div class="skills">
-        <h3>Tech</h3>
-        <ul class="chips" aria-label="사용 기술">
-          <li>Java</li><li>Kotlin</li><li>Spring Boot</li><li>Spring Security</li><li>JPA</li>
-          <li>MySQL</li><li>Flyway</li><li>Testcontainers</li><li>React</li><li>TypeScript</li>
-          <li>Next.js</li><li>Electron</li><li>Docker</li><li>GitHub Actions</li>
-        </ul>
-      </div>
-    </div>
+    <h2 id="about-title">기술</h2>
+    <dl class="tech">
+      <dt>언어</dt><dd>Java, Kotlin, TypeScript</dd>
+      <dt>백엔드</dt><dd>Spring Boot, Spring Security, Spring Data JPA, Flyway</dd>
+      <dt>데이터베이스</dt><dd>MySQL, SQLite</dd>
+      <dt>프론트엔드</dt><dd>React, Next.js, Electron</dd>
+      <dt>테스트·배포</dt><dd>JUnit, Testcontainers, Docker, GitHub Actions</dd>
+    </dl>
   </section>
 
   <main class="wrap section" id="projects" aria-labelledby="projects-title">
-    <h2 id="projects-title">Projects</h2>
-
-    <div class="filters" role="group" aria-label="프로젝트 필터">
-      <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">전체</button>
-      <button type="button" class="filter" data-filter="ai" aria-pressed="false">AI</button>
-      <button type="button" class="filter" data-filter="web" aria-pressed="false">웹 서비스</button>
-      <button type="button" class="filter" data-filter="desktop" aria-pressed="false">데스크톱·로컬</button>
-    </div>
+    <h2 id="projects-title">프로젝트</h2>
 
     <div class="grid">
 
-      <article class="card" data-tags="web team">
-        <div class="thumb thumb-nekori" aria-hidden="true"><span>네코리</span></div>
+      <article class="card">
+        <div class="thumb">네코리</div>
         <div class="body">
-          <h3>네코리 — 고양이 커뮤니티·입양 서비스</h3>
-          <p class="meta">팀 프로젝트 (4인) · 입양 신청·추천·웹 화면 담당</p>
-          <p class="desc">
-            유기묘 보호자와 입양 희망자를 태그 기반 추천으로 이어 주는 REST API 서버입니다.
-            2025년 구조된 고양이의 입양률이 28.6%에 그친다는 문제에서 출발했습니다.
-          </p>
-          <h4>성과</h4>
-          <ul class="results">
-            <li>필수 기능 7개·필수 API 39개와 카카오 로그인·댓글 좋아요까지 구현, 테스트 212개 전부 통과</li>
-            <li>추천 성능 개선: 점수 계산을 DB 쿼리로 옮겨 500만 마리 기준 <strong>단일 요청 120초 초과 → 1.6~1.9초</strong>, 메모리 부족(500) 해소</li>
-            <li>동시 승인으로 한 고양이에 승인이 2건 생기던 문제를 비관적 락과 고정된 잠금 순서로 해결(데드락 방지)</li>
-          </ul>
-          <ul class="chips small"><li>Spring Boot</li><li>MySQL</li><li>JWT</li><li>React</li></ul>
-          <p class="repo"><a href="https://github.com/Achan-one/NBE13-15-2-team02" target="_blank" rel="noopener">백엔드</a> · <a href="https://github.com/Achan-one/NBE13-15-2-team02-frontend" target="_blank" rel="noopener">프론트엔드</a></p>
+          <h3><button class="open" type="button" data-dialog="d-nekori">네코리</button></h3>
+          <p class="meta">고양이 커뮤니티·입양 서비스 · 팀 프로젝트(4인)</p>
+          <p class="summary">유기묘 보호자와 입양 희망자를 선호 태그 기반 추천으로 연결하는 REST API 서버입니다. 입양 신청과 추천을 맡았습니다.</p>
+          <p class="stack">Spring Boot, MySQL, JWT, React</p>
+          <p class="more">자세히 보기</p>
         </div>
       </article>
 
-      <article class="card" data-tags="ai web">
-        <div class="thumb"><img src="img/cyberpunk.png" alt="CyberPunk 2078 앱 아이콘" width="512" height="512" loading="lazy" decoding="async"></div>
+      <article class="card">
+        <div class="thumb"><img src="img/cyberpunk.png" alt="" width="512" height="512" loading="lazy" decoding="async"></div>
         <div class="body">
-          <h3>CyberPunk 2078 — AI 텍스트 어드벤처</h3>
-          <p class="meta">개인 프로젝트 · GCP 배포</p>
-          <p class="desc">
-            AI가 진행하는 텍스트 어드벤처의 서버입니다. 세션·턴·저장 슬롯을 서버가 모두 보관하고,
-            플레이어에게는 "지금까지의 이야기로 알 수 있는 범위"만 가려서 내려줍니다.
-          </p>
-          <h4>성과</h4>
-          <ul class="results">
-            <li>스포일러 차단: 숨겨진 인물 정보를 읽는 시점에 가려 응답, 해금 기준을 <code>GateRules</code> 한 곳으로 통일</li>
-            <li>원본(TypeScript) 구현의 녹화본 <strong>631개 시나리오</strong>와 요청·응답이 같은지 테스트로 보장하며 서버로 이전</li>
-            <li>이메일 인증 가입, 서버 저장 세션, 크레딧(원장·멱등 처리)과 결제, SSE 다기기 동기화, 벡터 기억(RAG)</li>
-            <li>Docker Compose·Caddy(자동 HTTPS)·GitHub Actions로 단일 VM 배포</li>
-          </ul>
-          <ul class="chips small"><li>Java 25</li><li>Spring Boot 4</li><li>MySQL</li><li>Gemini</li><li>React</li></ul>
-          <p class="repo"><a href="https://github.com/Achan-one/CyberPunk2078BackEnd" target="_blank" rel="noopener">백엔드</a> · <a href="https://github.com/Achan-one/CyberPunk2078FrontEnd" target="_blank" rel="noopener">프론트엔드</a></p>
+          <h3><button class="open" type="button" data-dialog="d-cyberpunk">CyberPunk 2078</button></h3>
+          <p class="meta">텍스트 어드벤처 서버 · 개인 프로젝트</p>
+          <p class="summary">게임 상태를 서버가 보관하고, 플레이어가 알 수 있는 범위만 가려서 내려주는 텍스트 어드벤처 서버입니다.</p>
+          <p class="stack">Spring Boot, MySQL, Gemini, React, Docker</p>
+          <p class="more">자세히 보기</p>
         </div>
       </article>
 
-      <article class="card" data-tags="ai web">
-        <div class="thumb thumb-hotel" aria-hidden="true"><span>Hotel PMS</span></div>
+      <article class="card">
+        <div class="thumb">Hotel PMS</div>
         <div class="body">
-          <h3>Hotel PMS — 객실 자동 배정 엔진</h3>
-          <p class="meta">개인 프로젝트</p>
-          <p class="desc">
-            191실 호텔 프런트 데스크용 PMS 백엔드입니다. 투숙객의 자유 문장 요청을 AI가 객실 태그로 바꾸고,
-            배정은 결정적인 점수 알고리즘이 맡습니다. AI가 실패해도 배정은 계속됩니다.
-          </p>
-          <h4>성과</h4>
-          <ul class="results">
-            <li>객실은 비관적 락, 예약은 낙관적 락으로 보호하고 실제 MySQL(Testcontainers)에서 동시 배정·룸체인지를 검증</li>
-            <li>테스트 <strong>318건</strong>과 AI 평가 하네스 구축: 81개 사례(한·일·영) 기준 태그 추출 <strong>F1 96.4~100%</strong>(5회 측정)</li>
-            <li>불변 원장(Folio)과 멱등 나이트 오딧으로 회계 정합성 확보, 외부 AI에는 이름 등 개인정보를 보내지 않음</li>
-          </ul>
-          <ul class="chips small"><li>Spring Boot 3.3</li><li>MySQL</li><li>Gemini</li><li>React</li><li>TypeScript</li></ul>
-          <p class="repo"><a href="https://github.com/Achan-one/hotel-pms-ai" target="_blank" rel="noopener">백엔드</a> · <a href="https://github.com/Achan-one/hotel-pms-web" target="_blank" rel="noopener">프론트엔드</a></p>
+          <h3><button class="open" type="button" data-dialog="d-hotel">Hotel PMS</button></h3>
+          <p class="meta">호텔 객실 자동 배정 · 개인 프로젝트</p>
+          <p class="summary">191실 호텔의 예약, 객실 배정, 회계를 다루는 백엔드입니다. 투숙객의 요청 메모를 AI가 태그로 바꾸고 배정은 점수 알고리즘이 합니다.</p>
+          <p class="stack">Spring Boot, MySQL, Gemini, React</p>
+          <p class="more">자세히 보기</p>
         </div>
       </article>
 
-      <article class="card" data-tags="ai desktop">
-        <div class="thumb"><img src="img/sulsul.png" alt="SulSul 앱 아이콘" width="512" height="512" loading="lazy" decoding="async"></div>
+      <article class="card">
+        <div class="thumb"><img src="img/sulsul.png" alt="" width="512" height="512" loading="lazy" decoding="async"></div>
         <div class="body">
-          <h3>SulSul — 어르신을 위한 안전한 문서 도우미</h3>
-          <p class="meta">개인 프로젝트</p>
-          <p class="desc">
-            "이 자료로 발표용 PPT 만들어 줘"처럼 말하면 워드·엑셀·파워포인트·한글·PDF 문서를 만들어 주는 앱의 서버입니다.
-            AI가 적대적일 수 있다고 가정하고, 승인·격리·차단으로 가둡니다.
-          </p>
-          <h4>성과</h4>
-          <ul class="results">
-            <li>모델에게 코드를 주지 않고 JSON으로 "무엇을"만 받아, 문서를 그리는 코드는 서버가 실행</li>
-            <li>보장이 깨지면 조용히 넘어가지 않고 서버가 시작을 거부하는 fail-closed 설계</li>
-            <li>PPT 디자인 엔진(디자인 방향 12종, 아이콘 167개, 차트)과 글자 대비·넘침 자동 보정</li>
-            <li>테스트 <strong>1,100개 이상</strong> 통과</li>
-          </ul>
-          <ul class="chips small"><li>Java 25</li><li>Spring Boot 4</li><li>Apache POI</li><li>Electron</li></ul>
+          <h3><button class="open" type="button" data-dialog="d-sulsul">SulSul</button></h3>
+          <p class="meta">문서 작성 도우미 · 개인 프로젝트</p>
+          <p class="summary">말로 시키면 워드, 엑셀, 파워포인트, 한글, PDF 문서를 만들어 주는 앱의 서버입니다. AI가 위험한 동작을 못 하도록 가두는 데 중점을 뒀습니다.</p>
+          <p class="stack">Spring Boot, Apache POI, Electron</p>
+          <p class="more">자세히 보기</p>
         </div>
       </article>
 
-      <article class="card" data-tags="ai desktop">
-        <div class="thumb"><img src="img/r1a.png" alt="R1-A 앱 아이콘" width="512" height="512" loading="lazy" decoding="async"></div>
+      <article class="card">
+        <div class="thumb"><img src="img/r1a.png" alt="" width="512" height="512" loading="lazy" decoding="async"></div>
         <div class="body">
-          <h3>R1-A — AI 비서를 믿지 않는 개인 비서</h3>
-          <p class="meta">개인 프로젝트 · 프로토타입 0.1 · macOS / Windows</p>
-          <p class="desc">
-            메뉴바에서 부르면 답하는 AI 비서 "리아"의 서버와 앱입니다. 기존 도구가 "에이전트가 지시를 따른다"고
-            가정하는 것과 반대로, 비서가 악의적일 수 있다고 보고 만들었습니다.
-          </p>
-          <h4>성과</h4>
-          <ul class="results">
-            <li>소프트웨어 규칙이 뚫려도 운영체제가 한 번 더 막도록 방어를 겹쳐 쌓은 다층 방어 구조</li>
-            <li>파일 읽기·쓰기 등 위험한 동작마다 사용자 승인 흐름을 두고, 영구 삭제 대신 휴지통으로 이동</li>
-            <li>Electron 앱이 서버를 자식 프로세스로 띄우는 데스크톱 배포 구조(macOS·Windows)</li>
-          </ul>
-          <ul class="chips small"><li>Java 25</li><li>Spring Boot 4</li><li>Electron</li></ul>
+          <h3><button class="open" type="button" data-dialog="d-r1a">R1-A</button></h3>
+          <p class="meta">개인 비서 앱 · 개인 프로젝트(프로토타입)</p>
+          <p class="summary">메뉴바에서 부르는 AI 비서의 서버와 앱입니다. 비서가 악의적일 수 있다고 가정하고 승인과 격리로 제한합니다.</p>
+          <p class="stack">Spring Boot, Electron</p>
+          <p class="more">자세히 보기</p>
         </div>
       </article>
 
-
-      <article class="card" data-tags="ai desktop">
-        <div class="thumb thumb-studio" aria-hidden="true"><span>ai-studio</span></div>
+      <article class="card">
+        <div class="thumb">ai-studio</div>
         <div class="body">
-          <h3>ai-studio — 완전 로컬 이미지 생성 스튜디오</h3>
-          <p class="meta">개인 프로젝트</p>
-          <p class="desc">
-            Mac에서 ComfyUI(PyTorch MPS)로 이미지를 만드는 개인용 스튜디오입니다.
-            프롬프트와 결과물이 기기 밖으로 나가지 않고, 모든 서비스는 127.0.0.1에만 바인딩됩니다.
-          </p>
-          <h4>성과</h4>
-          <ul class="results">
-            <li>텍스트→이미지, 이미지→이미지, 마스크 인페인팅(원본 픽셀 보존), LoRA, 갤러리·프리셋 제공</li>
-            <li>작업 큐(진행률·취소·재시도)와 메모리 압박 감지·모델 언로드로 16GB 환경에서 안정 운영</li>
-            <li>API 계약 문서(<code>api-contract.md</code>)를 기준으로 백엔드와 프론트엔드를 분리 개발</li>
-          </ul>
-          <ul class="chips small"><li>Kotlin</li><li>Spring Boot</li><li>SQLite</li><li>Next.js</li></ul>
+          <h3><button class="open" type="button" data-dialog="d-studio">ai-studio</button></h3>
+          <p class="meta">로컬 이미지 생성 스튜디오 · 개인 프로젝트</p>
+          <p class="summary">내 Mac 안에서만 동작하는 이미지 생성 도구입니다. 프롬프트와 결과물이 외부로 나가지 않습니다.</p>
+          <p class="stack">Kotlin, Spring Boot, SQLite, Next.js, ComfyUI</p>
+          <p class="more">자세히 보기</p>
         </div>
       </article>
 
     </div>
-    <p class="empty" hidden>해당하는 프로젝트가 없습니다.</p>
   </main>
 
   <section class="wrap section" id="contact" aria-labelledby="contact-title">
-    <h2 id="contact-title">Contact</h2>
-    <p class="contact-lead">협업이나 채용 제안은 언제든 환영합니다.</p>
+    <h2 id="contact-title">연락처</h2>
     <ul class="contact-list">
-      <li><a href="mailto:bluehero99@gmail.com">bluehero99@gmail.com</a></li>
-      <li><a href="https://github.com/Achan-one" target="_blank" rel="noopener">github.com/Achan-one</a></li>
+      <li>이메일 <a href="mailto:bluehero99@gmail.com">bluehero99@gmail.com</a></li>
+      <li>GitHub <a href="https://github.com/Achan-one" target="_blank" rel="noopener">github.com/Achan-one</a></li>
     </ul>
   </section>
 
@@ -245,65 +155,353 @@
     <p>© <span id="year">2026</span> Achan</p>
   </footer>
 
+  <!-- 상세 창 -->
+
+  <dialog class="detail" id="d-nekori" aria-labelledby="t-nekori">
+    <div class="detail-head">
+      <div>
+        <h2 id="t-nekori">네코리</h2>
+        <p class="meta">고양이 커뮤니티·입양 서비스 · 팀 프로젝트(4인) · 2026.11 ~ 12</p>
+      </div>
+      <button class="close" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="detail-body">
+      <h3>개요</h3>
+      <p>
+        구조된 고양이 중 입양되는 비율이 28.6%(2025년)에 그친다는 문제에서 출발한 서비스입니다.
+        유기묘를 보호 중인 사람과 입양을 원하는 사람을 선호 태그 기반 추천으로 연결하고, 커뮤니티 기능을 함께 제공합니다.
+      </p>
+      <p>
+        <strong>맡은 일</strong>: 입양 신청·승인·거절·완료·취소 흐름, 추천 API, 추천 성능 개선, 공통 코드 초기 구성,
+        <code>ddl-auto</code>를 validate로 전환, GitHub Actions 테스트 워크플로, React 웹 화면.
+      </p>
+
+      <h3>구조</h3>
+<pre class="diagram">클라이언트 (React 웹 화면, Swagger UI)
+  │  JSON, Authorization: Bearer
+  ▼
+Spring Boot API 서버
+  Security Filter (JWT 검증)
+    → Controller → Service → Repository
+  │                              │
+  │ 카카오 로그인(OAuth2)          ▼
+  ▼                         MySQL (테이블 13개)
+카카오</pre>
+      <ul>
+        <li>패키지는 member, auth, tag, cat, post, comment, adoption으로 나누고, 참조는 한 방향으로만 허용했습니다. 다른 패키지의 repository는 주입하지 않습니다.</li>
+        <li>반대 방향으로 알려야 할 때는 도메인 이벤트를 씁니다. 예를 들어 고양이를 삭제하기 전에 <code>cat</code>이 이벤트를 발행하면, <code>adoption</code>이 신청 이력을 확인해 삭제를 막습니다.</li>
+      </ul>
+
+      <h3>문제와 해결</h3>
+      <dl class="qa">
+        <dt>고양이가 늘면 추천이 메모리 부족으로 실패</dt>
+        <dd>
+          10만 마리에서 추천 10건을 동시에 요청하자 1.5~7초가 걸리고 3건이 500 오류가 났습니다.
+          원인은 후보 전체를 엔티티로 불러와 자바에서 점수를 계산하던 것이었습니다.
+          인덱스만 추가, 메모리 색인, OpenSearch와 비교한 뒤 <strong>점수 계산과 정렬을 DB 쿼리로 옮겼습니다.</strong>
+          500만 마리(입양 가능 50만) 기준 1.6~1.9초로 줄었습니다.
+        </dd>
+      </dl>
+      <dl class="qa">
+        <dt>동시에 승인하면 한 고양이에 승인이 2건</dt>
+        <dd>
+          두 요청이 모두 입양 가능 상태를 읽고 통과했습니다.
+          충돌이 드물고 트랜잭션이 짧아 <strong>비관적 락</strong>을 골랐고, 승인·거절·완료·취소 모두 고양이 행을 먼저 잠그도록 순서를 통일해 데드락을 피했습니다.
+        </dd>
+      </dl>
+
+      <h3>결과</h3>
+      <ul>
+        <li>팀 전체: 필수 기능 7개와 필수 API 39개, 카카오 로그인과 댓글 좋아요를 구현했고 테스트 212개가 모두 통과합니다.</li>
+        <li>추천 응답: 500만 마리 기준 단일 요청이 120초 초과에서 1.6~1.9초로 줄었습니다.</li>
+      </ul>
+
+      <p class="links">
+        <a href="https://github.com/Achan-one/NBE13-15-2-team02" target="_blank" rel="noopener">백엔드 저장소</a> ·
+        <a href="https://github.com/Achan-one/NBE13-15-2-team02-frontend" target="_blank" rel="noopener">프론트엔드 저장소</a>
+      </p>
+    </div>
+  </dialog>
+
+  <dialog class="detail" id="d-cyberpunk" aria-labelledby="t-cyberpunk">
+    <div class="detail-head">
+      <div>
+        <h2 id="t-cyberpunk">CyberPunk 2078</h2>
+        <p class="meta">텍스트 어드벤처 서버 · 개인 프로젝트</p>
+      </div>
+      <button class="close" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="detail-body">
+      <h3>개요</h3>
+      <p>
+        AI가 이야기를 진행하는 텍스트 어드벤처의 서버입니다. 원래 브라우저에서 돌던 TypeScript 구현을
+        서버 중심 구조로 옮겼습니다. 세션, 턴, 저장 슬롯을 모두 서버가 보관하고, 브라우저는 플레이어의 행동만 보냅니다.
+      </p>
+
+      <h3>구조</h3>
+<pre class="diagram">브라우저
+  │ HTTPS
+  ▼
+Caddy ─ /api/* ─▶ backend (Spring Boot) ─▶ MySQL
+  │                    ├─▶ Gemini API
+  │                    └─▶ Secret Manager
+  └─ 그 외 ─▶ frontend (nginx, 정적 파일)</pre>
+      <ul>
+        <li>화면과 API를 같은 도메인에서 제공합니다. 로그인이 httpOnly 쿠키이기 때문입니다.</li>
+        <li>Gemini 호출은 <code>GeminiGateway</code> 한 곳으로만 나가고, 테스트에서는 가짜 게이트웨이로 바꿉니다.</li>
+        <li>한 턴은 두 단계입니다. 먼저 서사를 만들고, 그다음 상태를 갱신합니다. 두 번째 단계가 실패하면 재시도하거나 건너뛸 수 있습니다.</li>
+      </ul>
+
+      <h3>문제와 해결</h3>
+      <dl class="qa">
+        <dt>숨겨진 정보가 응답으로 새는 문제</dt>
+        <dd>
+          숨겨진 인물의 이름, 능력치, 배경은 저장은 원문 그대로 하고 <strong>읽어서 내보내는 시점에 가립니다.</strong>
+          공개 여부를 정하는 기준은 <code>GateRules</code> 한 곳에만 두었습니다.
+          프런트 번들에도 비밀이 들어가지 않도록 빌드 후 검사 스크립트를 두었습니다.
+        </dd>
+      </dl>
+      <dl class="qa">
+        <dt>기존 구현과 동작이 달라지지 않게 옮기기</dt>
+        <dd>
+          원본 구현의 요청·응답을 녹화해 두고, 서버가 같은 결과를 내는지 비교하는 골든 테스트를 만들었습니다.
+          시나리오 631건과 프롬프트 입력 108건이 기준입니다.
+        </dd>
+      </dl>
+
+      <h3>그 밖에 구현한 것</h3>
+      <ul>
+        <li>이메일 인증 가입, 서버 저장 세션(토큰은 해시만 DB에 저장), 요청 속도 제한</li>
+        <li>크레딧(원장은 추가만 하고 같은 요청이 와도 한 번만 반영)과 충전·환불 주문</li>
+        <li>SSE로 여러 기기 간 진행 상황 동기화, 게임 단위 벡터 기억</li>
+        <li>Docker Compose, Caddy(자동 HTTPS), GitHub Actions로 단일 VM에 배포</li>
+      </ul>
+
+      <p class="links">
+        <a href="https://github.com/Achan-one/CyberPunk2078BackEnd" target="_blank" rel="noopener">백엔드 저장소</a> ·
+        <a href="https://github.com/Achan-one/CyberPunk2078FrontEnd" target="_blank" rel="noopener">프론트엔드 저장소</a>
+      </p>
+    </div>
+  </dialog>
+
+  <dialog class="detail" id="d-hotel" aria-labelledby="t-hotel">
+    <div class="detail-head">
+      <div>
+        <h2 id="t-hotel">Hotel PMS</h2>
+        <p class="meta">호텔 객실 자동 배정 · 개인 프로젝트</p>
+      </div>
+      <button class="close" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="detail-body">
+      <h3>개요</h3>
+      <p>
+        191실 호텔의 프런트 데스크 업무를 다루는 PMS 백엔드입니다. 예약, 객실 배정, 룸체인지, 체크인·아웃,
+        폴리오(회계 원장), 나이트 오딧, OTA 정산을 포함합니다.
+        투숙객이 적은 요청("어머니 무릎이 안 좋으셔서 엘리베이터 가까운 낮은 층")은 AI가 객실 태그로 바꾸고,
+        실제 배정은 점수 알고리즘이 합니다. AI가 실패해도 배정은 계속됩니다.
+      </p>
+
+      <h3>구조</h3>
+<pre class="diagram">일괄 배정 요청 (예약 50건)
+  1. 입력 검증 (누락, 중복, 초과박)
+  2. 요청 메모 50건을 Gemini에 1회 호출로 전송
+       → 예약별 태그 선호
+  3. 우선순위 큐 (연박 &gt; 제약 수 &gt; 접수순)
+  4. 예약마다 객실 배정
+       Pass 1 (필수): 룸타입, 보존 쿼터, 가용성
+       Pass 2 (선호): 층, 엘리베이터, 코너, 소음, 연박 점수
+  5. 배정 즉시 DB에 저장 → 다음 예약은 갱신된 상태로 판단</pre>
+      <ul>
+        <li>패키지: api, service, domain(프레임워크 비의존 모델), entity, repository(JPA와 인메모리 구현), security, channel(OTA 어댑터)</li>
+        <li>DB 스키마는 Flyway 마이그레이션으로 관리합니다.</li>
+      </ul>
+
+      <h3>문제와 해결</h3>
+      <dl class="qa">
+        <dt>일괄 배정에서 한 방에 예약이 몰림</dt>
+        <dd>
+          배정 결과를 메모리에만 반영하고 DB에는 나중에 저장하자, 다음 예약이 조회할 때 그 방이 아직 비어 있는 것으로 보였습니다.
+          <strong>방을 선점한 즉시 저장</strong>하도록 바꿔 해결했습니다.
+        </dd>
+      </dl>
+      <dl class="qa">
+        <dt>동시 수정에서 나중 저장이 앞선 변경을 덮어씀</dt>
+        <dd>
+          객실은 <code>SELECT ... FOR UPDATE</code>(비관적 락), 예약은 <code>@Version</code>(낙관적 락)으로 나눠 보호합니다.
+          두 방을 잠그는 룸체인지는 방 번호 순서로 잠가 교착을 피하고,
+          (객실, 날짜) 기본키로 같은 날 이중 점유를 DB가 최종적으로 거부합니다.
+        </dd>
+      </dl>
+      <dl class="qa">
+        <dt>외부 AI에 개인정보가 나가는 문제</dt>
+        <dd>PMS 예약 번호와 요구사항만 보내고, 이름과 OTA 예약 ID는 보내지 않습니다.</dd>
+      </dl>
+
+      <h3>결과</h3>
+      <ul>
+        <li>테스트 318건. 동시 배정, 동시 룸체인지는 실제 MySQL(Testcontainers)에서 재현합니다.</li>
+        <li>AI 태그 추출 평가: 한국어·일본어·영어 각 27건, 81건 기준으로 5회 측정해 F1 96.4~100%.</li>
+      </ul>
+
+      <p class="links">
+        <a href="https://github.com/Achan-one/hotel-pms-ai" target="_blank" rel="noopener">백엔드 저장소</a> ·
+        <a href="https://github.com/Achan-one/hotel-pms-web" target="_blank" rel="noopener">프론트엔드 저장소</a>
+      </p>
+    </div>
+  </dialog>
+
+  <dialog class="detail" id="d-sulsul" aria-labelledby="t-sulsul">
+    <div class="detail-head">
+      <div>
+        <h2 id="t-sulsul">SulSul</h2>
+        <p class="meta">문서 작성 도우미 · 개인 프로젝트 · 프로토타입</p>
+      </div>
+      <button class="close" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="detail-body">
+      <h3>개요</h3>
+      <p>
+        부모님 세대가 명령어 없이 "이 자료로 발표용 PPT 만들어 줘"처럼 말하면 문서를 만들어 주는 앱의 서버입니다.
+        워드, 엑셀, 파워포인트, 한글, PDF를 만들고 읽습니다. 사용자는 저장할 폴더만 고릅니다.
+      </p>
+      <p>
+        AI 에이전트는 파일을 읽고 쓸 수 있어서 유용하지만 같은 능력이 위험이 됩니다.
+        그래서 모델이 틀리거나 규칙이 뚫릴 수 있다고 가정하고 만들었습니다.
+      </p>
+
+      <h3>구조</h3>
+<pre class="diagram">SulSul 앱 (Electron)
+  │ HTTP 127.0.0.1 + 토큰 (승인 요청, 응답)
+  ▼
+SulSul 서버 (Spring Boot)
+  승인 판정, 도구 서버(MCP), 문서 엔진, 디자인 엔진, 휴지통
+  │                    │
+  │                    └─ 문서 읽기 전용 JVM (별도 프로세스)
+  ▼
+claude -p (OS 격리: seatbelt / 전용 사용자 + WFP)
+  │ 허용 프록시 (443만)
+  ▼
+허용 목록의 API 서버</pre>
+
+      <h3>설계에서 중점을 둔 것</h3>
+      <ul>
+        <li>모델은 코드를 쓰지 않습니다. JSON으로 "무엇을"만 말하고, 파일을 그리는 코드는 서버에 있습니다.</li>
+        <li>저장 위치는 사람이 정합니다. 문서 도구의 입력에는 폴더가 없고, 승인 창에서 고른 폴더를 서버가 다시 판정합니다.</li>
+        <li>보장이 깨지면 실행하지 않고 서버가 시작을 거부합니다(샌드박스, 도구 목록, 권한 모드가 기대와 다를 때).</li>
+        <li>글자색 대비, 글 넘침, 겹침 같은 모델의 실수를 서버가 계산해서 고치고 결과에 알립니다.</li>
+        <li>PPT 디자인 엔진: 디자인 방향 12종, 아이콘 167개, 차트.</li>
+      </ul>
+
+      <h3>상태</h3>
+      <p>테스트 1,100개 이상이 통과합니다. macOS에서 검증했고, Windows는 검증 중입니다.</p>
+    </div>
+  </dialog>
+
+  <dialog class="detail" id="d-r1a" aria-labelledby="t-r1a">
+    <div class="detail-head">
+      <div>
+        <h2 id="t-r1a">R1-A</h2>
+        <p class="meta">개인 비서 앱 · 개인 프로젝트 · 프로토타입 0.1</p>
+      </div>
+      <button class="close" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="detail-body">
+      <h3>개요</h3>
+      <p>
+        메뉴바에서 부르면 답하는 AI 비서 "리아"의 서버와 앱입니다. 기존 도구 대부분이
+        에이전트가 지시를 따른다고 가정하고 규칙과 확인 창으로 위험을 줄이는 것과 달리,
+        <strong>비서가 악의적일 수 있고 규칙은 우회될 수 있다</strong>고 가정했습니다.
+        SulSul은 이 프로젝트의 설계를 문서 작성용으로 발전시킨 것입니다.
+      </p>
+
+      <h3>구조</h3>
+<pre class="diagram">R1-A 앱 (Electron)         대화, 승인 창
+  │ HTTP 127.0.0.1 + 토큰
+  ▼
+R1-A 서버 (Spring Boot)    승인 판정, 도구 서버(MCP), 휴지통
+  │ 인자, 환경, 계정 분리
+  ▼
+OS 격리 (seatbelt / 전용 사용자 + WFP)
+  claude -p (비서 "리아")
+  │ 허용 프록시 (443만)
+  ▼
+허용 목록의 API 서버</pre>
+
+      <h3>방어 층</h3>
+      <ul>
+        <li>도구 제한: 차단 목록이 아니라 허용 목록으로 열어 둔 도구만 씁니다. 명령 실행 도구는 없습니다.</li>
+        <li>권한 모드를 고정하고 실제 상태를 검증합니다. 승인 창을 건너뛰는 모드로 뜨면 시작 이벤트에서 바로 종료합니다.</li>
+        <li>자신의 코드, 설정, 키와 토큰 같은 민감한 파일은 읽기와 쓰기를 거부합니다.</li>
+        <li>승인 흐름: 서버가 경로를 실제 위치로 풀어서 판정합니다(링크, 대소문자, <code>..</code> 우회 방어). 그다음 사용자가 확인합니다.</li>
+        <li>파일 삭제는 영구 삭제 대신 휴지통으로 옮깁니다.</li>
+      </ul>
+
+      <h3>상태</h3>
+      <p>프로토타입입니다. macOS와 Windows를 지원합니다.</p>
+    </div>
+  </dialog>
+
+  <dialog class="detail" id="d-studio" aria-labelledby="t-studio">
+    <div class="detail-head">
+      <div>
+        <h2 id="t-studio">ai-studio</h2>
+        <p class="meta">로컬 이미지 생성 스튜디오 · 개인 프로젝트</p>
+      </div>
+      <button class="close" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="detail-body">
+      <h3>개요</h3>
+      <p>
+        Mac에서 ComfyUI(PyTorch MPS)로 이미지를 만드는 개인용 도구입니다.
+        프롬프트, 입력 이미지, 결과물이 모두 로컬에 남고, 모든 서비스는 127.0.0.1에만 바인딩됩니다.
+        계정, 결제, 유료 API는 없고 소유자 비밀번호 하나로 API를 보호합니다.
+      </p>
+
+      <h3>구조</h3>
+<pre class="diagram">Next.js 화면 (127.0.0.1:3000)
+  │ HTTP
+  ▼
+Spring Boot (Kotlin) 127.0.0.1:8080
+  작업 큐 (한 번에 한 건, 진행률·취소·재시도)
+  SQLite (기록), data/ (이미지 파일)
+  │
+  ▼
+ComfyUI 127.0.0.1:8188 (PyTorch MPS)</pre>
+      <ul>
+        <li>백엔드와 프론트엔드는 저장소를 나누고, API 계약 문서(<code>api-contract.md</code>)를 기준으로 맞춥니다.</li>
+        <li>GPU나 모델이 없어도 화면을 시험할 수 있게 Mock provider를 두었습니다.</li>
+      </ul>
+
+      <h3>기능</h3>
+      <ul>
+        <li>텍스트에서 이미지, 이미지에서 이미지, 마스크 인페인팅(마스크 밖 원본 픽셀 보존, 경계 부드러움과 편집 강도 조절), LoRA</li>
+        <li>갤러리와 기록, 프리셋</li>
+        <li>메모리 압박 상태를 표시하고 모델을 수동으로 내릴 수 있어 16GB 환경에서 운영할 수 있습니다.</li>
+      </ul>
+    </div>
+  </dialog>
+
   <script>
     (function () {
       var root = document.documentElement;
       root.classList.remove('no-js');
       root.classList.add('js');
 
-      function save(key, value) {
-        try { localStorage.setItem(key, value); } catch (e) { /* 저장 불가 환경은 무시 */ }
-      }
-
-      // 테마 전환: 저장된 값이 없으면 시스템 설정을 따른다.
-      var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
-      document.querySelector('.theme-toggle').addEventListener('click', function () {
-        var current = root.dataset.theme || (systemDark.matches ? 'dark' : 'light');
-        var next = current === 'dark' ? 'light' : 'dark';
-        root.dataset.theme = next;
-        save('theme', next);
-      });
-
-      // 프로젝트 필터
-      var filters = document.querySelectorAll('.filter');
-      var cards = document.querySelectorAll('.card');
-      var empty = document.querySelector('.empty');
-
-      filters.forEach(function (button) {
-        button.addEventListener('click', function () {
-          var tag = button.dataset.filter;
-          filters.forEach(function (b) {
-            var active = b === button;
-            b.classList.toggle('is-active', active);
-            b.setAttribute('aria-pressed', String(active));
-          });
-          var shown = 0;
-          cards.forEach(function (card) {
-            var match = tag === 'all' || card.dataset.tags.split(' ').indexOf(tag) !== -1;
-            card.hidden = !match;
-            if (match) {
-              shown += 1;
-              card.classList.add('in');
-            }
-          });
-          empty.hidden = shown > 0;
+      // 카드를 누르면 상세 창을 연다.
+      document.querySelectorAll('[data-dialog]').forEach(function (trigger) {
+        trigger.addEventListener('click', function () {
+          var dialog = document.getElementById(trigger.dataset.dialog);
+          dialog.showModal();
+          document.body.classList.add('no-scroll');
         });
       });
 
-      // 스크롤 등장 효과
-      if ('IntersectionObserver' in window) {
-        var io = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('in');
-              io.unobserve(entry.target);
-            }
-          });
-        }, { rootMargin: '0px 0px -8% 0px' });
-        cards.forEach(function (card) { io.observe(card); });
-      } else {
-        cards.forEach(function (card) { card.classList.add('in'); });
-      }
+      document.querySelectorAll('dialog.detail').forEach(function (dialog) {
+        dialog.querySelector('.close').addEventListener('click', function () { dialog.close(); });
+        // 바깥(배경)을 누르면 닫는다.
+        dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+        dialog.addEventListener('close', function () { document.body.classList.remove('no-scroll'); });
+      });
 
       document.getElementById('year').textContent = new Date().getFullYear();
     })();
