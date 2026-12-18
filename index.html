@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
 
-  <link rel="stylesheet" href="style.css?v=20261218-23">
+  <link rel="stylesheet" href="style.css?v=20261218-24">
 
   <script type="application/ld+json">
   {
@@ -45,59 +45,53 @@
   </nav>
 
   <header class="wrap hero" id="top">
-    <h1>백엔드 개발자 NEKORY</h1>
-    <p>
-      관광경영학을 전공하고 도쿄 긴자의 호텔에서 1년 반 동안 호텔리어로 일하다가 개발자의 길을 택했습니다.
-      지금은 프로그래머스 데브코스에서 공부하며 Java와 Spring Boot로 서버를 만들고 있습니다.
-    </p>
-    <p>
-      만든 것이 실제로 맞게 동작하는지 테스트와 측정으로 확인하는 편이고,
-      요청이 동시에 들어와도 데이터가 어긋나지 않게 하는 것과 인증, 권한 같은 보안을 처음부터 챙기려고 합니다.
-    </p>
-    <p class="sub">
-      최근에는 AI 모델을 서버에 붙이는 프로젝트를 여러 개 만들었습니다. 모델이 틀리거나 오작동해도
-      서버가 안전하게 동작하는 구조를 주로 다뤘습니다.
-    </p>
-    <p class="hero-links">
-      <a class="btn btn-primary" href="https://github.com/Achan-one" target="_blank" rel="noopener"><svg width="16" height="16" aria-hidden="true"><use href="#i-gh"/></svg>GitHub</a>
-      <a class="btn" href="https://nekory.tistory.com/" target="_blank" rel="noopener"><svg width="16" height="16" aria-hidden="true"><use href="#i-blog"/></svg>개발 블로그</a>
-      <a class="btn" href="mailto:bluehero99@gmail.com"><svg width="16" height="16" aria-hidden="true"><use href="#i-mail"/></svg>이메일</a>
-    </p>
+    <div class="hero-main">
+      <p class="eyebrow">Backend Developer</p>
+      <h1>검증으로 증명하는<br>백엔드 개발자 <span class="accent">NEKORY</span></h1>
+      <p class="hero-lead">
+        도쿄 긴자에서 1년 반 동안 호텔리어로 일하다 개발자가 됐고, 지금은 프로그래머스 데브코스에서 Java와 Spring Boot로 서버를 만듭니다.
+        만든 것은 테스트와 측정으로 확인하고, 동시성과 보안은 처음부터 챙깁니다.
+      </p>
+      <p class="hero-links">
+        <a class="btn btn-primary" href="https://github.com/Achan-one" target="_blank" rel="noopener"><svg width="16" height="16" aria-hidden="true"><use href="#i-gh"/></svg>GitHub</a>
+        <a class="btn" href="https://nekory.tistory.com/" target="_blank" rel="noopener"><svg width="16" height="16" aria-hidden="true"><use href="#i-blog"/></svg>개발 블로그</a>
+        <a class="btn" href="mailto:bluehero99@gmail.com"><svg width="16" height="16" aria-hidden="true"><use href="#i-mail"/></svg>이메일</a>
+      </p>
+    </div>
+    <aside class="proof" aria-label="검증 수치">
+      <p class="proof-title">검증으로 증명하는 개발</p>
+      <dl class="proof-list">
+        <div><dt>96.4~100%</dt><dd>AI 태그 분류 F1 <span>Hotel PMS · 81건 5회 측정</span></dd></div>
+        <div><dt>631건</dt><dd>원본과 시나리오 비교 검증 <span>CyberPunk 2078</span></dd></div>
+        <div><dt>40,000건</dt><dd>리팩터링 전후 무작위 입력 비교 <span>Hotel PMS · 20,000건 × 2</span></dd></div>
+      </dl>
+    </aside>
   </header>
 
   <section class="wrap section" id="approach" aria-labelledby="approach-title">
     <h2 id="approach-title">일하는 방식</h2>
     <div class="principles">
-      <div>
-        <h3>비교하고, 숫자로 확인합니다</h3>
-        <p>
-          Hotel PMS에서 AI가 요청 메모를 태그로 잘 바꾸는지는 한국어, 일본어, 영어 81건짜리 평가 세트를 만들어 5회 측정했습니다(F1 96.4~100%).
-          락도 객실과 예약의 충돌 양상을 비교해서 비관적 락과 낙관적 락을 나눠 썼습니다.
-        </p>
+      <div class="principle">
+        <span class="principle-ico"><svg width="20" height="20" aria-hidden="true"><use href="#s-target"/></svg></span>
+        <h3>정량적 검증</h3>
+        <p>방안을 비교하고 숫자로 고릅니다. AI 태그 추출은 3개 언어 81건 평가 세트로 측정했습니다.</p>
       </div>
-      <div>
-        <h3>실패했을 때를 먼저 정합니다</h3>
-        <p>
-          Hotel PMS는 AI 호출이 실패해도 배정이 계속되고, SulSul과 R1-A는 보호 장치가 하나라도 깨져 있으면 서버가 시작하지 않습니다.
-          CyberPunk의 턴은 두 번째 단계가 실패하면 재시도나 건너뛰기를 고를 수 있습니다.
-        </p>
+      <div class="principle">
+        <span class="principle-ico"><svg width="20" height="20" aria-hidden="true"><use href="#s-shield"/></svg></span>
+        <h3>장애 대응 설계</h3>
+        <p>실패했을 때를 먼저 정합니다. AI가 실패해도 배정은 계속되고, 보호 장치가 깨지면 서버가 시작하지 않습니다.</p>
       </div>
-      <div>
-        <h3>바꾸기 전과 후가 같은지 확인합니다</h3>
-        <p>
-          CyberPunk는 원본 구현의 녹화본 시나리오 631건과 비교하며 서버로 옮겼고, Hotel PMS는 점수 계산을 리팩터링할 때
-          옛 알고리즘 복사본과 무작위 입력 20,000건씩 두 번을 비교했습니다. 동시성 문제는 실제 MySQL에서 재현합니다.
-        </p>
+      <div class="principle">
+        <span class="principle-ico"><svg width="20" height="20" aria-hidden="true"><use href="#s-compare"/></svg></span>
+        <h3>회귀 테스트</h3>
+        <p>바꾸기 전과 후가 같은지 확인합니다. 원본 녹화본과 비교하고, 동시성 문제는 실제 MySQL에서 재현합니다.</p>
       </div>
-      <div>
-        <h3>되는 것과 안 되는 것을 나눠 적습니다</h3>
-        <p>
-          README마다 남은 과제를 적었습니다. Hotel PMS와 CyberPunk는 서버 한 대를 전제로 한다는 점,
-          SulSul은 실제 PowerPoint와 한컴오피스에서의 모양을 확인하지 못했고 Windows 격리는 검증 중이라는 점을 그대로 썼습니다.
-        </p>
+      <div class="principle">
+        <span class="principle-ico"><svg width="20" height="20" aria-hidden="true"><use href="#s-file"/></svg></span>
+        <h3>투명한 기술 문서</h3>
+        <p>되는 것과 안 되는 것을 나눠 적습니다. 서버 한 대 전제, 검증하지 못한 환경까지 README에 남겼습니다.</p>
       </div>
     </div>
-
   </section>
 
   <main class="wrap section" id="projects" aria-labelledby="projects-title">
