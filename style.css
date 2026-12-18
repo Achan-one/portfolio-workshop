@@ -203,7 +203,49 @@ figcaption { margin-top: 6px; color: var(--muted); font-size: .82rem; }
 .feature-grid span { font-size: .86rem; color: var(--muted); line-height: 1.6; }
 
 /* 상세 창 탭: 스크립트가 h3 단위로 패널을 만든다 */
-dialog.detail { margin: 6vh auto auto; } /* 위쪽을 고정해 탭을 바꿔도 아래쪽만 늘고 준다 */
+/* 창 높이를 고정하고, 본문이 남는 높이를 채운다 */
+dialog.detail.tabbed { height: min(84vh, 720px); }
+dialog.detail.tabbed[open] { display: flex; flex-direction: column; overflow: hidden; }
+dialog.detail.tabbed .detail-head { position: static; flex: none; }
+dialog.detail.tabbed .detail-body {
+  flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  display: flex; flex-direction: column; padding-bottom: 26px;
+}
+.tab-panel:not([hidden]) { flex: 1 0 auto; display: flex; flex-direction: column; }
+.tab-panel > .feature-grid, .tab-panel > .points-list, .tab-panel > .stats { flex: 1 0 auto; grid-auto-rows: minmax(min-content, 1fr); }
+.tab-panel .feature-grid li, .tab-panel .points-list li { display: flex; flex-direction: column; justify-content: center; }
+.feature-grid, .points-list { counter-reset: item; }
+.feature-grid li::before, .points-list li::before {
+  counter-increment: item; content: counter(item, decimal-leading-zero);
+  font: 600 .78rem/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--accent); margin-bottom: 8px;
+}
+/* 트러블슈팅: 사례 버튼 + 2×2 칸 */
+.ts-layout { flex: 1 0 auto; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 14px; }
+.ts-list { display: flex; flex-direction: column; gap: 8px; }
+.ts-btn {
+  all: unset; box-sizing: border-box; cursor: pointer; display: flex; gap: 10px; align-items: baseline;
+  padding: 12px 14px; font-size: .88rem; font-weight: 600; line-height: 1.45; color: var(--muted);
+  border: 1px solid var(--line); border-radius: 8px; transition: border-color .15s ease, background-color .15s ease;
+}
+.ts-btn:hover { color: var(--fg); border-color: var(--muted); }
+.ts-btn[aria-selected="true"] { color: var(--fg); background: var(--soft); border-color: var(--accent); }
+.ts-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ts-num { flex: none; font: 600 .76rem/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--accent); }
+.ts-view { display: flex; }
+.ts-card { flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(min-content, 1fr); gap: 10px; }
+.ts-card[hidden] { display: none; }
+.ts-block { padding: 14px 16px; background: var(--soft); border-radius: 8px; }
+.ts-block strong { display: block; margin-bottom: 6px; font-size: .78rem; letter-spacing: .04em; color: var(--accent); }
+.ts-block p { margin: 0; font-size: .9rem; line-height: 1.65; }
+.tab-panel > .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0 0 14px; }
+.tab-panel .stat { display: flex; flex-direction: column; justify-content: center; padding: 18px 22px; background: var(--soft); border: 0; border-radius: 10px; }
+.tab-panel .stat b { font-size: 1.9rem; letter-spacing: -.01em; margin-bottom: 4px; }
+.tab-panel .stat span { font-size: .88rem; }
+.tab-panel > .stats + p { flex: none; margin: 0; color: var(--muted); font-size: .9rem; }
+
+.detail-icon { flex: none; width: 44px; height: 44px; border-radius: 22%; }
+.detail-icon.padded { width: 52px; height: 52px; margin: -4px; border-radius: 0; }
+
 .detail-head.has-tabs { flex-wrap: wrap; padding-bottom: 0; }
 .tabs {
   flex-basis: 100%; display: flex; gap: 2px; margin: 10px -4px 0; overflow-x: auto;
@@ -244,11 +286,24 @@ dialog.detail { margin: 6vh auto auto; } /* 위쪽을 고정해 탭을 바꿔도
 .arch-thumb:hover .arch-zoom { color: var(--fg); border-color: var(--muted); }
 .arch-card:hover { border-color: var(--muted); }
 
-/* 상세설명의 핵심 원칙 한 줄 */
-.motto {
-  margin: 0 0 18px !important; padding: 2px 0 2px 14px; border-left: 3px solid var(--accent);
-  font-size: 1.08rem !important; font-weight: 600; line-height: 1.6;
+/* 상세설명의 설계 원칙 배너: 남는 높이를 채운다 */
+.motto-banner {
+  position: relative; overflow: hidden; flex: 1 1 auto; min-height: 130px; margin: 0 0 16px;
+  display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; padding: 22px 26px;
+  border-radius: 12px; color: #fff;
 }
+.motto-banner::before {
+  content: ""; position: absolute; inset: 0; opacity: .35; pointer-events: none;
+  background-image: linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.motto-banner > * { position: relative; }
+.motto-label { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
+.motto-banner .motto { margin: 0 !important; font-size: 1.35rem !important; font-weight: 700; line-height: 1.45; color: #fff; }
+.theme-cyber  { background: radial-gradient(120% 140% at 100% 0%, #8a1424 0%, #2a070d 55%, #120306 100%); }
+.theme-hotel  { background: radial-gradient(120% 140% at 100% 0%, #2f7fb8 0%, #163d62 55%, #0c2238 100%); }
+.theme-sulsul { background: radial-gradient(120% 140% at 100% 0%, #4b8df0 0%, #1f55c2 55%, #12317a 100%); }
+.theme-r1a    { background: radial-gradient(120% 140% at 100% 0%, #10b981 0%, #0b5a3e 55%, #04241a 100%); }
 
 dialog.lightbox {
   width: min(96vw, 1000px); max-height: 94vh; padding: 0; overflow: auto;
@@ -289,7 +344,14 @@ details.ts dd { margin: 0; }
   .tech { grid-template-columns: 1fr; gap: 0; }
   .tech dd { margin-bottom: 10px; }
 
-  dialog.detail { width: 100%; max-width: 100%; max-height: 92vh; margin: auto 0 0; border: 0; border-top: 1px solid var(--line); border-radius: 14px 14px 0 0; }
+  dialog.detail, dialog.detail.tabbed { width: 100%; max-width: 100%; height: 100%; max-height: 100%; margin: 0; border: 0; border-radius: 0; }
+  .tab-panel .stat b { font-size: 1.4rem; }
+  .tab-panel > .stats { grid-template-columns: 1fr; }
+  .ts-layout { grid-template-columns: 1fr; }
+  .ts-card { grid-template-columns: 1fr; }
+  .motto-banner .motto { font-size: 1.15rem !important; }
+  .motto-banner { padding: 18px 20px; }
+  .tab-panel .stat { padding: 14px 16px; }
   .detail-head, .detail-body { padding-left: 18px; padding-right: 18px; }
   figure { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   figure:not(.arch-card) img { min-width: 560px; }

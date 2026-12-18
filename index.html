@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
 
-  <link rel="stylesheet" href="style.css?v=20261218-3">
+  <link rel="stylesheet" href="style.css?v=20261218-6">
 
   <script type="application/ld+json">
   {
@@ -197,6 +197,7 @@
 
   <dialog class="detail" autofocus id="p-cyberpunk" aria-labelledby="t-cyberpunk">
     <div class="detail-head">
+      <img class="detail-icon" src="images/cyberpunk-icon.png" alt="" width="44" height="44">
       <div>
         <h2 id="t-cyberpunk">CyberPunk 2078</h2>
         <p class="meta">AI 텍스트 어드벤처 서버</p>
@@ -211,7 +212,10 @@
       </dl>
 
       <h3>상세설명</h3>
-      <p class="motto">플레이어는 지금까지의 이야기로 알 수 있는 것만 본다.</p>
+      <div class="motto-banner theme-cyber">
+        <span class="motto-label">설계 원칙</span>
+        <p class="motto">플레이어는 지금까지의 이야기로 알 수 있는 것만 본다.</p>
+      </div>
       <p>
         AI(Gemini)가 이야기를 진행하는 텍스트 어드벤처의 서버입니다. 처음에는 브라우저에서 돌던 구현이라 개발자 도구의 네트워크 탭과 번들 파일에서
         스토리의 비밀이 그대로 보였고, 해금 규칙도 프런트 12개 파일에 흩어져 있었습니다. 그래서 게임 상태를 모두 서버로 옮기고,
@@ -293,6 +297,7 @@
 
   <dialog class="detail" autofocus id="p-hotel" aria-labelledby="t-hotel">
     <div class="detail-head">
+      <img class="detail-icon" src="images/hotel-icon.svg" alt="" width="44" height="44">
       <div>
         <h2 id="t-hotel">Hotel PMS</h2>
         <p class="meta">호텔 객실 자동 배정 엔진</p>
@@ -311,7 +316,10 @@
       </dl>
 
       <h3>상세설명</h3>
-      <p class="motto">AI는 배정하지 않는다.</p>
+      <div class="motto-banner theme-hotel">
+        <span class="motto-label">설계 원칙</span>
+        <p class="motto">AI는 배정하지 않는다.</p>
+      </div>
       <p>
         191실 호텔의 프런트 데스크 업무를 다루는 PMS 백엔드와 운영 화면입니다. 예약 인입부터 객실 배정, 룸체인지, 체크인·아웃, 폴리오, 나이트 오딧, OTA 정산까지 실무 흐름을 다룹니다.
         투숙객이 자유 문장으로 적은 요청("어머니 무릎이 안 좋으셔서 엘리베이터 가까운 낮은 층")은 AI가 객실 태그로 바꾸고, 실제 배정은 점수 알고리즘이 합니다.
@@ -389,6 +397,7 @@
 
   <dialog class="detail" autofocus id="p-sulsul" aria-labelledby="t-sulsul">
     <div class="detail-head">
+      <img class="detail-icon padded" src="images/sulsul-icon.png" alt="" width="44" height="44">
       <div>
         <h2 id="t-sulsul">SulSul</h2>
         <p class="meta">어르신을 위한 문서 작성 도우미</p>
@@ -404,7 +413,10 @@
       </dl>
 
       <h3>상세설명</h3>
-      <p class="motto">모델은 코드를 쓰지 않는다.</p>
+      <div class="motto-banner theme-sulsul">
+        <span class="motto-label">설계 원칙</span>
+        <p class="motto">모델은 코드를 쓰지 않는다.</p>
+      </div>
       <p>
         부모님 세대가 명령어 없이 말로만 워드, 한글, 엑셀, 파워포인트, PDF 문서를 만들고 저장할 폴더만 고르게 돕는 앱입니다.
         메뉴바 앱이 로컬 서버를 띄우고, 서버가 Claude Code를 도우미로 실행합니다.
@@ -482,6 +494,7 @@
 
   <dialog class="detail" autofocus id="p-r1a" aria-labelledby="t-r1a">
     <div class="detail-head">
+      <img class="detail-icon" src="images/r1a-icon.png" alt="" width="44" height="44">
       <div>
         <h2 id="t-r1a">R1-A</h2>
         <p class="meta">AI 비서를 믿지 않는 개인 비서</p>
@@ -497,7 +510,10 @@
       </dl>
 
       <h3>상세설명</h3>
-      <p class="motto">비서는 악의적일 수 있고, 규칙은 우회될 수 있다.</p>
+      <div class="motto-banner theme-r1a">
+        <span class="motto-label">설계 원칙</span>
+        <p class="motto">비서는 악의적일 수 있고, 규칙은 우회될 수 있다.</p>
+      </div>
       <p>
         메뉴바에서 부르면 답하는 AI 비서 "리아"입니다. Electron 앱이 로컬 서버를 띄우고, 서버가 Claude Code를 비서로 실행해 파일 읽기, 쓰기, 삭제, PDF 작업을 시킵니다.
         기존 도구 대부분이 "에이전트가 지시를 따른다"고 가정하는 것과 반대로, 비서가 악의적일 수 있고 규칙은 우회될 수 있다고 가정했습니다.
@@ -635,9 +651,7 @@
           if (!dialog.open) return;
           if (focus) tabs[i].focus();
           tabs[i].scrollIntoView({ block: 'nearest', inline: 'nearest' });
-          // 아래로 내려가 있었다면 새 패널의 시작이 보이게 올린다.
-          var top = panels[i].offsetTop - head.offsetHeight;
-          if (dialog.scrollTop > top) dialog.scrollTop = top;
+          body.scrollTop = 0;
         }
 
         tabs.forEach(function (t, i) {
@@ -654,12 +668,88 @@
 
         // 요약(구분, 기술, 저장소)은 첫 탭의 원칙 한 줄 아래에만 둔다. 다른 탭은 내용이 바로 보이게.
         var facts = body.querySelector(':scope > .facts');
-        var motto = panels[0].querySelector('.motto');
+        var motto = panels[0].querySelector('.motto-banner') || panels[0].querySelector('.motto');
         if (facts) panels[0].insertBefore(facts, motto ? motto.nextSibling : panels[0].firstChild);
 
         head.appendChild(tablist);
         head.classList.add('has-tabs');
         dialog.classList.add('tabbed');
+        // 트러블슈팅: 왼쪽 사례 버튼을 누르면 오른쪽에 문제·원인·해결·결과를 보여 준다.
+        panels.forEach(function (panel) {
+          var cases = panel.querySelectorAll(':scope > details.ts');
+          if (!cases.length) return;
+          var layout = document.createElement('div');
+          layout.className = 'ts-layout';
+          var list = document.createElement('div');
+          list.className = 'ts-list';
+          list.setAttribute('role', 'tablist');
+          list.setAttribute('aria-label', '트러블슈팅 사례');
+          list.setAttribute('aria-orientation', 'vertical');
+          var view = document.createElement('div');
+          view.className = 'ts-view';
+          layout.appendChild(list);
+          layout.appendChild(view);
+          panel.insertBefore(layout, cases[0]);
+
+          var btns = [], cards = [];
+          cases.forEach(function (d, i) {
+            var card = document.createElement('div');
+            card.className = 'ts-card';
+            card.id = dialog.id + '-case-' + i;
+            card.setAttribute('role', 'tabpanel');
+            d.querySelectorAll('dt').forEach(function (dt) {
+              var block = document.createElement('div');
+              block.className = 'ts-block';
+              var label = document.createElement('strong');
+              label.textContent = dt.textContent;
+              var text = document.createElement('p');
+              text.innerHTML = dt.nextElementSibling.innerHTML;
+              block.appendChild(label);
+              block.appendChild(text);
+              card.appendChild(block);
+            });
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'ts-btn';
+            btn.id = dialog.id + '-case-tab-' + i;
+            btn.setAttribute('role', 'tab');
+            btn.setAttribute('aria-controls', card.id);
+            card.setAttribute('aria-labelledby', btn.id);
+            var num = document.createElement('span');
+            num.className = 'ts-num';
+            num.textContent = String(i + 1).padStart(2, '0');
+            var title = document.createElement('span');
+            title.textContent = d.querySelector('summary').textContent;
+            btn.appendChild(num);
+            btn.appendChild(title);
+            list.appendChild(btn);
+            view.appendChild(card);
+            btns.push(btn);
+            cards.push(card);
+            d.remove();
+          });
+
+          function pick(i, focus) {
+            btns.forEach(function (b, j) {
+              var on = i === j;
+              b.setAttribute('aria-selected', String(on));
+              b.tabIndex = on ? 0 : -1;
+              cards[j].hidden = !on;
+            });
+            if (focus) btns[i].focus();
+          }
+          btns.forEach(function (b, i) {
+            b.addEventListener('click', function () { pick(i, false); });
+            b.addEventListener('keydown', function (e) {
+              var j = null;
+              if (e.key === 'ArrowDown' || e.key === 'ArrowRight') j = (i + 1) % btns.length;
+              else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') j = (i - 1 + btns.length) % btns.length;
+              if (j !== null) { e.preventDefault(); pick(j, true); }
+            });
+          });
+          pick(0, false);
+        });
+
         dialog._selectTab = select;
         select(0, false);
       });
@@ -672,6 +762,8 @@
         dialog.showModal();
         if (dialog._selectTab) dialog._selectTab(0, false);
         dialog.scrollTop = 0;
+        var detailBody = dialog.querySelector('.detail-body');
+        if (detailBody) detailBody.scrollTop = 0;
         document.body.classList.add('no-scroll');
         // 주소에 #p-이름을 남겨 두면 링크로 공유할 수 있고, 뒤로 가기로 닫을 수 있다.
         if (fromUser) {
