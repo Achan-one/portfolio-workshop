@@ -63,8 +63,8 @@
       <div>
         <h3>비교하고, 숫자로 확인합니다</h3>
         <p>
-          네코리의 추천 기능은 인덱스만 추가, DB에서 점수 계산, 메모리 색인, OpenSearch 네 가지를 비교하고
-          500만 마리 데이터로 직접 재서 골랐습니다. 동시 승인 문제도 비관적 락, 낙관적 락, 조건부 유니크 인덱스를 비교했습니다.
+          Hotel PMS에서 AI가 요청 메모를 태그로 잘 바꾸는지는 한국어, 일본어, 영어 81건짜리 평가 세트를 만들어 5회 측정했습니다(F1 96.4~100%).
+          락도 객실과 예약의 충돌 양상을 비교해서 비관적 락과 낙관적 락을 나눠 썼습니다.
         </p>
       </div>
       <div>
@@ -92,10 +92,10 @@
 
     <h2 style="margin-top:56px">기술</h2>
     <dl class="tech">
-      <dt>언어</dt><dd>Java, Kotlin, TypeScript</dd>
+      <dt>언어</dt><dd>Java, TypeScript</dd>
       <dt>백엔드</dt><dd>Spring Boot, Spring Security, Spring Data JPA, Flyway</dd>
-      <dt>데이터베이스</dt><dd>MySQL, SQLite</dd>
-      <dt>프론트엔드</dt><dd>React, Next.js, Electron</dd>
+      <dt>데이터베이스</dt><dd>MySQL</dd>
+      <dt>프론트엔드</dt><dd>React, Electron</dd>
       <dt>테스트·배포</dt><dd>JUnit, Testcontainers, Docker, GitHub Actions</dd>
     </dl>
   </section>
@@ -104,17 +104,6 @@
     <h2 id="projects-title">프로젝트</h2>
 
     <div class="grid">
-
-      <article class="card">
-        <div class="thumb"><img src="images/nekori-icon.svg" alt="" width="96" height="96" decoding="async"></div>
-        <div class="body">
-          <h3><button class="open" type="button" data-dialog="p-nekori">네코리</button></h3>
-          <p class="meta">고양이 커뮤니티·입양 서비스 · 팀 프로젝트(4인)</p>
-          <p class="summary">유기묘 보호자와 입양 희망자를 선호 태그 기반 추천으로 연결하는 REST API 서버입니다. 입양 신청과 추천을 맡았습니다.</p>
-          <p class="stack">Spring Boot, MySQL, JWT, React</p>
-          <p class="more">구조와 상세 보기</p>
-        </div>
-      </article>
 
       <article class="card">
         <div class="thumb"><img src="images/cyberpunk-icon.png" alt="" width="96" height="96" decoding="async"></div>
@@ -160,17 +149,6 @@
         </div>
       </article>
 
-      <article class="card">
-        <div class="thumb"><img src="images/studio-icon.svg" alt="" width="96" height="96" decoding="async"></div>
-        <div class="body">
-          <h3><button class="open" type="button" data-dialog="p-studio">ai-studio</button></h3>
-          <p class="meta">로컬 이미지 생성 스튜디오 · 개인 프로젝트</p>
-          <p class="summary">내 Mac 안에서만 동작하는 이미지 생성 도구입니다. 프롬프트와 결과물이 외부로 나가지 않습니다.</p>
-          <p class="stack">Kotlin, Spring Boot, SQLite, Next.js, ComfyUI</p>
-          <p class="more">구조와 상세 보기</p>
-        </div>
-      </article>
-
     </div>
   </main>
 
@@ -187,50 +165,6 @@
   </footer>
 
   <!-- 상세 창 -->
-
-  <dialog class="detail" id="p-nekori" aria-labelledby="t-nekori">
-    <div class="detail-head">
-      <div>
-        <h2 id="t-nekori">네코리</h2>
-        <p class="meta">고양이 커뮤니티·입양 서비스</p>
-      </div>
-      <button class="close" type="button" aria-label="닫기">✕</button>
-    </div>
-    <div class="detail-body">
-      <dl class="facts">
-        <dt>구분</dt><dd>팀 프로젝트(4인), 2026.11.23 ~ 12.08</dd>
-        <dt>맡은 일</dt><dd>입양 신청·승인 흐름, 추천 API와 성능 개선, 테스트 CI, React 웹 화면</dd>
-        <dt>기술</dt><dd>Java, Spring Boot, Spring Security(JWT), JPA, MySQL, React</dd>
-        <dt>저장소</dt><dd><a href="https://github.com/Achan-one/NBE13-15-2-team02" target="_blank" rel="noopener">백엔드</a>, <a href="https://github.com/Achan-one/NBE13-15-2-team02-frontend" target="_blank" rel="noopener">프론트엔드</a></dd>
-      </dl>
-
-      <p class="lead">
-        구조된 고양이 중 입양되는 비율이 28.6%(2025년)라는 점에서 출발해, 보호자와 입양 희망자를 선호 태그 기반 추천으로 연결하는 REST API 서버를 만들었습니다.
-      </p>
-
-      <h3>구조</h3>
-      <figure>
-        <img src="images/nekori-arch.svg" alt="클라이언트가 JWT로 Spring Boot API 서버를 호출하고, 서버 안에서 Security Filter, Controller, Service, Repository를 거쳐 MySQL에 저장하는 구성도" width="640" height="330" loading="lazy" decoding="async">
-      </figure>
-      <figure>
-        <img src="images/nekori-adoption.svg" alt="입양 신청은 REQUESTED에서 APPROVED, COMPLETED, REJECTED, CANCELED로 전이하고, 고양이 상태는 AVAILABLE, RESERVED, ADOPTED로 함께 바뀐다" width="640" height="360" loading="lazy" decoding="async">
-        <figcaption>입양 신청과 고양이 상태는 같은 트랜잭션에서 함께 바뀝니다.</figcaption>
-      </figure>
-
-      <h3>문제와 해결</h3>
-      <dl class="qa">
-        <dt>고양이가 늘면 추천이 메모리 부족으로 실패</dt>
-        <dd>후보 전체를 자바로 불러와 점수를 계산하던 것을 <strong>DB 쿼리로 옮겼습니다.</strong> 인덱스만 추가, 메모리 색인, OpenSearch와 비교해서 골랐고, 500만 마리 기준 120초 초과에서 1.6~1.9초가 됐습니다.</dd>
-      </dl>
-      <dl class="qa">
-        <dt>동시에 승인하면 한 고양이에 승인이 2건</dt>
-        <dd>고양이 행을 먼저 잠그는 <strong>비관적 락</strong>으로 해결했습니다. 잠그는 순서를 통일해 데드락도 피했습니다.</dd>
-      </dl>
-
-      <h3>결과</h3>
-      <p>팀 전체로 필수 API 39개와 카카오 로그인까지 구현했고, 테스트 212개가 모두 통과합니다.</p>
-    </div>
-  </dialog>
 
   <dialog class="detail" id="p-cyberpunk" aria-labelledby="t-cyberpunk">
     <div class="detail-head">
@@ -384,40 +318,6 @@
 
       <h3>남은 과제</h3>
       <p>Windows 실기 검증, 비관리자 계정 지원, 코드 서명과 업데이트 경로가 남아 있습니다.</p>
-    </div>
-  </dialog>
-
-  <dialog class="detail" id="p-studio" aria-labelledby="t-studio">
-    <div class="detail-head">
-      <div>
-        <h2 id="t-studio">ai-studio</h2>
-        <p class="meta">완전 로컬 이미지 생성 스튜디오</p>
-      </div>
-      <button class="close" type="button" aria-label="닫기">✕</button>
-    </div>
-    <div class="detail-body">
-      <dl class="facts">
-        <dt>구분</dt><dd>개인 프로젝트, 2026.12 ~ 진행 중</dd>
-        <dt>기술</dt><dd>Kotlin, Spring Boot, SQLite, ComfyUI(PyTorch MPS), Next.js, TypeScript</dd>
-      </dl>
-
-      <p class="lead">
-        내 Mac에서 ComfyUI로 이미지를 만드는 개인용 도구입니다. 프롬프트와 결과물이 기기 밖으로 나가지 않고, 모든 서비스는 127.0.0.1에만 바인딩됩니다.
-      </p>
-
-      <h3>구조</h3>
-      <figure>
-        <img src="images/studio-arch.svg" alt="Next.js 화면이 Kotlin Spring Boot 백엔드를 호출하고, 백엔드는 작업 큐로 ComfyUI에 이미지 생성을 요청하며, 모든 서비스가 127.0.0.1 안에서만 동작하는 구성도" width="640" height="320" loading="lazy" decoding="async">
-      </figure>
-
-      <h3>핵심 설계</h3>
-      <p>
-        16GB 환경에서 메모리를 다루는 데 신경 썼습니다. 생성은 한 번에 한 건씩 큐로 처리하고, 모델은 5분간 쓰지 않으면 내립니다.
-        메모리 부족으로 실패하면 기록을 남기고 더 작은 설정으로 다시 시도할 수 있습니다.
-      </p>
-
-      <h3>남은 과제</h3>
-      <p>비디오 생성 워크플로와 Tauri 기반 macOS 앱 패키징이 남아 있습니다.</p>
     </div>
   </dialog>
 
