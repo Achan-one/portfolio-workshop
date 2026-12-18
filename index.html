@@ -15,7 +15,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Orbitron:wght@800;900&display=swap">
-  <link rel="stylesheet" href="style.css?v=20261219-13">
+  <link rel="stylesheet" href="style.css?v=20261219-14">
 
   <script type="application/ld+json">
   {
@@ -1585,14 +1585,14 @@ validate가 기동을 막습니다.
         window.getLang = function () { return cur; };
         // 지구본 버튼: 누르면 아래로 펼쳐지고, 고르거나 바깥을 누르거나 Esc를 누르면 닫힌다
         var menu = document.querySelector('.lang-menu'), mbtn = menu && menu.querySelector('.lang-btn');
-        function openMenu(on) { if (!menu) return; menu.classList.toggle('open', on); mbtn.setAttribute('aria-expanded', String(on)); }
+        function openMenu(on) { if (!menu) return; menu.classList.toggle('is-open', on); mbtn.setAttribute('aria-expanded', String(on)); }
         if (menu) {
-          mbtn.addEventListener('click', function (e) { e.stopPropagation(); openMenu(!menu.classList.contains('open')); });
+          mbtn.addEventListener('click', function (e) { e.stopPropagation(); openMenu(!menu.classList.contains('is-open')); });
           menu.querySelectorAll('[data-lang]').forEach(function (b) {
             b.addEventListener('click', function () { setLang(b.dataset.lang, true); openMenu(false); mbtn.focus(); });
           });
           document.addEventListener('click', function (e) { if (!menu.contains(e.target)) openMenu(false); });
-          document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('open')) { openMenu(false); mbtn.focus(); } });
+          document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('is-open')) { openMenu(false); mbtn.focus(); } });
         }
         var q = (location.search.match(/[?&]lang=(ko|en|ja)/) || [])[1], saved = null;
         try { saved = localStorage.getItem('lang'); } catch (e) {}

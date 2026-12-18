@@ -826,20 +826,20 @@ details.ts dd { margin: 0; }
 .detail-body .cpx ul { padding: 0; }
 .lang-menu { position: relative; margin-left: 22px; }
 .lang-btn { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; padding: 6px 0; font-size: .92rem; line-height: 1; color: var(--muted); transition: color .2s; }
-.lang-btn:hover, .lang-menu.open .lang-btn { color: var(--fg); }
+.lang-btn:hover, .lang-menu.is-open .lang-btn { color: var(--fg); }
 .lang-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .lang-btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .lang-globe { transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
-.lang-menu.open .lang-globe { transform: rotate(180deg); }
+.lang-menu.is-open .lang-globe { transform: rotate(180deg); }
 .lang-caret { width: 12px !important; height: 12px !important; transition: transform .3s ease; }
-.lang-menu.open .lang-caret { transform: rotate(180deg); }
+.lang-menu.is-open .lang-caret { transform: rotate(180deg); }
 .lang-list {
   position: absolute; right: 0; top: calc(100% + 8px); z-index: 60; min-width: 150px; margin: 0; padding: 6px; list-style: none;
   border: 1px solid var(--line); border-radius: 10px; background: var(--bg); box-shadow: 0 14px 34px rgba(0, 0, 0, .35);
   opacity: 0; visibility: hidden; transform: translateY(-6px) scale(.97); transform-origin: top right;
   transition: opacity .22s ease, transform .22s cubic-bezier(.2, .8, .2, 1), visibility 0s linear .22s;
 }
-.lang-menu.open .lang-list { opacity: 1; visibility: visible; transform: none; transition: opacity .22s ease, transform .22s cubic-bezier(.2, .8, .2, 1); }
+.lang-menu.is-open .lang-list { opacity: 1; visibility: visible; transform: none; transition: opacity .22s ease, transform .22s cubic-bezier(.2, .8, .2, 1); }
 .lang-list button { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border-radius: 7px; font: 500 .86rem/1.2 inherit; color: var(--muted); }
 .lang-list button b { width: 22px; font-size: .7rem; font-weight: 700; letter-spacing: .06em; color: var(--accent); }
 .lang-list button:hover, .lang-list button:focus-visible { background: var(--accent-soft); color: var(--fg); outline: none; }
