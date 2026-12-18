@@ -1081,5 +1081,5 @@ html[lang="ja"] *, html[lang="ja"] *::before, html[lang="ja"] *::after { word-br
 @keyframes lv-s-press { 0%, 41.25% { transform: none; } 42.08% { transform: scale(.92); } 43.33%, 100% { transform: none; } }
 @keyframes lv-s-press2 { 0%, 58.75% { transform: none; } 59.58% { transform: scale(.94); } 60.83%, 100% { transform: none; } }
 @keyframes lv-dots { 0%, 20% { opacity: .2; } 50% { opacity: 1; } 100% { opacity: .2; } }
-.lang-note { margin: 4px 4px 0; padding: 8px 6px 2px; border-top: 1px solid var(--line); font-size: .74rem; line-height: 1.45; color: var(--muted); word-break: keep-all; }
+.lang-note { margin: 4px 4px 0; padding: 8px 6px 2px; border-top: 1px solid var(--line); font-size: .74rem; line-height: 1.45; color: var(--muted); white-space: nowrap; }
 .detail-body .lv p { margin: 0; font-size: inherit; }
