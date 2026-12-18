@@ -1,0 +1,13 @@
+{
+  "short_name": "Achan",
+  "name": "Achan — 백엔드 개발자 포트폴리오",
+  "icons": [{
+    "src": "icon.png",
+    "type": "image/png",
+    "sizes": "192x192"
+  }],
+  "start_url": "./",
+  "display": "browser",
+  "background_color": "#fafafa",
+  "theme_color": "#fafafa"
+}
