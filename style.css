@@ -119,6 +119,7 @@ dialog.detail::backdrop { background: rgba(0, 0, 0, .55); }
 .detail-body { padding: 4px 26px 32px; }
 .detail-body h3 { margin: 30px 0 8px; font-size: 1.02rem; }
 .detail-body p { margin: 0 0 10px; font-size: .95rem; }
+.detail-body .lead { margin: 18px 0 0; font-size: 1rem; }
 .detail-body ul { padding-left: 1.2em; font-size: .93rem; }
 .detail-body li { margin-bottom: 6px; }
 
