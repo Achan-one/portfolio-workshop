@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" role="img" aria-labelledby="t d"><title id="t">1ターンの処理の流れ</title><desc id="d">プレイヤーの行動で物語を生成し、続いて状態を更新して原文のまま保存する。応答を作るとき、解放基準に従ってロックされた部分を隠してプレイヤーに渡す。状態更新が失敗したら再試行またはスキップする。</desc>
+<style>
+  :root { --bg:#f4f5f6; --box:#ffffff; --line:#8b939c; --fg:#1f2328; --mut:#656d76; --acc:#0b57d0; --accbg:#e6efff; --warn:#b3261e; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#1d2024; --box:#15171a; --line:#7b838c; --fg:#e6e8ea; --mut:#9aa1a9; --acc:#8ab4f8; --accbg:#1e2b44; --warn:#f2b8b5; }
+  }
+  text { font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif; fill: var(--fg); }
+  .bg { fill: var(--bg); }
+  .b  { fill: var(--box); stroke: var(--line); stroke-width: 1.2; }
+  .a  { fill: var(--accbg); stroke: var(--acc); stroke-width: 1.4; }
+  .c  { fill: none; stroke: var(--line); stroke-width: 1.2; stroke-dasharray: 5 4; }
+  .ln { fill: none; stroke: var(--line); stroke-width: 1.4; }
+  .ld { fill: none; stroke: var(--line); stroke-width: 1.4; stroke-dasharray: 5 4; }
+  .la { fill: none; stroke: var(--acc); stroke-width: 1.6; }
+  .mk { fill: var(--line); }
+  .mka { fill: var(--acc); }
+  .m  { fill: var(--mut); }
+  .ac { fill: var(--acc); }
+  .wr { fill: var(--warn); }
+  .lb { paint-order: stroke; stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round; }
+  .bold { font-weight: 700; }
+</style>
+<defs>
+  <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10z" class="mk"/></marker>
+  <marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10z" class="mka"/></marker>
+</defs>
+<rect class="bg" width="640" height="330"/><text x="18" y="24" font-size="13" text-anchor="start" class="m">保存 (サーバー)</text><rect x="18" y="40" width="110" height="56" rx="6" class="b"/><text x="73.0" y="63.1" font-size="14" text-anchor="middle">プレイヤー</text><text x="73.0" y="82.7" font-size="14" text-anchor="middle">行動</text><rect x="168" y="40" width="130" height="56" rx="6" class="a"/><text x="233.0" y="63.1" font-size="14" text-anchor="middle" class="bold">① 物語の生成</text><text x="233.0" y="82.7" font-size="14" text-anchor="middle" class="m">Gemini</text><rect x="338" y="40" width="130" height="56" rx="6" class="a"/><text x="403.0" y="63.1" font-size="14" text-anchor="middle" class="bold">② 状態の更新</text><text x="403.0" y="82.7" font-size="14" text-anchor="middle" class="m">数値、記憶</text><rect x="508" y="40" width="114" height="56" rx="6" class="b"/><text x="565.0" y="63.1" font-size="14" text-anchor="middle" class="bold">DB保存</text><text x="565.0" y="82.7" font-size="14" text-anchor="middle" class="m">原文のまま</text><path d="M128,68 L168,68" class="ln" marker-end="url(#ar)"/><path d="M298,68 L338,68" class="ln" marker-end="url(#ar)"/><path d="M468,68 L508,68" class="ln" marker-end="url(#ar)"/><rect x="310" y="138" width="186" height="44" rx="6" class="b"/><text x="403.0" y="164.55" font-size="13" text-anchor="middle">失敗したら再試行 / スキップ</text><path d="M403,96 L403,138" class="ld" marker-end="url(#ar)"/><path d="M18,212 L622,212" class="ld"/><text x="18" y="236" font-size="13" text-anchor="start" class="m">応答 (読み出し時)</text><rect x="508" y="252" width="114" height="56" rx="6" class="b"/><text x="565.0" y="275.09999999999997" font-size="14" text-anchor="middle">DBから</text><text x="565.0" y="294.7" font-size="14" text-anchor="middle">読み出し</text><rect x="248" y="252" width="212" height="56" rx="6" class="a"/><text x="354.0" y="275.09999999999997" font-size="14" text-anchor="middle" class="bold">ビュー組み立て</text><text x="354.0" y="294.7" font-size="14" text-anchor="middle" class="m">GateRulesでロック部分を置換</text><rect x="18" y="252" width="190" height="56" rx="6" class="b"/><text x="113.0" y="275.09999999999997" font-size="14" text-anchor="middle" class="bold">プレイヤー</text><text x="113.0" y="294.7" font-size="14" text-anchor="middle" class="m">知りうる範囲だけ</text><path d="M508,280 L460,280" class="ln" marker-end="url(#ar)"/><path d="M248,280 L208,280" class="ln" marker-end="url(#ar)"/></svg>

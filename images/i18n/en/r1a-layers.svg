@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 385" role="img" aria-labelledby="t d"><title id="t">R1-A defense layers</title><desc id="d">Requests pass in turn through the tool allow-list, permission-mode check, deny rules, path checks with user approval, OS isolation, and the network allow-list proxy. If any layer is broken, the server won't start.</desc>
+<style>
+  :root { --bg:#f4f5f6; --box:#ffffff; --line:#8b939c; --fg:#1f2328; --mut:#656d76; --acc:#0b57d0; --accbg:#e6efff; --warn:#b3261e; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#1d2024; --box:#15171a; --line:#7b838c; --fg:#e6e8ea; --mut:#9aa1a9; --acc:#8ab4f8; --accbg:#1e2b44; --warn:#f2b8b5; }
+  }
+  text { font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif; fill: var(--fg); }
+  .bg { fill: var(--bg); }
+  .b  { fill: var(--box); stroke: var(--line); stroke-width: 1.2; }
+  .a  { fill: var(--accbg); stroke: var(--acc); stroke-width: 1.4; }
+  .c  { fill: none; stroke: var(--line); stroke-width: 1.2; stroke-dasharray: 5 4; }
+  .ln { fill: none; stroke: var(--line); stroke-width: 1.4; }
+  .ld { fill: none; stroke: var(--line); stroke-width: 1.4; stroke-dasharray: 5 4; }
+  .la { fill: none; stroke: var(--acc); stroke-width: 1.6; }
+  .mk { fill: var(--line); }
+  .mka { fill: var(--acc); }
+  .m  { fill: var(--mut); }
+  .ac { fill: var(--acc); }
+  .wr { fill: var(--warn); }
+  .lb { paint-order: stroke; stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round; }
+  .bold { font-weight: 700; }
+</style>
+<defs>
+  <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10z" class="mk"/></marker>
+  <marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10z" class="mka"/></marker>
+</defs>
+<rect class="bg" width="640" height="385"/><rect x="18" y="14" width="218" height="42" rx="6" class="b"/><text x="127.0" y="39.9" font-size="14" text-anchor="middle" class="bold">Tool allow-list</text><text x="256" y="40" font-size="13" text-anchor="start" class="m">Only opened tools; no command-execution tool</text><path d="M127,56 L127,68" class="ln" marker-end="url(#ar)"/><rect x="18" y="68" width="218" height="42" rx="6" class="b"/><text x="127.0" y="93.9" font-size="14" text-anchor="middle" class="bold">Pinned &amp; verified permission mode</text><text x="256" y="94" font-size="13" text-anchor="start" class="m">Exit immediately if launched in an approval-skipping mode</text><path d="M127,110 L127,122" class="ln" marker-end="url(#ar)"/><rect x="18" y="122" width="218" height="42" rx="6" class="b"/><text x="127.0" y="147.9" font-size="14" text-anchor="middle" class="bold">Deny rules</text><text x="256" y="148" font-size="13" text-anchor="start" class="m">Blocks reading/writing its own code, settings, keys, and tokens</text><path d="M127,164 L127,176" class="ln" marker-end="url(#ar)"/><rect x="18" y="176" width="218" height="42" rx="6" class="b"/><text x="127.0" y="201.9" font-size="14" text-anchor="middle" class="bold">Path check + user approval</text><text x="256" y="202" font-size="13" text-anchor="start" class="m">The server resolves links, casing, and .. tricks before judging</text><path d="M127,218 L127,230" class="ln" marker-end="url(#ar)"/><rect x="18" y="230" width="218" height="42" rx="6" class="a"/><text x="127.0" y="255.9" font-size="14" text-anchor="middle" class="bold">OS isolation</text><text x="256" y="256" font-size="13" text-anchor="start" class="m">Even if layers above fail, the OS blocks protected paths and the network</text><path d="M127,272 L127,284" class="ln" marker-end="url(#ar)"/><rect x="18" y="284" width="218" height="42" rx="6" class="b"/><text x="127.0" y="309.9" font-size="14" text-anchor="middle" class="bold">Network allow-list proxy</text><text x="256" y="310" font-size="13" text-anchor="start" class="m">Allowed domains only; direct IP access rejected</text><path d="M18,342 L622,342" class="ld"/><text x="320" y="366" font-size="13" text-anchor="middle" class="wr">If any layer is broken, the server refuses to start (fail-closed)</text></svg>
