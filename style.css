@@ -130,6 +130,7 @@ dialog.detail::backdrop { background: rgba(0, 0, 0, .55); }
 .detail-body h3 { margin: 30px 0 8px; font-size: 1.02rem; }
 .detail-body p { margin: 0 0 10px; font-size: .95rem; }
 .detail-body .lead { margin: 18px 0 0; font-size: 1rem; }
+.desc-short { word-break: keep-all; text-wrap: pretty; }
 .detail-body ul { padding-left: 1.2em; font-size: .93rem; }
 .detail-body li { margin-bottom: 6px; }
 
@@ -257,6 +258,21 @@ dialog.detail.tabbed .detail-body {
 .f-qc { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.3; }
 .f-q { fill: var(--accent); font-weight: 700; }
 
+/* 그림은 카드 높이만큼 늘어난 판 위에 둔다 */
+.points-list li.has-fig { align-items: stretch; }
+.points-list li.has-fig .pt-text { align-self: center; }
+.points-list li.has-fig .pt-fig {
+  align-self: stretch; justify-self: stretch; max-width: none; width: 100%; height: 100%; min-height: 0;
+  padding: 6px 10px; box-sizing: border-box; background: var(--bg); border-radius: 8px;
+}
+/* 항목이 2개면 좌우 2열: 위에 큰 그림 판, 아래에 글 */
+.tab-panel > .points-list:has(> li:nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; }
+.tab-panel > .points-list:has(> li:nth-child(2):last-child) > li.has-fig {
+  display: flex; flex-direction: column; gap: 14px; padding: 16px;
+}
+.tab-panel > .points-list:has(> li:nth-child(2):last-child) > li.has-fig .pt-fig { flex: 1 1 0; min-height: 140px; padding: 18px; }
+.tab-panel > .points-list:has(> li:nth-child(2):last-child) > li.has-fig .pt-text { align-self: stretch; flex: none; min-height: 10.5em; }
+
 /* 트러블슈팅: 사례 버튼 + 2×2 칸 */
 .ts-layout { flex: 1 0 auto; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 14px; }
 .ts-list { display: flex; flex-direction: column; gap: 8px; }
@@ -270,11 +286,15 @@ dialog.detail.tabbed .detail-body {
 .ts-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .ts-num { flex: none; font: 600 .76rem/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--accent); }
 .ts-view { display: flex; }
-.ts-card { flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(min-content, 1fr); gap: 10px; }
+.ts-card { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
 .ts-card[hidden] { display: none; }
-.ts-block { padding: 14px 16px; background: var(--soft); border-radius: 8px; }
-.ts-block strong { display: block; margin-bottom: 6px; font-size: .78rem; letter-spacing: .04em; color: var(--accent); }
-.ts-block p { margin: 0; font-size: .9rem; line-height: 1.65; }
+.ts-fig { flex: 1 1 0; min-height: 150px; display: flex; padding: 14px; background: var(--soft); border-radius: 10px; }
+.ts-fig { align-items: center; justify-content: center; }
+.ts-fig .pt-fig { flex: 1; width: 100%; height: 100%; max-width: 520px; max-height: 260px; }
+.ts-rows { flex: none; margin: 0; display: grid; grid-template-columns: 52px minmax(0, 1fr); background: var(--soft); border-radius: 10px; overflow: hidden; }
+.ts-rows dt, .ts-rows dd { margin: 0; padding: 10px 14px; font-size: .9rem; line-height: 1.5; border-top: 1px solid var(--line); }
+.ts-rows dt:first-of-type, .ts-rows dt:first-of-type + dd { border-top: 0; }
+.ts-rows dt { padding-right: 0; font-size: .78rem; font-weight: 700; letter-spacing: .04em; color: var(--accent); align-self: center; }
 .tab-panel > .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0 0 14px; }
 .tab-panel .stat { display: flex; flex-direction: column; justify-content: flex-end; padding: 20px 22px; background: var(--soft); border: 0; border-radius: 10px; }
 .tab-panel .stat .stat-ico { margin-bottom: auto; }
@@ -443,7 +463,13 @@ details.ts dd { margin: 0; }
   .seg-btn { flex: 1; text-align: center; }
   .tab-panel .points-list li.has-fig, .points-list li.has-fig { grid-template-columns: 1fr; gap: 12px; }
   .pt-fig { justify-self: center; }
-  .ts-card { grid-template-columns: 1fr; }
+  .tab-panel > .points-list:has(> li:nth-child(2):last-child) { grid-template-columns: 1fr; grid-auto-rows: auto; }
+  .tab-panel > .points-list:has(> li:nth-child(2):last-child) > li.has-fig .pt-fig { flex: none; height: auto; min-height: 0; }
+  .points-list li.has-fig .pt-fig { height: auto; }
+  .ts-fig { flex: none; min-height: 0; }
+  .ts-rows { grid-template-columns: 40px minmax(0, 1fr); }
+  .ts-rows dt, .ts-rows dd { padding: 9px 10px; font-size: .84rem; }
+  .ts-rows dt { padding-right: 0; font-size: .74rem; }
   .motto-banner .motto { font-size: 1.15rem !important; }
   .motto-banner { padding: 18px 20px; }
   .tab-panel .stat { padding: 14px 16px; }
@@ -452,8 +478,9 @@ details.ts dd { margin: 0; }
   figure { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   figure:not(.arch-card) img { min-width: 560px; }
   .arch-card { overflow: hidden; }
-  .facts { grid-template-columns: 1fr; gap: 0; }
-  .facts dd { margin-bottom: 8px; }
+  .facts { grid-template-columns: 52px minmax(0, 1fr); gap: 6px 10px; padding: 12px 14px; font-size: .84rem; }
+  .facts dt { padding-top: 2px; }
+  .facts .chips li { font-size: .74rem; padding: 0 8px; }
   dialog.lightbox { width: 100%; max-width: 100%; max-height: 100%; border-radius: 0; border-left: 0; border-right: 0; }
   .stat b { font-size: 1.05rem; }
   .lightbox-body::after { content: "좌우로 밀어서 볼 수 있습니다"; display: block; margin-top: 10px; font-size: .8rem; color: var(--muted); position: sticky; left: 0; }

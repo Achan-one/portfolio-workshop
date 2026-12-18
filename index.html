@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
 
-  <link rel="stylesheet" href="style.css?v=20261218-18">
+  <link rel="stylesheet" href="style.css?v=20261218-23">
 
   <script type="application/ld+json">
   {
@@ -283,30 +283,18 @@
       <h3>트러블슈팅</h3>
       <details class="ts">
         <summary>배포 타임아웃으로 약 5분 서비스 중단</summary>
-        <dl>
-          <dt>문제</dt><dd>배포가 워크플로 제한 시간(20분)에 걸려 취소됐고, 컨테이너 교체가 중간에 멈춰 약 5분 동안 접속이 거부됐습니다.</dd>
-          <dt>원인</dt><dd>직전에 디스크(85%)를 확보하려고 빌드 캐시를 전부 지워서, 첫 빌드가 20분을 넘겼습니다.</dd>
-          <dt>해결</dt><dd>멈춘 컨테이너만 수동으로 띄워 복구한 뒤, 제한 시간을 40분으로 늘리고 배포 후 빌드 캐시 자동 정리와 로그 크기 제한을 넣었습니다. 복구 절차는 런북으로 남겼습니다.</dd>
-          <dt>결과</dt><dd>명명 볼륨 덕분에 데이터 손실은 없었고, 디스크 사용률은 55%로 내려갔습니다.</dd>
-        </dl>
+        <div class="ts-fig"><svg class="pt-fig" viewBox="0 0 300 150" role="img" aria-label="빌드 캐시를 전부 지워 배포가 제한 시간을 넘겼고, 이후 캐시를 자동 정리하고 제한 시간을 늘렸다"><path d="M4,74 L296,74" class="f-lnd"/><text x="6" y="12" class="f-m" font-size="9.5" text-anchor="start">사고</text><text x="6" y="88" class="f-m" font-size="9.5" text-anchor="start">수정 후</text><rect x="4" y="22" width="62" height="40" rx="6" class="f-box"/><text x="35.0" y="38.4" class="f-t" font-size="11" text-anchor="middle">디스크</text><text x="35.0" y="53.3" class="f-m" font-size="10" text-anchor="middle">85%</text><path d="M66,42 L78,42" class="f-ln" marker-end="url(#fm)"/><rect x="78" y="22" width="72" height="40" rx="6" class="f-box"/><text x="114.0" y="38.4" class="f-t" font-size="11" text-anchor="middle">캐시</text><text x="114.0" y="53.3" class="f-m" font-size="10" text-anchor="middle">전부 삭제</text><path d="M150,42 L162,42" class="f-ln" marker-end="url(#fm)"/><rect x="162" y="22" width="64" height="40" rx="6" class="f-bad"/><text x="194.0" y="38.4" class="f-t" font-size="11" text-anchor="middle">빌드</text><text x="194.0" y="53.3" class="f-m" font-size="10" text-anchor="middle">20분 초과</text><path d="M226,42 L238,42" class="f-lnb" marker-end="url(#fmb)"/><rect x="238" y="22" width="58" height="40" rx="6" class="f-bad"/><text x="267.0" y="38.4" class="f-t" font-size="11" text-anchor="middle">배포</text><text x="267.0" y="53.3" class="f-m" font-size="10" text-anchor="middle">취소</text><rect x="8" y="98" width="118" height="40" rx="6" class="f-acc"/><text x="67.0" y="114.4" class="f-t" font-size="11" text-anchor="middle">배포 후</text><text x="67.0" y="129.3" class="f-m" font-size="10" text-anchor="middle">캐시 자동 정리</text><path d="M126,118 L148,118" class="f-ln" marker-end="url(#fm)"/><rect x="148" y="98" width="96" height="40" rx="6" class="f-acc"/><text x="196.0" y="121.8" class="f-t" font-size="11" text-anchor="middle">제한 40분</text><circle cx="268" cy="118" r="9" class="f-okc"/><path d="M264,118 l3,3 l5,-6" class="f-mark"/></svg></div>
+        <dl><dt>문제</dt><dd>배포가 20분 제한에 걸려 취소되고, 약 5분 동안 접속이 끊겼습니다.</dd><dt>원인</dt><dd>디스크를 비우려고 빌드 캐시를 전부 지워서 첫 빌드가 길어졌습니다.</dd><dt>해결</dt><dd>제한 시간을 40분으로 늘리고, 배포 후 캐시와 로그를 자동 정리합니다.</dd><dt>결과</dt><dd>데이터 손실 없이 복구했고, 디스크는 85%에서 55%로 내려갔습니다.</dd></dl>
       </details>
       <details class="ts">
         <summary>모바일에서 "생성 중"으로 무한 대기</summary>
-        <dl>
-          <dt>문제</dt><dd>모바일에서 화면이 생성 중으로 멈추고 재시도 버튼도 뜨지 않았는데, 데스크톱에서는 그 턴이 이미 끝나 있었습니다.</dd>
-          <dt>원인</dt><dd>처음 의심한 모델 오류는 0건이었습니다. 프런트 요청에 시간 제한이 없어서, 끊긴 요청이 영원히 기다리며 재시도까지 막고 있었습니다.</dd>
-          <dt>해결</dt><dd>서버는 이미 끝난 단계를 다시 요청하면 409 대신 현재 상태를 돌려주도록 멱등하게 바꿨고, 프런트에는 단계별 시간 제한과 서버 상태 재조회를 넣었습니다.</dd>
-          <dt>결과</dt><dd>끊긴 요청이 있어도 서버 상태를 다시 읽어 이어서 진행합니다.</dd>
-        </dl>
+        <div class="ts-fig"><svg class="pt-fig" viewBox="0 0 300 150" role="img" aria-label="시간 제한이 없어 끊긴 요청이 영원히 기다렸고, 시간 제한과 서버 상태 재조회로 이어서 진행하게 했다"><path d="M4,74 L296,74" class="f-lnd"/><text x="6" y="12" class="f-m" font-size="9.5" text-anchor="start">사고</text><text x="6" y="88" class="f-m" font-size="9.5" text-anchor="start">수정 후</text><rect x="8" y="22" width="60" height="40" rx="6" class="f-box"/><text x="38.0" y="45.9" class="f-t" font-size="11" text-anchor="middle">모바일</text><path d="M68,42 L120,42" class="f-lnb" marker-end="url(#fmb)"/><text x="94" y="34" class="f-m" font-size="9.5" text-anchor="middle">요청 끊김</text><circle cx="132" cy="42" r="9" class="f-noc"/><path d="M128.5,38.5 l7,7 M135.5,38.5 l-7,7" class="f-mark"/><rect x="150" y="22" width="146" height="40" rx="6" class="f-bad"/><text x="223.0" y="45.9" class="f-t" font-size="11" text-anchor="middle">응답 없이 무한 대기</text><rect x="8" y="98" width="60" height="40" rx="6" class="f-box"/><text x="38.0" y="121.8" class="f-t" font-size="11" text-anchor="middle">모바일</text><path d="M68,118 L92,118" class="f-ln" marker-end="url(#fm)"/><rect x="92" y="98" width="76" height="40" rx="6" class="f-acc"/><text x="130.0" y="114.4" class="f-t" font-size="11" text-anchor="middle">시간 제한</text><text x="130.0" y="129.3" class="f-m" font-size="10" text-anchor="middle">60~150초</text><path d="M168,118 L190,118" class="f-ln" marker-end="url(#fm)"/><rect x="190" y="98" width="80" height="40" rx="6" class="f-acc"/><text x="230.0" y="114.4" class="f-t" font-size="11" text-anchor="middle">서버 상태</text><text x="230.0" y="129.3" class="f-m" font-size="10" text-anchor="middle">다시 읽기</text><circle cx="284" cy="118" r="9" class="f-okc"/><path d="M280,118 l3,3 l5,-6" class="f-mark"/></svg></div>
+        <dl><dt>문제</dt><dd>모바일에서만 "생성 중"으로 멈추고, 재시도 버튼도 뜨지 않았습니다.</dd><dt>원인</dt><dd>요청에 시간 제한이 없어서, 끊긴 요청이 끝없이 기다렸습니다.</dd><dt>해결</dt><dd>단계별 시간 제한을 두고, 끝난 단계는 현재 상태를 그대로 돌려줍니다.</dd><dt>결과</dt><dd>요청이 끊겨도 서버 상태를 다시 읽어 이어서 진행합니다.</dd></dl>
       </details>
       <details class="ts">
         <summary>보호 이미지의 실제 주소가 화면에 노출</summary>
-        <dl>
-          <dt>문제</dt><dd>갤러리 상세의 파일 경로 칸에 보호 이미지의 실제 요청 주소가 글자로 보였습니다.</dd>
-          <dt>원인</dt><dd>화면이 이미지 요청 주소를 표시용 글자로도 함께 쓰고 있었고, 이 경로는 누출 시험 대상이 아니었습니다.</dd>
-          <dt>해결</dt><dd>서버가 표시용 이름을 따로 내려주도록 바꿨습니다.</dd>
-          <dt>결과</dt><dd>"값 칸과 표시 칸을 섞지 않는다"를 규칙으로 남겼습니다.</dd>
-        </dl>
+        <div class="ts-fig"><svg class="pt-fig" viewBox="0 0 300 150" role="img" aria-label="요청 주소를 화면 표시에도 써서 노출됐고, 표시용 이름을 따로 내려주게 했다"><path d="M4,74 L296,74" class="f-lnd"/><text x="6" y="12" class="f-m" font-size="9.5" text-anchor="start">사고</text><text x="6" y="88" class="f-m" font-size="9.5" text-anchor="start">수정 후</text><rect x="8" y="26" width="70" height="34" rx="6" class="f-box"/><text x="43.0" y="46.9" class="f-t" font-size="11" text-anchor="middle">요청 주소</text><path d="M78,36 L150,30" class="f-ln" marker-end="url(#fm)"/><path d="M78,50 L150,54" class="f-lnb" marker-end="url(#fmb)"/><rect x="150" y="18" width="80" height="24" rx="6" class="f-box"/><text x="190.0" y="33.9" class="f-t" font-size="11" text-anchor="middle">이미지 로드</text><rect x="150" y="44" width="80" height="24" rx="6" class="f-bad"/><text x="190.0" y="59.9" class="f-t" font-size="11" text-anchor="middle">화면 표시</text><text x="262" y="60" class="f-m" font-size="9.5" text-anchor="middle">주소 노출</text><rect x="8" y="96" width="70" height="24" rx="6" class="f-box"/><text x="43.0" y="111.8" class="f-t" font-size="11" text-anchor="middle">요청 주소</text><rect x="8" y="124" width="70" height="24" rx="6" class="f-acc"/><text x="43.0" y="139.8" class="f-t" font-size="11" text-anchor="middle">표시용 이름</text><path d="M78,108 L150,108" class="f-ln" marker-end="url(#fm)"/><path d="M78,136 L150,136" class="f-ln" marker-end="url(#fm)"/><rect x="150" y="96" width="80" height="24" rx="6" class="f-box"/><text x="190.0" y="111.8" class="f-t" font-size="11" text-anchor="middle">이미지 로드</text><rect x="150" y="124" width="80" height="24" rx="6" class="f-acc"/><text x="190.0" y="139.8" class="f-t" font-size="11" text-anchor="middle">화면 표시</text><circle cx="262" cy="122" r="9" class="f-okc"/><path d="M258,122 l3,3 l5,-6" class="f-mark"/></svg></div>
+        <dl><dt>문제</dt><dd>갤러리의 경로 칸에 보호 이미지의 실제 요청 주소가 보였습니다.</dd><dt>원인</dt><dd>이미지를 불러오는 주소를 화면에 보여 주는 글자로도 함께 썼습니다.</dd><dt>해결</dt><dd>서버가 화면에 보여 줄 이름을 따로 내려줍니다.</dd><dt>결과</dt><dd>"값 칸과 표시 칸을 섞지 않는다"를 규칙으로 남겼습니다.</dd></dl>
       </details>
     </div>
   </dialog>
@@ -336,7 +324,7 @@
         <span class="motto-label">설계 원칙</span>
         <p class="motto">AI는 배정하지 않는다.</p>
       </div>
-      <p class="desc-short">191실 호텔의 예약, 배정, 회계를 다루는 PMS입니다. 투숙객 메모는 AI가 태그로 바꾸고, 배정은 점수 알고리즘이 해서 AI가 실패해도 업무가 멈추지 않습니다.</p>
+      <p class="desc-short">191실 호텔의 예약, 배정, 회계를 다루는 PMS입니다.<br>투숙객 메모는 AI가 태그로 바꾸고 배정은 점수 알고리즘이 해서, AI가 실패해도 업무가 멈추지 않습니다.</p>
 
       <h3>아키텍처</h3>
       <div class="arch-list">
@@ -379,30 +367,18 @@
       <h3>트러블슈팅</h3>
       <details class="ts">
         <summary>저층을 원한 고객이 15층 끝방에 배정됨</summary>
-        <dl>
-          <dt>문제</dt><dd>무릎이 불편해 낮은 층과 엘리베이터 근처를 원한 고객에게 15층 끝방이 배정됐습니다.</dd>
-          <dt>원인</dt><dd>태그 선호가 배정 단계까지 전달되지 않았고, 연박 가중치(1.3배)가 물리적인 제약을 압도했습니다.</dd>
-          <dt>해결</dt><dd>원하는 조건과 상반되는 방(저층 희망인데 10층 이상 등)에는 45점을 감점하고, 1.3배 가중치는 점수가 양수일 때만 적용해 감점이 상쇄되지 않게 했습니다.</dd>
-          <dt>결과</dt><dd>물리적 제약을 원하는 고객이 반대 조건의 방에 배정되지 않습니다.</dd>
-        </dl>
+        <div class="ts-fig"><svg class="pt-fig" viewBox="0 0 300 150" role="img" aria-label="연박 가중치가 물리 제약을 이겨 15층 끝방이 1위가 됐고, 상반 조건 감점으로 바로잡았다"><path d="M4,74 L296,74" class="f-lnd"/><text x="6" y="12" class="f-m" font-size="9.5" text-anchor="start">사고</text><text x="6" y="88" class="f-m" font-size="9.5" text-anchor="start">수정 후</text><rect x="8" y="22" width="84" height="40" rx="6" class="f-box"/><text x="50.0" y="45.9" class="f-t" font-size="11" text-anchor="middle">15층 끝방</text><path d="M92,42 L116,42" class="f-ln" marker-end="url(#fm)"/><rect x="116" y="22" width="80" height="40" rx="6" class="f-ghost"/><text x="156.0" y="45.9" class="f-t" font-size="11" text-anchor="middle">연박 ×1.3</text><path d="M196,42 L220,42" class="f-lnb" marker-end="url(#fmb)"/><rect x="220" y="22" width="76" height="40" rx="6" class="f-bad"/><text x="258.0" y="45.9" class="f-t" font-size="11" text-anchor="middle">1위 배정</text><rect x="8" y="98" width="84" height="40" rx="6" class="f-box"/><text x="50.0" y="121.8" class="f-t" font-size="11" text-anchor="middle">15층 끝방</text><path d="M92,118 L116,118" class="f-ln" marker-end="url(#fm)"/><rect x="116" y="98" width="80" height="40" rx="6" class="f-acc"/><text x="156.0" y="121.8" class="f-t" font-size="11" text-anchor="middle">상반 −45점</text><path d="M196,118 L220,118" class="f-ln" marker-end="url(#fm)"/><rect x="220" y="98" width="76" height="40" rx="6" class="f-acc"/><text x="258.0" y="114.4" class="f-t" font-size="11" text-anchor="middle">3층 EV 옆</text><text x="258.0" y="129.3" class="f-m" font-size="10" text-anchor="middle">1위</text></svg></div>
+        <dl><dt>문제</dt><dd>무릎이 불편해 저층을 원한 고객에게 15층 끝방이 배정됐습니다.</dd><dt>원인</dt><dd>연박 가중치(1.3배)가 저층, 엘리베이터 같은 물리 조건을 이겼습니다.</dd><dt>해결</dt><dd>상반되는 방은 45점을 감점하고, 가중치는 양수 점수에만 곱합니다.</dd><dt>결과</dt><dd>물리 조건을 원하는 고객이 반대 조건의 방에 배정되지 않습니다.</dd></dl>
       </details>
       <details class="ts">
         <summary>일괄 배정에서 모든 예약이 같은 방에 몰림</summary>
-        <dl>
-          <dt>문제</dt><dd>일괄 배정을 돌리면 모든 예약이 같은 1순위 방에 겹쳐 배정됐습니다.</dd>
-          <dt>원인</dt><dd>배정 결과를 메모리에만 반영하고 DB에는 나중에 저장해서, 다음 예약이 조회할 때 그 방이 계속 빈방으로 보였습니다.</dd>
-          <dt>해결</dt><dd>방을 선점한 직후 바로 저장하도록 바꿨습니다.</dd>
-          <dt>결과</dt><dd>이후 예약은 갱신된 상태를 보고 배정됩니다.</dd>
-        </dl>
+        <div class="ts-fig"><svg class="pt-fig" viewBox="0 0 300 150" role="img" aria-label="배정 결과를 나중에 저장해 모든 예약이 같은 방으로 몰렸고, 선점 즉시 저장하게 했다"><path d="M4,74 L296,74" class="f-lnd"/><text x="6" y="12" class="f-m" font-size="9.5" text-anchor="start">사고</text><text x="6" y="88" class="f-m" font-size="9.5" text-anchor="start">수정 후</text><rect x="8" y="22" width="54" height="40" rx="6" class="f-box"/><text x="35.0" y="45.9" class="f-t" font-size="11" text-anchor="middle">예약 1</text><path d="M35,62 L238,44" class="f-ln" marker-end="url(#fm)"/><rect x="70" y="22" width="54" height="40" rx="6" class="f-box"/><text x="97.0" y="45.9" class="f-t" font-size="11" text-anchor="middle">예약 2</text><path d="M97,62 L238,44" class="f-lnb" marker-end="url(#fmb)"/><rect x="132" y="22" width="54" height="40" rx="6" class="f-box"/><text x="159.0" y="45.9" class="f-t" font-size="11" text-anchor="middle">예약 3</text><path d="M159,62 L238,44" class="f-lnb" marker-end="url(#fmb)"/><rect x="204" y="22" width="92" height="40" rx="6" class="f-bad"/><text x="250.0" y="45.9" class="f-t" font-size="11" text-anchor="middle">1201호</text><rect x="8" y="98" width="44" height="40" rx="6" class="f-box"/><text x="30.0" y="121.8" class="f-t" font-size="11" text-anchor="middle">예약 1</text><path d="M52,118 L60,118" class="f-ln" marker-end="url(#fm)"/><rect x="60" y="98" width="40" height="40" rx="6" class="f-acc"/><text x="80.0" y="121.8" class="f-t" font-size="11" text-anchor="middle">1201</text><rect x="106" y="98" width="44" height="40" rx="6" class="f-box"/><text x="128.0" y="121.8" class="f-t" font-size="11" text-anchor="middle">예약 2</text><path d="M150,118 L158,118" class="f-ln" marker-end="url(#fm)"/><rect x="158" y="98" width="40" height="40" rx="6" class="f-acc"/><text x="178.0" y="121.8" class="f-t" font-size="11" text-anchor="middle">1202</text><rect x="204" y="98" width="44" height="40" rx="6" class="f-box"/><text x="226.0" y="121.8" class="f-t" font-size="11" text-anchor="middle">예약 3</text><path d="M248,118 L256,118" class="f-ln" marker-end="url(#fm)"/><rect x="256" y="98" width="40" height="40" rx="6" class="f-acc"/><text x="276.0" y="121.8" class="f-t" font-size="11" text-anchor="middle">1203</text></svg></div>
+        <dl><dt>문제</dt><dd>일괄 배정을 돌리면 모든 예약이 같은 1순위 방에 겹쳤습니다.</dd><dt>원인</dt><dd>배정 결과를 메모리에만 두고 DB 저장은 나중에 했습니다.</dd><dt>해결</dt><dd>방을 선점한 직후 바로 저장합니다.</dd><dt>결과</dt><dd>다음 예약은 갱신된 상태를 보고 배정됩니다.</dd></dl>
       </details>
       <details class="ts">
         <summary>조기 체크아웃 후에도 방이 잠겨 있음</summary>
-        <dl>
-          <dt>문제</dt><dd>3박 고객이 1박 후 퇴실해도 남은 2박이 잠겨 그날 판매를 못 했고, 재실 검색에도 남아 있었습니다.</dd>
-          <dt>원인</dt><dd>객실 상태만 퇴실로 바꾸고 예약된 기간은 그대로 두었습니다.</dd>
-          <dt>해결</dt><dd>체크아웃 처리에서 실제 퇴실일 이후의 스케줄을 반납하고, 재실 검색에서도 조기 퇴실자를 뺐습니다.</dd>
-          <dt>결과</dt><dd>객실이 당일 밤 판매 가능한 재고로 돌아옵니다.</dd>
-        </dl>
+        <div class="ts-fig"><svg class="pt-fig" viewBox="0 0 300 150" role="img" aria-label="조기 퇴실 뒤에도 남은 밤이 잠겨 있었고, 실제 퇴실일 이후 스케줄을 반납하게 했다"><path d="M4,74 L296,74" class="f-lnd"/><text x="6" y="12" class="f-m" font-size="9.5" text-anchor="start">사고</text><text x="6" y="88" class="f-m" font-size="9.5" text-anchor="start">수정 후</text><rect x="8" y="22" width="82" height="40" rx="6" class="f-acc"/><text x="49.0" y="45.9" class="f-t" font-size="11" text-anchor="middle">1박 투숙</text><rect x="98" y="22" width="96" height="40" rx="6" class="f-bad"/><text x="146.0" y="45.9" class="f-t" font-size="11" text-anchor="middle">2박 잠김</text><rect x="200" y="22" width="96" height="40" rx="6" class="f-bad"/><text x="248.0" y="45.9" class="f-t" font-size="11" text-anchor="middle">3박 잠김</text><path d="M94,16 L94,68" class="f-lnb"/><rect x="8" y="98" width="82" height="40" rx="6" class="f-acc"/><text x="49.0" y="121.8" class="f-t" font-size="11" text-anchor="middle">1박 투숙</text><rect x="98" y="98" width="96" height="40" rx="6" class="f-ghost"/><text x="146.0" y="121.8" class="f-t" font-size="11" text-anchor="middle">판매 가능</text><rect x="200" y="98" width="96" height="40" rx="6" class="f-ghost"/><text x="248.0" y="121.8" class="f-t" font-size="11" text-anchor="middle">판매 가능</text><path d="M94,92 L94,144" class="f-lna"/></svg></div>
+        <dl><dt>문제</dt><dd>3박 고객이 1박 후 퇴실해도 남은 2박이 잠겨 판매를 못 했습니다.</dd><dt>원인</dt><dd>객실 상태만 퇴실로 바꾸고, 예약된 기간은 그대로 뒀습니다.</dd><dt>해결</dt><dd>체크아웃할 때 실제 퇴실일 이후의 스케줄을 반납합니다.</dd><dt>결과</dt><dd>객실이 그날 밤 바로 판매 가능한 재고로 돌아옵니다.</dd></dl>
       </details>
     </div>
   </dialog>
@@ -429,7 +405,7 @@
         <span class="motto-label">설계 원칙</span>
         <p class="motto">모델은 코드를 쓰지 않는다.</p>
       </div>
-      <p class="desc-short">말로 시키면 워드, 한글, 엑셀, PPT, PDF를 만들어 주는 어르신용 문서 도우미입니다. R1-A의 안전 구조를 그대로 가져와 문서 작업에 맞췄습니다.</p>
+      <p class="desc-short">말로 시키면 워드, 한글, 엑셀, PPT, PDF를 만들어 주는 어르신용 문서 도우미입니다.<br>R1-A의 안전 구조를 그대로 가져와 문서 작업에 맞췄습니다.</p>
 
       <h3>아키텍처</h3>
       <div class="arch-list">
@@ -472,30 +448,18 @@
       <h3>트러블슈팅</h3>
       <details class="ts">
         <summary>Windows에서만 대화가 "생각하는 중"에서 멈춤</summary>
-        <dl>
-          <dt>문제</dt><dd>Windows에서만 응답이 오지 않았고, 같은 프로그램을 터미널에서 직접 돌리면 정상이었습니다.</dd>
-          <dt>원인</dt><dd>허용 프록시의 소켓에 <code>TCP_NODELAY</code>가 꺼져 있어 Nagle 알고리즘과 지연 ACK가 겹쳤고, 약 64KB를 넘는 업로드가 멈췄습니다. 첫 요청이 약 67KB라 정확히 걸렸습니다. 방화벽, 샌드박스 사용자, 시간 제한, 버전 가설을 증거로 하나씩 지운 뒤 찾았습니다.</dd>
-          <dt>해결</dt><dd>소켓마다 <code>TCP_NODELAY</code>를 켜고 중계 버퍼를 64KB로 잡았으며, 진단 로그를 추가했습니다.</dd>
-          <dt>결과</dt><dd>정상 동작을 확인했고, 약 613KB 업로드까지 문제없이 지나갔습니다.</dd>
-        </dl>
+        <div class="ts-fig"><svg class="pt-fig" viewBox="0 0 300 150" role="img" aria-label="프록시 소켓의 Nagle 지연으로 64KB 넘는 업로드가 멈췄고, TCP_NODELAY로 해결했다"><path d="M4,74 L296,74" class="f-lnd"/><text x="6" y="12" class="f-m" font-size="9.5" text-anchor="start">사고</text><text x="6" y="88" class="f-m" font-size="9.5" text-anchor="start">수정 후</text><rect x="8" y="22" width="70" height="40" rx="6" class="f-box"/><text x="43.0" y="45.9" class="f-t" font-size="11" text-anchor="middle">요청 67KB</text><path d="M78,42 L110,42" class="f-ln" marker-end="url(#fm)"/><rect x="110" y="22" width="96" height="40" rx="6" class="f-bad"/><text x="158.0" y="38.4" class="f-t" font-size="11" text-anchor="middle">프록시</text><text x="158.0" y="53.3" class="f-m" font-size="10" text-anchor="middle">Nagle 지연</text><path d="M206,42 L238,42" class="f-lnb" marker-end="url(#fmb)"/><text x="266" y="46" class="f-m" font-size="9.5" text-anchor="middle">64KB에서</text><text x="266" y="58" class="f-m" font-size="9.5" text-anchor="middle">정지</text><rect x="8" y="98" width="70" height="40" rx="6" class="f-box"/><text x="43.0" y="121.8" class="f-t" font-size="11" text-anchor="middle">요청 67KB</text><path d="M78,118 L110,118" class="f-ln" marker-end="url(#fm)"/><rect x="110" y="98" width="96" height="40" rx="6" class="f-acc"/><text x="158.0" y="114.4" class="f-t" font-size="11" text-anchor="middle">프록시</text><text x="158.0" y="129.3" class="f-m" font-size="10" text-anchor="middle">TCP_NODELAY</text><path d="M206,118 L238,118" class="f-ln" marker-end="url(#fm)"/><rect x="238" y="98" width="58" height="40" rx="6" class="f-box"/><text x="267.0" y="121.8" class="f-t" font-size="11" text-anchor="middle">API</text></svg></div>
+        <dl><dt>문제</dt><dd>Windows에서만 응답이 오지 않고 "생각하는 중"에서 멈췄습니다.</dd><dt>원인</dt><dd>프록시 소켓의 Nagle과 지연 ACK가 겹쳐 64KB 넘는 업로드가 멈췄습니다.</dd><dt>해결</dt><dd>소켓마다 TCP_NODELAY를 켜고 중계 버퍼를 64KB로 잡았습니다.</dd><dt>결과</dt><dd>약 613KB 업로드까지 정상으로 지나갑니다.</dd></dl>
       </details>
       <details class="ts">
         <summary>업데이트할 때마다 Windows 로그인이 사라짐</summary>
-        <dl>
-          <dt>문제</dt><dd>앱을 업데이트할 때마다 도우미의 로그인이 사라지고, 작업 폴더 권한에 이름 없는 사용자가 쌓였습니다.</dd>
-          <dt>원인</dt><dd>설치 프로그램이 새 버전을 깔기 전에 옛 제거 프로그램을 실행하는데, 이때 조건 없이 샌드박스 사용자를 지우고 있었습니다.</dd>
-          <dt>해결</dt><dd>업데이트로 실행된 제거에서는 샌드박스 사용자 삭제를 건너뛰게 했습니다.</dd>
-          <dt>결과</dt><dd>0.1.2에서 0.1.3으로 업데이트한 뒤 로그인이 유지되는 것을 실기로 확인했습니다. 코드만 보고 "유지된다"고 판단했다가 실기 관찰로 바로잡은 사례입니다.</dd>
-        </dl>
+        <div class="ts-fig"><svg class="pt-fig" viewBox="0 0 300 150" role="img" aria-label="업데이트 때 옛 제거 프로그램이 샌드박스 사용자를 지웠고, 업데이트일 때는 건너뛰게 했다"><path d="M4,74 L296,74" class="f-lnd"/><text x="6" y="12" class="f-m" font-size="9.5" text-anchor="start">사고</text><text x="6" y="88" class="f-m" font-size="9.5" text-anchor="start">수정 후</text><rect x="8" y="22" width="76" height="40" rx="6" class="f-box"/><text x="46.0" y="38.4" class="f-t" font-size="11" text-anchor="middle">새 버전</text><text x="46.0" y="53.3" class="f-m" font-size="10" text-anchor="middle">설치</text><path d="M84,42 L104,42" class="f-ln" marker-end="url(#fm)"/><rect x="104" y="22" width="84" height="40" rx="6" class="f-box"/><text x="146.0" y="45.9" class="f-t" font-size="11" text-anchor="middle">옛 제거 실행</text><path d="M188,42 L208,42" class="f-lnb" marker-end="url(#fmb)"/><rect x="208" y="22" width="88" height="40" rx="6" class="f-bad"/><text x="252.0" y="38.4" class="f-t" font-size="11" text-anchor="middle">사용자 삭제</text><text x="252.0" y="53.3" class="f-m" font-size="10" text-anchor="middle">로그인 소실</text><rect x="8" y="98" width="76" height="40" rx="6" class="f-box"/><text x="46.0" y="114.4" class="f-t" font-size="11" text-anchor="middle">새 버전</text><text x="46.0" y="129.3" class="f-m" font-size="10" text-anchor="middle">설치</text><path d="M84,118 L104,118" class="f-ln" marker-end="url(#fm)"/><rect x="104" y="98" width="84" height="40" rx="6" class="f-acc"/><text x="146.0" y="114.4" class="f-t" font-size="11" text-anchor="middle">업데이트면</text><text x="146.0" y="129.3" class="f-m" font-size="10" text-anchor="middle">삭제 건너뜀</text><path d="M188,118 L208,118" class="f-ln" marker-end="url(#fm)"/><rect x="208" y="98" width="88" height="40" rx="6" class="f-acc"/><text x="252.0" y="121.8" class="f-t" font-size="11" text-anchor="middle">로그인 유지</text></svg></div>
+        <dl><dt>문제</dt><dd>앱을 업데이트할 때마다 도우미의 로그인이 사라졌습니다.</dd><dt>원인</dt><dd>옛 제거 프로그램이 조건 없이 샌드박스 사용자를 지웠습니다.</dd><dt>해결</dt><dd>업데이트로 실행된 제거에서는 사용자 삭제를 건너뜁니다.</dd><dt>결과</dt><dd>0.1.2에서 0.1.3으로 올린 뒤에도 로그인이 유지됩니다.</dd></dl>
       </details>
       <details class="ts">
         <summary>한글이 단어 중간에서 줄바꿈됨</summary>
-        <dl>
-          <dt>문제</dt><dd>줄 끝에 한두 글자만 남지 않게 마지막 단어를 묶었더니, 한글이 단어 중간에서 끊겼습니다("빨/리").</dd>
-          <dt>원인</dt><dd>한글은 글자 사이에서도 줄이 꺾이기 때문에, 묶은 덩어리가 줄에 들어가지 않으면 중간에서 잘렸습니다.</dd>
-          <dt>해결</dt><dd>줄 끝 묶기를 영문에만 적용했습니다.</dd>
-          <dt>결과</dt><dd>"줄바꿈을 바꿀 때는 넘치는 경우를 일부러 만들어 시험한다"를 규칙으로 남겼습니다.</dd>
-        </dl>
+        <div class="ts-fig"><svg class="pt-fig" viewBox="0 0 300 150" role="img" aria-label="줄 끝 단어 묶음 때문에 한글이 단어 중간에서 끊겼고, 묶기를 영문에만 적용했다"><path d="M4,74 L296,74" class="f-lnd"/><text x="6" y="12" class="f-m" font-size="9.5" text-anchor="start">사고</text><text x="6" y="88" class="f-m" font-size="9.5" text-anchor="start">수정 후</text><rect x="8" y="18" width="200" height="50" rx="8" class="f-ghost"/><text x="18" y="38" class="f-t" font-size="11" text-anchor="start">오늘은 일을 빨</text><text x="18" y="58" class="f-t" font-size="11" text-anchor="start">리 끝내고 쉰다</text><rect x="220" y="26" width="76" height="34" rx="6" class="f-bad"/><text x="258.0" y="46.9" class="f-t" font-size="11" text-anchor="middle">빨/리</text><rect x="8" y="94" width="200" height="50" rx="8" class="f-ghost"/><text x="18" y="114" class="f-t" font-size="11" text-anchor="start">오늘은 일을</text><text x="18" y="134" class="f-t" font-size="11" text-anchor="start">빨리 끝내고 쉰다</text><rect x="220" y="102" width="76" height="34" rx="6" class="f-acc"/><text x="258.0" y="122.8" class="f-t" font-size="11" text-anchor="middle">빨리</text></svg></div>
+        <dl><dt>문제</dt><dd>한글이 단어 중간에서 줄이 바뀌었습니다("빨/리").</dd><dt>원인</dt><dd>한글은 글자 사이에서도 꺾여서, 묶은 단어가 중간에서 잘렸습니다.</dd><dt>해결</dt><dd>줄 끝 단어 묶기를 영문에만 적용합니다.</dd><dt>결과</dt><dd>줄바꿈을 바꿀 때는 넘치는 경우를 일부러 만들어 시험합니다.</dd></dl>
       </details>
     </div>
   </dialog>
@@ -525,7 +489,7 @@
         <span class="motto-label">설계 원칙</span>
         <p class="motto">비서는 악의적일 수 있고, 규칙은 우회될 수 있다.</p>
       </div>
-      <p class="desc-short">메뉴바에서 부르는 AI 비서 "리아"입니다. Claude Code에 파일 작업을 맡기되, 소프트웨어 규칙이 뚫려도 운영체제가 한 번 더 막도록 방어를 겹쳐 쌓았습니다.</p>
+      <p class="desc-short">메뉴바에서 부르는 AI 비서 "리아"입니다. Claude Code에 파일 작업을 맡깁니다.<br>소프트웨어 규칙이 뚫려도 운영체제가 한 번 더 막도록 방어를 겹쳐 쌓았습니다.</p>
 
       <h3>아키텍처</h3>
       <div class="arch-list">
@@ -571,30 +535,18 @@
       <h3>트러블슈팅</h3>
       <details class="ts">
         <summary>환경 변수 하나가 승인 없는 파일 쓰기를 허용</summary>
-        <dl>
-          <dt>문제</dt><dd>비서가 승인 창 없이 다운로드 폴더에 파일 두 개를 썼습니다.</dd>
-          <dt>원인</dt><dd>텔레메트리를 끄려고 넘긴 환경 변수 두 개가 승인을 건너뛰는 모드로 바꾸고 있었습니다. 시작 이벤트 로그에서 실제 모드를 확인해 찾았습니다.</dd>
-          <dt>해결</dt><dd>두 변수를 빼고 모든 호출에 권한 모드를 명시했으며, 실제 모드를 감시해 다르면 종료하고, 사고를 재현하는 실제 시험을 추가했습니다.</dd>
-          <dt>결과</dt><dd>"호출의 인자나 환경을 바꾸면 실제 시험을 다시 돌린다"가 개발 규칙이 됐습니다.</dd>
-        </dl>
+        <div class="ts-fig"><svg class="pt-fig" viewBox="0 0 300 150" role="img" aria-label="환경 변수가 승인을 건너뛰는 모드로 바꿨고, 실제 모드를 감시해 다르면 종료하게 했다"><path d="M4,74 L296,74" class="f-lnd"/><text x="6" y="12" class="f-m" font-size="9.5" text-anchor="start">사고</text><text x="6" y="88" class="f-m" font-size="9.5" text-anchor="start">수정 후</text><rect x="8" y="22" width="70" height="40" rx="6" class="f-box"/><text x="43.0" y="45.9" class="f-t" font-size="11" text-anchor="middle">환경 변수</text><path d="M78,42 L98,42" class="f-ln" marker-end="url(#fm)"/><rect x="98" y="22" width="86" height="40" rx="6" class="f-bad"/><text x="141.0" y="45.9" class="f-t" font-size="11" text-anchor="middle">모드: auto</text><path d="M184,42 L204,42" class="f-lnb" marker-end="url(#fmb)"/><rect x="204" y="22" width="92" height="40" rx="6" class="f-bad"/><text x="250.0" y="38.4" class="f-t" font-size="11" text-anchor="middle">승인 없이</text><text x="250.0" y="53.3" class="f-m" font-size="10" text-anchor="middle">파일 쓰기</text><rect x="8" y="98" width="70" height="40" rx="6" class="f-box"/><text x="43.0" y="121.8" class="f-t" font-size="11" text-anchor="middle">시작 이벤트</text><path d="M78,118 L98,118" class="f-ln" marker-end="url(#fm)"/><rect x="98" y="98" width="86" height="40" rx="6" class="f-acc"/><text x="141.0" y="114.4" class="f-t" font-size="11" text-anchor="middle">실제 모드</text><text x="141.0" y="129.3" class="f-m" font-size="10" text-anchor="middle">확인</text><path d="M184,118 L204,118" class="f-ln" marker-end="url(#fm)"/><rect x="204" y="98" width="92" height="40" rx="6" class="f-acc"/><text x="250.0" y="121.8" class="f-t" font-size="11" text-anchor="middle">다르면 종료</text></svg></div>
+        <dl><dt>문제</dt><dd>비서가 승인 창 없이 다운로드 폴더에 파일 두 개를 썼습니다.</dd><dt>원인</dt><dd>텔레메트리를 끄는 환경 변수가 승인을 건너뛰는 모드로 바꿨습니다.</dd><dt>해결</dt><dd>변수를 빼고 모드를 명시하고, 실제 모드가 다르면 바로 종료합니다.</dd><dt>결과</dt><dd>인자나 환경을 바꾸면 실제 시험을 다시 돌리는 규칙이 생겼습니다.</dd></dl>
       </details>
       <details class="ts">
         <summary>Windows 방화벽 규칙이 무시됨</summary>
-        <dl>
-          <dt>문제</dt><dd>샌드박스 사용자의 외부 연결을 막는 방화벽 규칙을 만들었는데도 연결이 됐습니다.</dd>
-          <dt>원인</dt><dd>시험 PC는 백신 제품이 방화벽 관리를 넘겨받은 상태라 Windows 방화벽 규칙이 적용되지 않았습니다. 받는 쪽에서 연결 수를 세는 시험 덕분에 "규칙이 있다"와 "실제로 막혔다"가 다르다는 게 드러났습니다.</dd>
-          <dt>해결</dt><dd>더 낮은 층인 WFP에 C# 도구로 직접 필터를 걸었습니다.</dd>
-          <dt>결과</dt><dd>설치 시험을 모두 통과했습니다. 막혀야 할 곳으로 간 연결은 0건, 허용 포트는 정상이었습니다.</dd>
-        </dl>
+        <div class="ts-fig"><svg class="pt-fig" viewBox="0 0 300 150" role="img" aria-label="백신이 방화벽 규칙을 무시해 연결이 새어 나갔고, 더 낮은 층인 WFP에 필터를 걸었다"><path d="M4,74 L296,74" class="f-lnd"/><text x="6" y="12" class="f-m" font-size="9.5" text-anchor="start">사고</text><text x="6" y="88" class="f-m" font-size="9.5" text-anchor="start">수정 후</text><rect x="8" y="22" width="76" height="40" rx="6" class="f-box"/><text x="46.0" y="45.9" class="f-t" font-size="11" text-anchor="middle">샌드박스</text><path d="M84,42 L250,42" class="f-lnb" marker-end="url(#fmb)"/><rect x="120" y="18" width="92" height="48" rx="6" class="f-ghost"/><text x="166.0" y="38.4" class="f-t" font-size="11" text-anchor="middle">방화벽 규칙</text><text x="166.0" y="53.3" class="f-m" font-size="10" text-anchor="middle">백신이 무시</text><rect x="250" y="22" width="46" height="40" rx="6" class="f-bad"/><text x="273.0" y="45.9" class="f-t" font-size="11" text-anchor="middle">외부</text><rect x="8" y="98" width="76" height="40" rx="6" class="f-box"/><text x="46.0" y="121.8" class="f-t" font-size="11" text-anchor="middle">샌드박스</text><path d="M84,118 L130,118" class="f-ln" marker-end="url(#fm)"/><rect x="130" y="94" width="92" height="48" rx="6" class="f-acc"/><text x="176.0" y="114.4" class="f-t" font-size="11" text-anchor="middle">WFP</text><text x="176.0" y="129.3" class="f-m" font-size="10" text-anchor="middle">커널 필터</text><circle cx="244" cy="118" r="9" class="f-noc"/><path d="M240.5,114.5 l7,7 M247.5,114.5 l-7,7" class="f-mark"/><text x="276" y="122" class="f-t" font-size="10" text-anchor="middle">0건</text></svg></div>
+        <dl><dt>문제</dt><dd>차단 규칙을 만들었는데도 샌드박스 사용자의 연결이 나갔습니다.</dd><dt>원인</dt><dd>백신이 방화벽 관리를 넘겨받아 Windows 방화벽 규칙이 무시됐습니다.</dd><dt>해결</dt><dd>더 낮은 층인 커널 필터(WFP)에 직접 필터를 걸었습니다.</dd><dt>결과</dt><dd>막혀야 할 곳으로 나간 연결이 0건이 됐습니다.</dd></dl>
       </details>
       <details class="ts">
         <summary>리아가 "그따위로" 한 단어만 답함</summary>
-        <dl>
-          <dt>문제</dt><dd>Windows에서 로그인 후 말을 걸면 네 글자만 돌아왔습니다.</dd>
-          <dt>원인</dt><dd>Windows의 프로세스 실행이 인자 안의 큰따옴표를 이스케이프하지 않아 페르소나 문장에서 인자 경계가 틀어진 것으로 추정했고, 별개로 다른 사용자로 실행하는 API는 명령줄이 1024자로 제한돼 있었습니다.</dd>
-          <dt>해결</dt><dd>인자를 명령줄 대신 base64로 담은 인자 파일로 넘기고, 런처가 파일을 읽어 실행하게 했습니다.</dd>
-          <dt>결과</dt><dd>길이 제한과 따옴표 문제를 함께 피했고, 큰따옴표, 줄바꿈, 한글, 5만 자 인자가 보존되는 것을 시험으로 확인했습니다.</dd>
-        </dl>
+        <div class="ts-fig"><svg class="pt-fig" viewBox="0 0 300 150" role="img" aria-label="명령줄의 따옴표와 1024자 제한 때문에 인자가 잘렸고, base64 인자 파일로 넘기게 했다"><path d="M4,74 L296,74" class="f-lnd"/><text x="6" y="12" class="f-m" font-size="9.5" text-anchor="start">사고</text><text x="6" y="88" class="f-m" font-size="9.5" text-anchor="start">수정 후</text><rect x="8" y="22" width="104" height="40" rx="6" class="f-box"/><text x="60.0" y="38.4" class="f-t" font-size="11" text-anchor="middle">명령줄</text><text x="60.0" y="53.3" class="f-m" font-size="10" text-anchor="middle">1024자 · 따옴표</text><path d="M112,42 L136,42" class="f-lnb" marker-end="url(#fmb)"/><rect x="136" y="22" width="70" height="40" rx="6" class="f-bad"/><text x="171.0" y="45.9" class="f-t" font-size="11" text-anchor="middle">인자 잘림</text><path d="M206,42 L226,42" class="f-lnb" marker-end="url(#fmb)"/><rect x="226" y="22" width="70" height="40" rx="6" class="f-bad"/><text x="261.0" y="45.9" class="f-t" font-size="11" text-anchor="middle">"그따위로"</text><rect x="8" y="98" width="104" height="40" rx="6" class="f-acc"/><text x="60.0" y="114.4" class="f-t" font-size="11" text-anchor="middle">인자 파일</text><text x="60.0" y="129.3" class="f-m" font-size="10" text-anchor="middle">base64</text><path d="M112,118 L136,118" class="f-ln" marker-end="url(#fm)"/><rect x="136" y="98" width="70" height="40" rx="6" class="f-box"/><text x="171.0" y="121.8" class="f-t" font-size="11" text-anchor="middle">런처</text><path d="M206,118 L226,118" class="f-ln" marker-end="url(#fm)"/><rect x="226" y="98" width="70" height="40" rx="6" class="f-acc"/><text x="261.0" y="114.4" class="f-t" font-size="11" text-anchor="middle">claude</text><text x="261.0" y="129.3" class="f-m" font-size="10" text-anchor="middle">인자 보존</text></svg></div>
+        <dl><dt>문제</dt><dd>로그인 후 말을 걸면 "그따위로" 네 글자만 돌아왔습니다.</dd><dt>원인</dt><dd>인자 안의 따옴표가 깨지고, 명령줄도 1024자로 제한돼 있었습니다.</dd><dt>해결</dt><dd>인자를 base64로 담은 인자 파일로 넘기고, 런처가 읽어 실행합니다.</dd><dt>결과</dt><dd>5만 자, 따옴표, 줄바꿈, 한글까지 그대로 보존됩니다.</dd></dl>
       </details>
     </div>
   </dialog>
@@ -777,17 +729,12 @@
             card.className = 'ts-card';
             card.id = dialog.id + '-case-' + i;
             card.setAttribute('role', 'tabpanel');
-            d.querySelectorAll('dt').forEach(function (dt) {
-              var block = document.createElement('div');
-              block.className = 'ts-block';
-              var label = document.createElement('strong');
-              label.textContent = dt.textContent;
-              var text = document.createElement('p');
-              text.innerHTML = dt.nextElementSibling.innerHTML;
-              block.appendChild(label);
-              block.appendChild(text);
-              card.appendChild(block);
-            });
+            // 위에는 사고와 수정을 보여 주는 그림, 아래에는 문제·원인·해결·결과를 한 줄씩.
+            var fig = d.querySelector('.ts-fig');
+            if (fig) card.appendChild(fig);
+            var rows = d.querySelector('dl');
+            rows.className = 'ts-rows';
+            card.appendChild(rows);
             var btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'ts-btn';
