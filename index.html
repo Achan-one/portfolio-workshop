@@ -559,12 +559,86 @@
       root.classList.remove('no-js');
       root.classList.add('js');
 
+      // 상세 내용을 h3 단위의 탭으로 나눈다. 스크립트가 없으면 전체가 위아래로 보인다.
+      document.querySelectorAll('dialog.detail').forEach(function (dialog) {
+        var body = dialog.querySelector('.detail-body');
+        var head = dialog.querySelector('.detail-head');
+        var titles = body.querySelectorAll(':scope > h3');
+        if (!titles.length) return;
+        var tablist = document.createElement('div');
+        tablist.className = 'tabs';
+        tablist.setAttribute('role', 'tablist');
+        tablist.setAttribute('aria-label', '상세 항목');
+        var tabs = [], panels = [];
+        titles.forEach(function (h, i) {
+          var nodes = [h], n = h.nextElementSibling;
+          while (n && n.tagName !== 'H3') { nodes.push(n); n = n.nextElementSibling; }
+          var panel = document.createElement('section');
+          panel.className = 'tab-panel';
+          panel.id = dialog.id + '-panel-' + i;
+          panel.setAttribute('role', 'tabpanel');
+          h.parentNode.insertBefore(panel, h);
+          nodes.forEach(function (x) { panel.appendChild(x); });
+          h.classList.add('sr-only');
+
+          var tab = document.createElement('button');
+          tab.type = 'button';
+          tab.className = 'tab';
+          tab.id = dialog.id + '-tab-' + i;
+          tab.setAttribute('role', 'tab');
+          tab.setAttribute('aria-controls', panel.id);
+          tab.textContent = h.textContent;
+          panel.setAttribute('aria-labelledby', tab.id);
+          tablist.appendChild(tab);
+          tabs.push(tab);
+          panels.push(panel);
+        });
+
+        function select(i, focus) {
+          tabs.forEach(function (t, j) {
+            var on = i === j;
+            t.setAttribute('aria-selected', String(on));
+            t.tabIndex = on ? 0 : -1;
+            panels[j].hidden = !on;
+          });
+          if (!dialog.open) return;
+          if (focus) tabs[i].focus();
+          tabs[i].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+          // 아래로 내려가 있었다면 새 패널의 시작이 보이게 올린다.
+          var top = panels[i].offsetTop - head.offsetHeight;
+          if (dialog.scrollTop > top) dialog.scrollTop = top;
+        }
+
+        tabs.forEach(function (t, i) {
+          t.addEventListener('click', function () { select(i, false); });
+          t.addEventListener('keydown', function (e) {
+            var j = null;
+            if (e.key === 'ArrowRight') j = (i + 1) % tabs.length;
+            else if (e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
+            else if (e.key === 'Home') j = 0;
+            else if (e.key === 'End') j = tabs.length - 1;
+            if (j !== null) { e.preventDefault(); select(j, true); }
+          });
+        });
+
+        // 요약(구분, 기술, 저장소)은 첫 탭에만 둔다. 다른 탭은 내용이 바로 보이게.
+        var facts = body.querySelector(':scope > .facts');
+        if (facts) panels[0].insertBefore(facts, panels[0].firstChild);
+
+        head.appendChild(tablist);
+        head.classList.add('has-tabs');
+        dialog.classList.add('tabbed');
+        dialog._selectTab = select;
+        select(0, false);
+      });
+
       var pushed = false;
 
       function openDialog(id, fromUser) {
         var dialog = document.getElementById(id);
         if (!dialog || dialog.tagName !== 'DIALOG' || dialog.open) return;
         dialog.showModal();
+        if (dialog._selectTab) dialog._selectTab(0, false);
         dialog.scrollTop = 0;
         document.body.classList.add('no-scroll');
         // 주소에 #p-이름을 남겨 두면 링크로 공유할 수 있고, 뒤로 가기로 닫을 수 있다.
