@@ -387,6 +387,7 @@ dialog.detail.tabbed .detail-body {
 .body.has-icon h3, .body.has-icon .meta { padding-right: 60px; }
 .thumb-cover { display: block; padding: 0; }
 .thumb-cover img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; border-radius: 0; }
+.thumb-cover img.cover-top { object-position: 50% 0; }
 
 .theme-cyber  { background: radial-gradient(120% 140% at 100% 0%, #8a1424 0%, #2a070d 55%, #120306 100%); }
 .theme-hotel  { background: radial-gradient(120% 140% at 100% 0%, #2f7fb8 0%, #163d62 55%, #0c2238 100%); }
