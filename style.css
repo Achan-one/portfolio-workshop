@@ -70,7 +70,7 @@ h1, h2, h3, h4 { line-height: 1.4; }
 .nav-inner { display: flex; align-items: center; height: 52px; }
 .brand { font-weight: 700; color: var(--fg); text-decoration: none; margin-right: auto; }
 .nav-links { display: flex; gap: 22px; list-style: none; padding: 0; }
-.nav-links a { color: var(--muted); text-decoration: none; font-size: .92rem; padding: 6px 0; }
+.nav-links a { color: var(--muted); text-decoration: none; font-size: .92rem; padding: 6px 0; white-space: nowrap; }
 .nav-links a:hover { color: var(--fg); }
 
 /* 소개 */
@@ -105,6 +105,37 @@ h1, h2, h3, h4 { line-height: 1.4; }
 .tech dt { color: var(--muted); }
 .tech dd { margin: 0; }
 .section .sub-h2 { margin-top: 48px; }
+
+/* 협업 */
+.team-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; margin-bottom: 16px; }
+.team-head h3 { margin: 0 0 6px; font-size: 1.1rem; }
+.team-head h3 span { margin-left: 8px; font-size: .82rem; font-weight: 400; color: var(--muted); }
+.team-head p { margin: 0; color: var(--muted); font-size: .93rem; word-break: keep-all; }
+.team-stats { display: flex; gap: 10px; margin: 0; }
+.team-stats > div { min-width: 92px; padding: 10px 14px; text-align: center; background: var(--soft); border: 1px solid var(--line); border-radius: 10px; }
+.team-stats dt { font-size: 1.3rem; font-weight: 800; line-height: 1.2; }
+.team-stats dd { margin: 2px 0 0; font-size: .76rem; color: var(--muted); }
+.team-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.team-card { min-width: 0; display: flex; flex-direction: column; gap: 12px; padding: 18px; background: var(--soft); border: 1px solid var(--line); border-radius: 12px; }
+.team-card-head { display: flex; align-items: center; gap: 10px; }
+.team-card-head .principle-ico { margin: 0; flex: none; }
+.team-card-head h3 { margin: 0; font-size: .98rem; }
+.snippet {
+  margin: 0; padding: 12px 14px; overflow: hidden; background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
+  font: .78rem/1.65 ui-monospace, SFMono-Regular, Menlo, Consolas, "Apple SD Gothic Neo", monospace; color: var(--fg); white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere;
+}
+.snippet code { background: none; padding: 0; font: inherit; }
+.snippet .c { color: var(--muted); }
+.snippet .k { color: var(--accent); }
+.snippet .h { color: var(--accent); font-weight: 700; }
+.team-points li, .team-points { min-width: 0; }
+.review-quote { margin: 0; padding: 12px 14px; background: var(--bg); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; font-size: .86rem; line-height: 1.65; word-break: keep-all; }
+.team-points { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; font-size: .86rem; color: var(--muted); }
+.team-points li { position: relative; padding-left: 16px; word-break: keep-all; }
+.team-points li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.team-points b { color: var(--fg); font-weight: 600; }
+.team-note { margin: 14px 0 0; padding: 12px 16px; font-size: .88rem; color: var(--muted); background: var(--soft); border: 1px solid var(--line); border-radius: 10px; word-break: keep-all; }
+.team-note b { color: var(--fg); }
 
 /* 프로젝트 카드 */
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
@@ -483,6 +514,15 @@ details.ts dd { margin: 0; }
 
 @media (max-width: 720px) {
   .grid { grid-template-columns: 1fr; }
+  .nav-inner { gap: 14px; }
+  .brand { flex: none; }
+  .nav-links { gap: 14px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-links a { font-size: .86rem; }
+  .team-head { grid-template-columns: 1fr; gap: 12px; }
+  .team-head h3 span { display: block; margin: 2px 0 0; }
+  .team-stats > div { flex: 1; min-width: 0; }
+  .team-grid { grid-template-columns: 1fr; }
   .principles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .principle { padding: 14px; }
   .hero { grid-template-columns: 1fr; gap: 24px; }

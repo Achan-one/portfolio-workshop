@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
 
-  <link rel="stylesheet" href="style.css?v=20261218-27">
+  <link rel="stylesheet" href="style.css?v=20261218-31">
 
   <script type="application/ld+json">
   {
@@ -38,6 +38,7 @@
       <ul class="nav-links">
         <li><a href="#approach">일하는 방식</a></li>
         <li><a href="#projects">프로젝트</a></li>
+        <li><a href="#team">협업</a></li>
         <li><a href="#profile">이력</a></li>
         <li><a href="#contact">연락처</a></li>
       </ul>
@@ -148,6 +149,65 @@
     </div>
   </main>
 
+  <section class="wrap section" id="team" aria-labelledby="team-title">
+    <h2 id="team-title">협업</h2>
+    <div class="team-head">
+      <div>
+        <h3>네코리 <span>고양이 입양 서비스 · 4인 팀 프로젝트 · 2026.11.23 ~ 12.08</span></h3>
+        <p>입양 신청과 추천을 맡았습니다. 팀이 같은 속도로 갈 수 있는 기준을 고르고, 그 기준을 지키는 데 집중했습니다.</p>
+      </div>
+      <dl class="team-stats">
+        <div><dt>55건</dt><dd>팀 PR</dd></div>
+        <div><dt>24건</dt><dd>내가 연 PR</dd></div>
+        <div><dt>1명+</dt><dd>머지 전 승인</dd></div>
+      </dl>
+    </div>
+
+    <div class="team-grid">
+      <article class="team-card">
+        <div class="team-card-head"><span class="principle-ico"><svg width="20" height="20" aria-hidden="true"><use href="#s-code"/></svg></span><h3>주석은 다음 사람을 위해</h3></div>
+<pre class="snippet"><code><span class="c">/** [5] 입양을 완료 처리한다.
+ *  고양이는 ADOPTED가 되고,
+ *  남은 신청은 모두 거절한다
+ *  (날짜/작성자) */</span>
+<span class="k">public</span> AdoptionResponse complete(...)</code></pre>
+        <ul class="team-points">
+          <li><b>번호</b>로 메서드 순서를 찾기 쉽게</li>
+          <li><b>무엇을 하고 결과가 어떻게 되는지</b>를 한 문장으로</li>
+          <li>나중에 바뀌면 <code>[성능 개선, 26.12.03]</code>처럼 <b>이유를 덧붙임</b></li>
+        </ul>
+      </article>
+
+      <article class="team-card">
+        <div class="team-card-head"><span class="principle-ico"><svg width="20" height="20" aria-hidden="true"><use href="#s-pr"/></svg></span><h3>PR은 읽는 사람 기준으로</h3></div>
+<pre class="snippet"><code><span class="h">## 개요 · 변경 내용 · 확인한 것</span>
+<span class="h">## 다른 팀원이 할 일</span>
+로컬 DB가 최신 엔티티와 다르면
+validate가 기동을 막습니다.
+한 번만 update로 실행해 주세요.</code></pre>
+        <ul class="team-points">
+          <li>팀원에게 영향이 가는 일은 <b>할 일로 따로</b> 적음</li>
+          <li>성능 한계를 <b>숫자로 미리 공개</b>하고 개선 방향을 함께 논의</li>
+          <li>공유 파일은 <code>[global 수정]</code> 표시, 이어지는 PR은 <b>서로 연결</b></li>
+        </ul>
+      </article>
+
+      <article class="team-card">
+        <div class="team-card-head"><span class="principle-ico"><svg width="20" height="20" aria-hidden="true"><use href="#s-people"/></svg></span><h3>리뷰는 존중을 담아</h3></div>
+        <blockquote class="review-quote">
+          틀린 건 아니고, 방향의 차이라고 하면 될 것 같아요. 작성하신 분이 더 잘 알고 있을 테니, 무조건 고치기보다는 검토해 주시면 좋겠습니다.
+        </blockquote>
+        <ul class="team-points">
+          <li>의견은 결정이 아니라 <b>선택지와 이유</b>로 제시</li>
+          <li>승인 전에 팀원 브랜치를 <b>직접 받아 테스트</b>를 돌려 봄</li>
+          <li>요청과 다르게 구현한 부분도 <b>이유가 타당하면 그대로 승인</b>, 머지를 막지 않는 의견은 따로 구분</li>
+        </ul>
+      </article>
+    </div>
+
+    <p class="team-note"><b>팀이 감당할 수 있는 선을 고릅니다.</b> 개인 프로젝트에서 쓰는 Flyway 대신, 팀에는 <code>ddl-auto: validate</code> 전환과 PR마다 도는 테스트 CI를 도입해 같은 목적을 가볍게 달성했습니다.</p>
+  </section>
+
   <section class="wrap section" id="profile" aria-labelledby="profile-title">
     <h2 id="profile-title">이력</h2>
     <dl class="tech">
@@ -220,6 +280,9 @@
     <symbol id="s-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
     <symbol id="s-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></symbol>
     <symbol id="s-power" viewBox="0 0 24 24"><path d="M12 3v9"/><path d="M6.3 7a8 8 0 1 0 11.4 0"/></symbol>
+    <symbol id="s-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="s-pr" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><path d="M6 7v10M18 17V9a3 3 0 0 0-3-3h-4M13 3l-2 3 2 3"/></symbol>
+    <symbol id="s-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.9.4 5 2.9 5 5.8"/></symbol>
     <symbol id="i-lock" viewBox="0 0 16 16"><path d="M4 7V5a4 4 0 1 1 8 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 1 0-4 0v2z"/></symbol>
   </svg>
 
