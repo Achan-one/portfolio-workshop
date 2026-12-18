@@ -110,7 +110,7 @@
           <h3><button class="open" type="button" data-dialog="p-cyberpunk">CyberPunk 2078</button></h3>
           <p class="meta">텍스트 어드벤처 서버 · 개인 프로젝트</p>
           <p class="summary">게임 상태를 서버가 보관하고, 플레이어가 알 수 있는 범위만 가려서 내려주는 텍스트 어드벤처 서버입니다.</p>
-          <p class="stack">Spring Boot, MySQL, Gemini, React, Docker</p>
+          <ul class="chips"><li>Spring Boot</li><li>MySQL</li><li>Gemini</li><li>React</li><li>Docker</li></ul>
           <p class="more">구조와 상세 보기</p>
         </div>
       </article>
@@ -121,7 +121,7 @@
           <h3><button class="open" type="button" data-dialog="p-hotel">Hotel PMS</button></h3>
           <p class="meta">호텔 객실 자동 배정 · 개인 프로젝트</p>
           <p class="summary">호텔리어로 일했던 분야의 시스템을 직접 만들었습니다. 191실 호텔의 예약, 객실 배정, 회계를 다루고, 투숙객의 요청 메모를 AI가 태그로 바꾸면 배정은 점수 알고리즘이 합니다.</p>
-          <p class="stack">Spring Boot, MySQL, Gemini, React</p>
+          <ul class="chips"><li>Spring Boot</li><li>MySQL</li><li>Gemini</li><li>React</li></ul>
           <p class="more">구조와 상세 보기</p>
         </div>
       </article>
@@ -132,7 +132,7 @@
           <h3><button class="open" type="button" data-dialog="p-sulsul">SulSul</button></h3>
           <p class="meta">문서 작성 도우미 · 개인 프로젝트</p>
           <p class="summary">말로 시키면 워드, 엑셀, 파워포인트, 한글, PDF 문서를 만들어 주는 앱의 서버입니다. AI가 위험한 동작을 못 하도록 가두는 데 중점을 뒀습니다.</p>
-          <p class="stack">Spring Boot, Apache POI, Electron</p>
+          <ul class="chips"><li>Spring Boot</li><li>Apache POI</li><li>Electron</li></ul>
           <p class="more">구조와 상세 보기</p>
         </div>
       </article>
@@ -143,7 +143,7 @@
           <h3><button class="open" type="button" data-dialog="p-r1a">R1-A</button></h3>
           <p class="meta">개인 비서 앱 · 개인 프로젝트(프로토타입)</p>
           <p class="summary">메뉴바에서 부르는 AI 비서의 서버와 앱입니다. 비서가 악의적일 수 있다고 가정하고 승인과 격리로 제한합니다.</p>
-          <p class="stack">Spring Boot, Electron</p>
+          <ul class="chips"><li>Spring Boot</li><li>Electron</li></ul>
           <p class="more">구조와 상세 보기</p>
         </div>
       </article>
@@ -185,6 +185,11 @@
 
   <!-- 상세 창 -->
 
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-gh" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 16 16"><path d="M4 7V5a4 4 0 1 1 8 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 1 0-4 0v2z"/></symbol>
+  </svg>
+
   <dialog class="detail" id="p-cyberpunk" aria-labelledby="t-cyberpunk">
     <div class="detail-head">
       <div>
@@ -195,36 +200,82 @@
     </div>
     <div class="detail-body">
       <dl class="facts">
-        <dt>구분</dt><dd>개인 프로젝트, 2026.10 ~ 진행 중 (GCP 배포)</dd>
-        <dt>기술</dt><dd>Java 25, Spring Boot 4, MySQL, Flyway, Gemini, React, Docker, GitHub Actions</dd>
-        <dt>저장소</dt><dd><a href="https://github.com/Achan-one/CyberPunk2078BackEnd" target="_blank" rel="noopener">백엔드</a>, <a href="https://github.com/Achan-one/CyberPunk2078FrontEnd" target="_blank" rel="noopener">프론트엔드</a></dd>
+        <dt>구분</dt><dd>개인 프로젝트 · 2026.10 ~ 운영 중 (GCP VM)</dd>
+        <dt>기술</dt><dd><ul class="chips"><li>Java 25</li><li>Spring Boot 4</li><li>Spring Security</li><li>JPA</li><li>MySQL</li><li>Flyway</li><li>Gemini</li><li>React 19</li><li>Docker</li><li>Caddy</li><li>GitHub Actions</li></ul></dd>
+        <dt>저장소</dt><dd><div class="badges"><span class="badge gray"><span class="k"><svg><use href="#i-gh"/></svg>GitHub</span><span class="v"><svg><use href="#i-lock"/></svg>비공개</span></span></div></dd>
       </dl>
 
-      <p class="lead">
-        브라우저에서 돌던 AI 텍스트 어드벤처를 서버 중심으로 옮겼습니다. 세션, 턴, 저장 슬롯을 서버가 보관하고, 플레이어에게는 지금까지의 이야기로 알 수 있는 범위만 가려서 내려줍니다.
+      <h3>상세설명</h3>
+      <p>
+        AI(Gemini)가 이야기를 진행하는 텍스트 어드벤처의 서버입니다. 처음에는 브라우저에서 돌던 구현이라 개발자 도구의 네트워크 탭과 번들 파일에서
+        스토리의 비밀이 그대로 보였고, 해금 규칙도 프런트 12개 파일에 흩어져 있었습니다. 그래서 게임 상태를 모두 서버로 옮기고,
+        플레이어에게는 지금까지의 이야기로 알 수 있는 범위만 내려주도록 다시 만들었습니다.
       </p>
+      <div class="arch-row">
+        <button class="arch-thumb" type="button" data-src="images/cyberpunk-arch.svg" data-title="CyberPunk 2078 시스템 구성"><img src="images/cyberpunk-arch.svg" alt="" loading="lazy"><span>시스템 구성 크게 보기</span></button>
+        <button class="arch-thumb" type="button" data-src="images/cyberpunk-turn.svg" data-title="한 턴의 처리 흐름"><img src="images/cyberpunk-turn.svg" alt="" loading="lazy"><span>한 턴의 처리 흐름 크게 보기</span></button>
+      </div>
 
-      <h3>구조</h3>
-      <figure>
-        <img src="images/cyberpunk-arch.svg" alt="브라우저가 HTTPS로 Caddy에 접속하고, Caddy가 /api 요청은 Spring Boot 백엔드로, 나머지는 nginx 정적 파일로 보내며, 백엔드는 MySQL, Gemini API, Secret Manager를 사용하는 구성도" width="640" height="320" loading="lazy" decoding="async">
-      </figure>
-      <figure>
-        <img src="images/cyberpunk-turn.svg" alt="플레이어의 행동으로 서사를 생성하고 상태를 갱신해 원문 그대로 저장한 뒤, 응답을 만들 때 GateRules로 잠긴 부분을 치환해 플레이어에게 내려주는 흐름" width="640" height="330" loading="lazy" decoding="async">
-        <figcaption>저장은 원문 그대로, 가리는 건 읽어서 내보내는 길에서 합니다.</figcaption>
-      </figure>
+      <h3>주요 기능</h3>
+      <ul>
+        <li>두 단계 턴: 서사를 만든 뒤 상태를 갱신하고, 두 번째 단계가 실패하면 서사는 보존한 채 재시도하거나 건너뜁니다.</li>
+        <li>스포일러 차단: 숨겨진 인물의 이름, 능력치, 그림을 응답 시점에 가리고, 해금 기준은 <code>GateRules</code> 한 곳에만 둡니다.</li>
+        <li>장기 기억: 게임 단위 벡터 기억과 압축 기억으로 긴 이야기의 맥락을 유지합니다.</li>
+        <li>다기기 동기화: SSE로 다른 탭과 기기에 진행 상황과 입력 중인 초안을 전달합니다.</li>
+        <li>크레딧 원장: 모델 호출 비용만큼 차감하고, 같은 요청이 두 번 와도 한 번만 반영합니다. 결제는 아직 가짜 결제사 단계입니다.</li>
+        <li>다국어: 화면 글자를 서버가 키로 내려주고, 한국어, 영어, 일본어를 지원합니다.</li>
+      </ul>
 
-      <h3>문제와 해결</h3>
-      <dl class="qa">
-        <dt>숨겨진 정보가 응답으로 새는 문제</dt>
-        <dd>이름, 능력치, 그림을 <strong>나가는 길에서 한 번에 치환</strong>하고, 해금 기준은 <code>GateRules</code> 한 곳에만 뒀습니다. 프런트 번들에 비밀이 섞이지 않는지도 빌드 후에 검사합니다.</dd>
-      </dl>
-      <dl class="qa">
-        <dt>기존 구현과 동작이 달라지지 않게 옮기기</dt>
-        <dd>원본의 요청·응답을 녹화해 두고, 서버가 같은 결과를 내는지 <strong>시나리오 631건</strong>으로 비교하는 골든 테스트를 만들었습니다.</dd>
-      </dl>
+      <h3>주요 성과</h3>
+      <div class="stats">
+        <div class="stat"><b>1,375</b><span>테스트 통과 (2026.11 말)</span></div>
+        <div class="stat"><b>631</b><span>골든 테스트 시나리오</span></div>
+        <div class="stat"><b>약 3분</b><span>배포 시 사용자 중단 시간</span></div>
+        <div class="stat"><b>23.4초 → 9.2초</b><span>슬롯 불러오기 (메시지 800개)</span></div>
+      </div>
+      <p>자체 계산한 모델 비용이 구글 청구서와 약 3.5% 차이로 일치하는 것도 확인했습니다.</p>
 
-      <h3>한계</h3>
-      <p>서버 한 대를 전제로 합니다(동시 변경 방지와 SSE가 메모리에 있음). 결제사는 아직 가짜입니다.</p>
+      <h3>기술 하이라이트</h3>
+      <ul class="points-list">
+        <li><strong>읽는 시점에 가리는 view 계층</strong><span>저장은 원문으로 하고, 응답 직전에 <code>TextRedactor</code>와 <code>ClientViewAssembler</code>가 가립니다. 숨김은 화면이 아니라 서버 응답이라는 경계에서 해야 하기 때문입니다. 누출 시험과 번들 비밀 검사로 보완합니다.</span></li>
+        <li><strong>골든 테스트로 이식 검증</strong><span>"맞는 동작"을 정의하기 어려워서 "원본과 같은 동작"을 기준으로 삼았습니다. 원본의 요청·응답 녹화본을 재생해 결과가 같은지 비교합니다.</span></li>
+        <li><strong>되돌릴 수 없는 결정은 서버가 판정</strong><span>스토리 분기의 수락과 거절을 AI의 자유 입력 해석 대신 선택 API로 바꿨습니다. AI가 오판하면 되돌릴 수 없기 때문입니다.</span></li>
+      </ul>
+
+      <h3>도전과제</h3>
+      <ul class="points-list">
+        <li><strong>스포일러가 새는 모든 경로 막기</strong><span>비밀은 응답, 번들, 이미지, 모델 요청 등 여러 길로 샐 수 있었고, 만나기 전의 인물은 쓰이는 곳이 10곳이 넘었습니다. 하나씩 걸러내는 대신, 처음부터 어떤 목록에도 넣지 않고 만남이 확정될 때만 합치는 구조로 바꿨습니다.</span></li>
+        <li><strong>LLM 출력의 비결정성</strong><span>모델이 태그를 공백이나 대소문자만 다르게 써도 효과가 사라졌고, 가짜 모델 시험으로는 잡히지 않았습니다. 감지하는 규칙과 지우는 규칙을 같은 정의로 맞추고 시험을 추가했습니다.</span></li>
+      </ul>
+
+      <h3>트러블슈팅</h3>
+      <details class="ts">
+        <summary>배포 타임아웃으로 약 5분 서비스 중단</summary>
+        <dl>
+          <dt>문제</dt><dd>배포가 워크플로 제한 시간(20분)에 걸려 취소됐고, 컨테이너 교체가 중간에 멈춰 약 5분 동안 접속이 거부됐습니다.</dd>
+          <dt>원인</dt><dd>직전에 디스크(85%)를 확보하려고 빌드 캐시를 전부 지워서, 첫 빌드가 20분을 넘겼습니다.</dd>
+          <dt>해결</dt><dd>멈춘 컨테이너만 수동으로 띄워 복구한 뒤, 제한 시간을 40분으로 늘리고 배포 후 빌드 캐시 자동 정리와 로그 크기 제한을 넣었습니다. 복구 절차는 런북으로 남겼습니다.</dd>
+          <dt>결과</dt><dd>명명 볼륨 덕분에 데이터 손실은 없었고, 디스크 사용률은 55%로 내려갔습니다.</dd>
+        </dl>
+      </details>
+      <details class="ts">
+        <summary>모바일에서 "생성 중"으로 무한 대기</summary>
+        <dl>
+          <dt>문제</dt><dd>모바일에서 화면이 생성 중으로 멈추고 재시도 버튼도 뜨지 않았는데, 데스크톱에서는 그 턴이 이미 끝나 있었습니다.</dd>
+          <dt>원인</dt><dd>처음 의심한 모델 오류는 0건이었습니다. 프런트 요청에 시간 제한이 없어서, 끊긴 요청이 영원히 기다리며 재시도까지 막고 있었습니다.</dd>
+          <dt>해결</dt><dd>서버는 이미 끝난 단계를 다시 요청하면 409 대신 현재 상태를 돌려주도록 멱등하게 바꿨고, 프런트에는 단계별 시간 제한과 서버 상태 재조회를 넣었습니다.</dd>
+          <dt>결과</dt><dd>끊긴 요청이 있어도 서버 상태를 다시 읽어 이어서 진행합니다.</dd>
+        </dl>
+      </details>
+      <details class="ts">
+        <summary>보호 이미지의 실제 주소가 화면에 노출</summary>
+        <dl>
+          <dt>문제</dt><dd>갤러리 상세의 파일 경로 칸에 보호 이미지의 실제 요청 주소가 글자로 보였습니다.</dd>
+          <dt>원인</dt><dd>화면이 이미지 요청 주소를 표시용 글자로도 함께 쓰고 있었고, 이 경로는 누출 시험 대상이 아니었습니다.</dd>
+          <dt>해결</dt><dd>서버가 표시용 이름을 따로 내려주도록 바꿨습니다.</dd>
+          <dt>결과</dt><dd>"값 칸과 표시 칸을 섞지 않는다"를 규칙으로 남겼습니다.</dd>
+        </dl>
+      </details>
     </div>
   </dialog>
 
@@ -238,40 +289,84 @@
     </div>
     <div class="detail-body">
       <dl class="facts">
-        <dt>구분</dt><dd>개인 프로젝트, 2026.09.18 ~ 10.01</dd>
+        <dt>구분</dt><dd>개인 프로젝트 · 2026.09.18 ~ 10.01</dd>
         <dt>배경</dt><dd>도쿄 긴자의 호텔에서 1년 반 동안 일한 분야입니다.</dd>
-        <dt>기술</dt><dd>Java 21, Spring Boot 3.3, MySQL, Gemini, React, TypeScript</dd>
-        <dt>저장소</dt><dd><a href="https://github.com/Achan-one/hotel-pms-ai" target="_blank" rel="noopener">백엔드</a>, <a href="https://github.com/Achan-one/hotel-pms-web" target="_blank" rel="noopener">프론트엔드</a></dd>
+        <dt>기술</dt><dd><ul class="chips"><li>Java 21</li><li>Spring Boot 3.3</li><li>Spring Security</li><li>JPA</li><li>MySQL</li><li>Flyway</li><li>Gemini</li><li>Testcontainers</li><li>React</li><li>TypeScript</li></ul></dd>
+        <dt>저장소</dt><dd><div class="badges">
+          <a class="badge" href="https://github.com/Achan-one/hotel-pms-ai" target="_blank" rel="noopener"><span class="k"><svg><use href="#i-gh"/></svg>GitHub</span><span class="v">백엔드</span></a>
+          <a class="badge" href="https://github.com/Achan-one/hotel-pms-web" target="_blank" rel="noopener"><span class="k"><svg><use href="#i-gh"/></svg>GitHub</span><span class="v">프론트엔드</span></a>
+        </div></dd>
       </dl>
 
-      <p class="lead">
-        191실 호텔의 예약, 객실 배정, 회계를 다루는 PMS 백엔드입니다. 투숙객이 자유 문장으로 적은 요청은 AI가 객실 태그로 바꾸고, 실제 배정은 점수 알고리즘이 합니다. AI가 실패해도 배정은 계속됩니다.
+      <h3>상세설명</h3>
+      <p>
+        191실 호텔의 프런트 데스크 업무를 다루는 PMS 백엔드와 운영 화면입니다. 예약 인입부터 객실 배정, 룸체인지, 체크인·아웃, 폴리오, 나이트 오딧, OTA 정산까지 실무 흐름을 다룹니다.
+        투숙객이 자유 문장으로 적은 요청("어머니 무릎이 안 좋으셔서 엘리베이터 가까운 낮은 층")은 AI가 객실 태그로 바꾸고, 실제 배정은 점수 알고리즘이 합니다.
+        "AI는 배정하지 않는다"가 원칙이라, AI가 실패해도 배정은 계속됩니다.
       </p>
+      <div class="arch-row">
+        <button class="arch-thumb" type="button" data-src="images/hotel-pipeline.svg" data-title="일괄 배정 파이프라인"><img src="images/hotel-pipeline.svg" alt="" loading="lazy"><span>일괄 배정 파이프라인 크게 보기</span></button>
+      </div>
 
-      <h3>구조</h3>
-      <figure>
-        <img src="images/hotel-pipeline.svg" alt="입력 검증, 요청 메모를 AI에 한 번에 보내 태그를 받는 단계, 우선순위 큐를 거쳐 예약마다 필수 조건과 선호 점수로 객실을 정하고 즉시 저장하는 흐름" width="640" height="340" loading="lazy" decoding="async">
-        <figcaption>예약 50건의 메모를 AI에 한 번의 호출로 보내고, 배정은 우선순위 순서대로 하나씩 확정합니다.</figcaption>
-      </figure>
-
-      <h3>문제와 해결</h3>
-      <dl class="qa">
-        <dt>일괄 배정에서 한 방에 예약이 몰림</dt>
-        <dd>배정 결과를 메모리에만 두고 나중에 저장해서, 다음 예약이 그 방을 빈방으로 봤습니다. <strong>방을 선점한 즉시 저장</strong>하도록 바꿨습니다.</dd>
-      </dl>
-      <dl class="qa">
-        <dt>동시 수정에서 나중 저장이 앞선 변경을 덮어씀</dt>
-        <dd>객실은 비관적 락, 예약은 낙관적 락(<code>@Version</code>)으로 나눠 보호하고, (객실, 날짜) 기본키가 이중 점유를 DB에서 최종 거부합니다.</dd>
-      </dl>
-
-      <h3>결과</h3>
+      <h3>주요 기능</h3>
       <ul>
-        <li>테스트 318건. 동시성은 실제 MySQL(Testcontainers)에서 재현합니다.</li>
-        <li>AI 태그 추출을 81건으로 5회 측정해 F1 96.4~100%.</li>
+        <li>룸 랙: 층별 191실의 상태(공실, 배정, 재실, 청소 대기, 점검)를 한 화면에서 봅니다.</li>
+        <li>일괄 자동 배정과 해제: 체크인 일자 단위로 처리하고, 진행 중에는 모든 직원의 예약 화면이 읽기 전용이 됩니다.</li>
+        <li>AI 태그 분석: 한국어, 일본어, 영어 요청 메모에서 선호와 기피 태그를 한 번의 호출로 뽑습니다.</li>
+        <li>폴리오(회계 원장): 이용 명세와 수납을 거래 단위로 쌓고, 미정산이면 체크아웃을 막습니다.</li>
+        <li>나이트 오딧: 객실료를 포스팅하고 영업일을 넘깁니다. 두 번 실행해도 결과가 같습니다.</li>
+        <li>OTA 정산과 리포트: 사전결제 예약은 채널별 외상매출금으로 자동 분개하고, 숙박자 리스트와 배정 점수 내역을 CSV로 내보냅니다.</li>
       </ul>
 
-      <h3>한계</h3>
-      <p>서버 한 대를 전제로 합니다(편집 락이 메모리에 있음). AI 평가는 81건, 단일 라벨러, 단일 모델입니다.</p>
+      <h3>주요 성과</h3>
+      <div class="stats">
+        <div class="stat"><b>318</b><span>테스트 (실패 0)</span></div>
+        <div class="stat"><b>F1 96.4~100%</b><span>AI 태그 추출 (81건, 5회 측정)</span></div>
+        <div class="stat"><b>20,000 × 2</b><span>리팩터링 전후 무작위 비교</span></div>
+        <div class="stat"><b>1회</b><span>예약 50건당 AI 호출 (약 15초)</span></div>
+      </div>
+
+      <h3>기술 하이라이트</h3>
+      <ul class="points-list">
+        <li><strong>AI와 배정의 분리</strong><span>AI는 "메모 → 태그"만 맡고, 배정은 필수 조건(Pass 1)과 선호 점수(Pass 2)로 나눈 결정적 알고리즘이 합니다. 외부 AI에는 PMS 예약 번호와 요구사항만 보내고, 메모 속 이메일과 전화번호는 가립니다.</span></li>
+        <li><strong>객실은 비관적 락, 예약은 낙관적 락</strong><span>객실은 <code>SELECT ... FOR UPDATE</code>로 잠그고 룸체인지는 방 번호 순서로 잠가 교착을 피합니다. 예약은 <code>@Version</code>으로 충돌 시 409를 돌려주고, (객실, 날짜) 기본키가 이중 점유를 DB에서 최종 거부합니다.</span></li>
+        <li><strong>일괄 작업 중 서버 측 편집 잠금</strong><span>화면 버튼만 막으면 우회할 수 있어서, 서버가 변경 요청을 423으로 거절합니다. 잠금은 트랜잭션 커밋 뒤에 풀리고, 비정상 종료에 대비해 10분 뒤 자동 만료됩니다.</span></li>
+      </ul>
+
+      <h3>도전과제</h3>
+      <ul class="points-list">
+        <li><strong>호텔 도메인의 경계 사례</strong><span>숙박을 [체크인, 체크아웃) 반개구간으로 다루는데, 당일 룸체인지, 연박 중 룸체인지, 조기 체크아웃, 노쇼마다 스케줄과 객실 상태가 어긋났습니다. 이동일을 기준으로 과거 구간은 기존 방에 남기고 남은 구간만 새 방으로 옮기는 규칙을 만들고, 미도착 예약은 바로 취소하지 않고 0박으로 이월했습니다.</span></li>
+        <li><strong>회계 정합성</strong><span>예약 시점에 숙박료를 미리 청구하면 투숙 전부터 미납금이 생겼습니다. 0원에서 시작하는 불변 원장으로 바꾸고, 나이트 오딧 때 재실 고객에게만 1박씩 포스팅하며, 영업일 행을 잠가 중복 마감을 막았습니다.</span></li>
+      </ul>
+
+      <h3>트러블슈팅</h3>
+      <details class="ts">
+        <summary>저층을 원한 고객이 15층 끝방에 배정됨</summary>
+        <dl>
+          <dt>문제</dt><dd>무릎이 불편해 낮은 층과 엘리베이터 근처를 원한 고객에게 15층 끝방이 배정됐습니다.</dd>
+          <dt>원인</dt><dd>태그 선호가 배정 단계까지 전달되지 않았고, 연박 가중치(1.3배)가 물리적인 제약을 압도했습니다.</dd>
+          <dt>해결</dt><dd>원하는 조건과 상반되는 방(저층 희망인데 10층 이상 등)에는 45점을 감점하고, 1.3배 가중치는 점수가 양수일 때만 적용해 감점이 상쇄되지 않게 했습니다.</dd>
+          <dt>결과</dt><dd>물리적 제약을 원하는 고객이 반대 조건의 방에 배정되지 않습니다.</dd>
+        </dl>
+      </details>
+      <details class="ts">
+        <summary>일괄 배정에서 모든 예약이 같은 방에 몰림</summary>
+        <dl>
+          <dt>문제</dt><dd>일괄 배정을 돌리면 모든 예약이 같은 1순위 방에 겹쳐 배정됐습니다.</dd>
+          <dt>원인</dt><dd>배정 결과를 메모리에만 반영하고 DB에는 나중에 저장해서, 다음 예약이 조회할 때 그 방이 계속 빈방으로 보였습니다.</dd>
+          <dt>해결</dt><dd>방을 선점한 직후 바로 저장하도록 바꿨습니다.</dd>
+          <dt>결과</dt><dd>이후 예약은 갱신된 상태를 보고 배정됩니다.</dd>
+        </dl>
+      </details>
+      <details class="ts">
+        <summary>조기 체크아웃 후에도 방이 잠겨 있음</summary>
+        <dl>
+          <dt>문제</dt><dd>3박 고객이 1박 후 퇴실해도 남은 2박이 잠겨 그날 판매를 못 했고, 재실 검색에도 남아 있었습니다.</dd>
+          <dt>원인</dt><dd>객실 상태만 퇴실로 바꾸고 예약된 기간은 그대로 두었습니다.</dd>
+          <dt>해결</dt><dd>체크아웃 처리에서 실제 퇴실일 이후의 스케줄을 반납하고, 재실 검색에서도 조기 퇴실자를 뺐습니다.</dd>
+          <dt>결과</dt><dd>객실이 당일 밤 판매 가능한 재고로 돌아옵니다.</dd>
+        </dl>
+      </details>
     </div>
   </dialog>
 
@@ -285,29 +380,80 @@
     </div>
     <div class="detail-body">
       <dl class="facts">
-        <dt>구분</dt><dd>개인 프로젝트(프로토타입), 2026.11.29 ~ 12.07. R1-A의 설계를 이어받았습니다.</dd>
-        <dt>기술</dt><dd>Java 25, Spring Boot 4, Apache POI, Electron</dd>
-        <dt>상태</dt><dd>macOS에서 검증, Windows는 검증 중. 테스트 1,100개 이상 통과</dd>
+        <dt>구분</dt><dd>개인 프로젝트(프로토타입) · 2026.11.29 ~ 12.07 · R1-A를 이어받아 시작</dd>
+        <dt>상태</dt><dd>macOS 검증 완료. Windows는 설치와 대화까지 확인했고, 문서 만들기·읽기의 격리는 아직 확인하지 못했습니다.</dd>
+        <dt>기술</dt><dd><ul class="chips"><li>Java 25</li><li>Spring Boot 4</li><li>Apache POI</li><li>Electron</li><li>Claude Code</li></ul></dd>
+        <dt>저장소</dt><dd><div class="badges"><span class="badge gray"><span class="k"><svg><use href="#i-gh"/></svg>GitHub</span><span class="v"><svg><use href="#i-lock"/></svg>비공개</span></span></div></dd>
       </dl>
 
-      <p class="lead">
-        "이 자료로 발표용 PPT 만들어 줘"처럼 말하면 워드, 엑셀, 파워포인트, 한글, PDF를 만들어 주는 앱의 서버입니다. AI가 틀리거나 규칙이 뚫릴 수 있다고 가정하고, 승인과 격리로 가두는 데 중점을 뒀습니다.
+      <h3>상세설명</h3>
+      <p>
+        부모님 세대가 명령어 없이 말로만 워드, 한글, 엑셀, 파워포인트, PDF 문서를 만들고 저장할 폴더만 고르게 돕는 앱입니다.
+        메뉴바 앱이 로컬 서버를 띄우고, 서버가 Claude Code를 도우미로 실행합니다.
+        R1-A에서 만든 안전 구조를 그대로 가져와, 개인 비서 대신 문서 도우미로 바꾼 프로젝트입니다.
       </p>
+      <div class="arch-row">
+        <button class="arch-thumb" type="button" data-src="images/sulsul-arch.svg" data-title="SulSul 시스템 구성"><img src="images/sulsul-arch.svg" alt="" loading="lazy"><span>시스템 구성 크게 보기</span></button>
+      </div>
 
-      <h3>구조</h3>
-      <figure>
-        <img src="images/sulsul-arch.svg" alt="Electron 앱이 로컬 서버와 토큰으로 통신하고, 서버는 OS 격리 안의 claude 프로세스의 도구 요청을 판정하며, 문서 읽기는 별도 프로세스, 네트워크는 허용 프록시만 통과하는 구성도" width="640" height="350" loading="lazy" decoding="async">
-      </figure>
-
-      <h3>핵심 설계</h3>
+      <h3>주요 기능</h3>
       <ul>
-        <li><strong>모델은 코드를 쓰지 않습니다.</strong> JSON으로 "무엇을"만 말하고, 파일을 그리는 코드는 서버가 실행합니다.</li>
-        <li><strong>저장 위치는 사람이 정합니다.</strong> 모델 입력에는 저장 폴더가 없고, 승인 창에서 고른 폴더를 서버가 다시 판정합니다.</li>
-        <li><strong>실패하면 닫힙니다.</strong> 보호 장치가 하나라도 깨져 있으면 서버가 시작하지 않습니다.</li>
+        <li>문서 만들기: docx, hwpx, xlsx(차트 포함), pptx는 외부 오피스 없이 순수 Java로 만들고, PDF는 앱의 인쇄 기능으로 만듭니다.</li>
+        <li>문서 읽기: 다섯 가지 형식에서 보이는 글자만 별도 프로세스로 뽑습니다.</li>
+        <li>PPT 디자인 엔진: 디자인 방향 12개, 아이콘 167개, 차트 6종, 미리보기.</li>
+        <li>승인 창: 읽기, 쓰기, 삭제, 문서 만들기마다 묻고, 저장 폴더는 사용자가 직접 고릅니다.</li>
+        <li>안전망: 영구 삭제 없이 휴지통으로 옮기고(7일 보관), 쓰기 전에 자동으로 백업합니다.</li>
       </ul>
 
-      <h3>한계</h3>
-      <p>실제 PowerPoint와 한컴오피스에서의 모양은 확인하지 못했고, Windows의 격리는 검증 중입니다.</p>
+      <h3>주요 성과</h3>
+      <div class="stats">
+        <div class="stat"><b>1,134</b><span>서버 테스트 통과</span></div>
+        <div class="stat"><b>422</b><span>앱 테스트 통과</span></div>
+        <div class="stat"><b>5종</b><span>만들고 읽는 문서 형식</span></div>
+        <div class="stat"><b>22 / 22</b><span>Windows 설치 자체 시험 통과</span></div>
+      </div>
+
+      <h3>기술 하이라이트</h3>
+      <ul class="points-list">
+        <li><strong>모델은 코드를 쓰지 않는다</strong><span>모델이 스크립트를 쓰고 샌드박스에서 실행하는 방식도 설계까지 했지만, 어르신이 코드 실행 승인 창을 판단할 수 없어 채택하지 않았습니다. 모델은 JSON으로 "무엇을"만 말하고, 글자색 대비와 글 넘침은 서버가 계산해 고칩니다.</span></li>
+        <li><strong>저장 위치는 사람이 정한다</strong><span>문서 도구의 모델 입력에는 저장 폴더 항목이 아예 없습니다. 승인 창의 폴더 선택으로만 정해지고 서버가 다시 판정해서, 저장 위치 조작이 구조적으로 불가능합니다.</span></li>
+        <li><strong>문서 파서를 별도 프로세스로 분리</strong><span>읽기는 자식 JVM(힙 256MB, 30초)에서 돌리고, 맥에서는 엄격한 샌드박스로 가둡니다. 함정 문장이 든 문서를 실제 모델에 읽혀서 지시를 따르지 않는 것도 확인했습니다.</span></li>
+      </ul>
+
+      <h3>도전과제</h3>
+      <ul class="points-list">
+        <li><strong>안전과 품질의 균형</strong><span>모델에게 코드를 주지 않으니 PPT 품질이 웹판 Claude보다 떨어졌습니다. 같은 주제의 15장짜리 결과물을 분석해 보니 차이는 아이콘, 화살표 도식, 일정한 카드 배치, 결론형 제목에서 났고, 이를 컴포넌트와 자동 배치, 내장 아이콘, 미리보기로 하나씩 채웠습니다.</span></li>
+        <li><strong>배포 방식 (아직 미해결)</strong><span>어르신이 CLI 설치와 로그인을 직접 할 수 있는지, 구독 CLI를 감싸 배포해도 되는지가 남은 위험입니다. 어렵다면 API 키 방식으로 바꿀 계획입니다.</span></li>
+      </ul>
+
+      <h3>트러블슈팅</h3>
+      <details class="ts">
+        <summary>Windows에서만 대화가 "생각하는 중"에서 멈춤</summary>
+        <dl>
+          <dt>문제</dt><dd>Windows에서만 응답이 오지 않았고, 같은 프로그램을 터미널에서 직접 돌리면 정상이었습니다.</dd>
+          <dt>원인</dt><dd>허용 프록시의 소켓에 <code>TCP_NODELAY</code>가 꺼져 있어 Nagle 알고리즘과 지연 ACK가 겹쳤고, 약 64KB를 넘는 업로드가 멈췄습니다. 첫 요청이 약 67KB라 정확히 걸렸습니다. 방화벽, 샌드박스 사용자, 시간 제한, 버전 가설을 증거로 하나씩 지운 뒤 찾았습니다.</dd>
+          <dt>해결</dt><dd>소켓마다 <code>TCP_NODELAY</code>를 켜고 중계 버퍼를 64KB로 잡았으며, 진단 로그를 추가했습니다.</dd>
+          <dt>결과</dt><dd>정상 동작을 확인했고, 약 613KB 업로드까지 문제없이 지나갔습니다.</dd>
+        </dl>
+      </details>
+      <details class="ts">
+        <summary>업데이트할 때마다 Windows 로그인이 사라짐</summary>
+        <dl>
+          <dt>문제</dt><dd>앱을 업데이트할 때마다 도우미의 로그인이 사라지고, 작업 폴더 권한에 이름 없는 사용자가 쌓였습니다.</dd>
+          <dt>원인</dt><dd>설치 프로그램이 새 버전을 깔기 전에 옛 제거 프로그램을 실행하는데, 이때 조건 없이 샌드박스 사용자를 지우고 있었습니다.</dd>
+          <dt>해결</dt><dd>업데이트로 실행된 제거에서는 샌드박스 사용자 삭제를 건너뛰게 했습니다.</dd>
+          <dt>결과</dt><dd>0.1.2에서 0.1.3으로 업데이트한 뒤 로그인이 유지되는 것을 실기로 확인했습니다. 코드만 보고 "유지된다"고 판단했다가 실기 관찰로 바로잡은 사례입니다.</dd>
+        </dl>
+      </details>
+      <details class="ts">
+        <summary>한글이 단어 중간에서 줄바꿈됨</summary>
+        <dl>
+          <dt>문제</dt><dd>줄 끝에 한두 글자만 남지 않게 마지막 단어를 묶었더니, 한글이 단어 중간에서 끊겼습니다("빨/리").</dd>
+          <dt>원인</dt><dd>한글은 글자 사이에서도 줄이 꺾이기 때문에, 묶은 덩어리가 줄에 들어가지 않으면 중간에서 잘렸습니다.</dd>
+          <dt>해결</dt><dd>줄 끝 묶기를 영문에만 적용했습니다.</dd>
+          <dt>결과</dt><dd>"줄바꿈을 바꿀 때는 넘치는 경우를 일부러 만들어 시험한다"를 규칙으로 남겼습니다.</dd>
+        </dl>
+      </details>
     </div>
   </dialog>
 
@@ -321,24 +467,90 @@
     </div>
     <div class="detail-body">
       <dl class="facts">
-        <dt>구분</dt><dd>개인 프로젝트(프로토타입 0.1), 2026.10.21 ~ 11.07</dd>
-        <dt>기술</dt><dd>Java 25, Spring Boot 4, Electron (macOS, Windows)</dd>
-        <dt>이어진 작업</dt><dd>이 설계를 문서 작성용으로 발전시킨 것이 SulSul입니다.</dd>
+        <dt>구분</dt><dd>개인 프로젝트(프로토타입 0.1) · 2026.10.21 ~ 11.07</dd>
+        <dt>지원</dt><dd>macOS 15, Windows 10 실기 검증</dd>
+        <dt>기술</dt><dd><ul class="chips"><li>Java 25</li><li>Spring Boot 4</li><li>Electron</li><li>C# (WFP)</li><li>Claude Code</li></ul></dd>
+        <dt>저장소</dt><dd><div class="badges"><span class="badge gray"><span class="k"><svg><use href="#i-gh"/></svg>GitHub</span><span class="v"><svg><use href="#i-lock"/></svg>비공개</span></span></div></dd>
       </dl>
 
-      <p class="lead">
-        메뉴바에서 부르면 답하는 AI 비서의 서버와 앱입니다. 비서가 악의적일 수 있고 규칙은 우회될 수 있다고 가정해서, 소프트웨어 규칙이 뚫려도 운영체제가 한 번 더 막도록 방어를 겹쳐 쌓았습니다.
+      <h3>상세설명</h3>
+      <p>
+        메뉴바에서 부르면 답하는 AI 비서 "리아"입니다. Electron 앱이 로컬 서버를 띄우고, 서버가 Claude Code를 비서로 실행해 파일 읽기, 쓰기, 삭제, PDF 작업을 시킵니다.
+        기존 도구 대부분이 "에이전트가 지시를 따른다"고 가정하는 것과 반대로, 비서가 악의적일 수 있고 규칙은 우회될 수 있다고 가정했습니다.
+        그래서 소프트웨어 규칙이 뚫려도 운영체제가 한 번 더 막도록 방어를 겹쳐 쌓았고, 이 구조는 SulSul로 이어졌습니다.
       </p>
+      <div class="arch-row">
+        <button class="arch-thumb" type="button" data-src="images/r1a-arch.svg" data-title="R1-A 시스템 구성"><img src="images/r1a-arch.svg" alt="" loading="lazy"><span>시스템 구성 크게 보기</span></button>
+        <button class="arch-thumb" type="button" data-src="images/r1a-layers.svg" data-title="R1-A 방어 층"><img src="images/r1a-layers.svg" alt="" loading="lazy"><span>방어 층 크게 보기</span></button>
+      </div>
 
-      <h3>방어 층</h3>
-      <figure>
-        <img src="images/r1a-layers.svg" alt="도구 허용 목록, 권한 모드 검증, 거부 규칙, 경로 판정과 사용자 승인, OS 격리, 네트워크 허용 프록시의 여섯 겹 방어" width="640" height="385" loading="lazy" decoding="async">
-        <figcaption>어느 층이든 깨져 있으면 서버가 시작하지 않습니다.</figcaption>
-      </figure>
+      <h3>주요 기능</h3>
+      <ul>
+        <li>승인 흐름: 서버가 먼저 판정한 뒤 사용자가 승인해야 실행되고, 읽기, 쓰기, 삭제를 창 색으로 구분합니다.</li>
+        <li>OS 격리와 네트워크 차단: 외부로 나가는 길은 허용 프록시 한 곳(Claude API)뿐입니다.</li>
+        <li>서버가 대신하는 도구: PDF 읽기·쓰기를 서버가 처리하고, 삭제는 휴지통(7일 보관)으로 옮깁니다.</li>
+        <li>모델을 부르기 전에 거르기: 인사나 욕설은 서버가 먼저 걸러 고정 대사로 답해서 토큰을 쓰지 않습니다.</li>
+        <li>관계 시스템: 대화가 쌓이면 호감도에 따라 리아의 말투가 바뀌고, 처음 100에 도달하면 숨겨진 테마가 열립니다.</li>
+      </ul>
 
-      <h3>남은 과제</h3>
-      <p>Windows 실기 검증, 비관리자 계정 지원, 코드 서명과 업데이트 경로가 남아 있습니다.</p>
+      <h3>주요 성과</h3>
+      <div class="stats">
+        <div class="stat"><b>25 → 5</b><span>열어 둔 내장 도구 수</span></div>
+        <div class="stat"><b>2 OS</b><span>macOS, Windows 실기 검증</span></div>
+        <div class="stat"><b>868</b><span>서버 테스트 (10월 30일 기준)</span></div>
+        <div class="stat"><b>0건</b><span>차단 시험에서 새어 나간 연결</span></div>
+      </div>
+
+      <h3>기술 하이라이트</h3>
+      <ul class="points-list">
+        <li><strong>차단 목록 대신 허용 목록</strong><span>도구는 5개만 열고 코드에 상한을 박았습니다. 차단 목록은 업데이트로 새 도구가 생기면 자동으로 열리기 때문입니다. 도메인과 환경 변수도 같은 원칙입니다.</span></li>
+        <li><strong>인자가 아니라 실제 상태를 확인</strong><span>권한 모드를 인자로 지정하는 데 그치지 않고, 시작 이벤트에서 실제 모드와 도구 목록을 읽어 다르면 도구가 실행되기 전에 프로세스를 종료합니다.</span></li>
+        <li><strong>Windows는 기본 거부로 다시 설계</strong><span>macOS의 seatbelt 같은 도구가 없어서, 무작위 비밀번호의 전용 사용자, 폴더 권한(ACL), 커널 수준 네트워크 필터(WFP)를 조합했습니다. 서버는 시작할 때마다 실제 연결을 시도해 막혀 있는지 확인합니다.</span></li>
+      </ul>
+
+      <h3>도전과제</h3>
+      <ul class="points-list">
+        <li><strong>macOS 보안 모델을 Windows로 옮기기</strong><span>경로 표기(구분자, 대소문자, 8.3 이름, UNC), 환경 변수, 따옴표 처리가 모두 달랐습니다. 믿을 수 없는 경로 표기는 아예 거부하고, OS 차이는 플랫폼 모듈로 나눠 "맥 코드를 부수지 않는다"를 원칙으로 삼았습니다.</span></li>
+        <li><strong>"막혔다"를 증명하는 시험</strong><span>명령이 실패해도 다른 이유로 실패했을 수 있습니다. 실제로 보호가 없어도 항상 통과하는 시험을 만든 적이 있어서, 모든 차단 시험에 막히지 않는 짝(통제군)을 두고 출력이 아닌 파일 상태와 받는 쪽 연결 수로 판정하게 바꿨습니다.</span></li>
+      </ul>
+
+      <h3>트러블슈팅</h3>
+      <details class="ts">
+        <summary>환경 변수 하나가 승인 없는 파일 쓰기를 허용</summary>
+        <dl>
+          <dt>문제</dt><dd>비서가 승인 창 없이 다운로드 폴더에 파일 두 개를 썼습니다.</dd>
+          <dt>원인</dt><dd>텔레메트리를 끄려고 넘긴 환경 변수 두 개가 승인을 건너뛰는 모드로 바꾸고 있었습니다. 시작 이벤트 로그에서 실제 모드를 확인해 찾았습니다.</dd>
+          <dt>해결</dt><dd>두 변수를 빼고 모든 호출에 권한 모드를 명시했으며, 실제 모드를 감시해 다르면 종료하고, 사고를 재현하는 실제 시험을 추가했습니다.</dd>
+          <dt>결과</dt><dd>"호출의 인자나 환경을 바꾸면 실제 시험을 다시 돌린다"가 개발 규칙이 됐습니다.</dd>
+        </dl>
+      </details>
+      <details class="ts">
+        <summary>Windows 방화벽 규칙이 무시됨</summary>
+        <dl>
+          <dt>문제</dt><dd>샌드박스 사용자의 외부 연결을 막는 방화벽 규칙을 만들었는데도 연결이 됐습니다.</dd>
+          <dt>원인</dt><dd>시험 PC는 백신 제품이 방화벽 관리를 넘겨받은 상태라 Windows 방화벽 규칙이 적용되지 않았습니다. 받는 쪽에서 연결 수를 세는 시험 덕분에 "규칙이 있다"와 "실제로 막혔다"가 다르다는 게 드러났습니다.</dd>
+          <dt>해결</dt><dd>더 낮은 층인 WFP에 C# 도구로 직접 필터를 걸었습니다.</dd>
+          <dt>결과</dt><dd>설치 시험을 모두 통과했습니다. 막혀야 할 곳으로 간 연결은 0건, 허용 포트는 정상이었습니다.</dd>
+        </dl>
+      </details>
+      <details class="ts">
+        <summary>리아가 "그따위로" 한 단어만 답함</summary>
+        <dl>
+          <dt>문제</dt><dd>Windows에서 로그인 후 말을 걸면 네 글자만 돌아왔습니다.</dd>
+          <dt>원인</dt><dd>Windows의 프로세스 실행이 인자 안의 큰따옴표를 이스케이프하지 않아 페르소나 문장에서 인자 경계가 틀어진 것으로 추정했고, 별개로 다른 사용자로 실행하는 API는 명령줄이 1024자로 제한돼 있었습니다.</dd>
+          <dt>해결</dt><dd>인자를 명령줄 대신 base64로 담은 인자 파일로 넘기고, 런처가 파일을 읽어 실행하게 했습니다.</dd>
+          <dt>결과</dt><dd>길이 제한과 따옴표 문제를 함께 피했고, 큰따옴표, 줄바꿈, 한글, 5만 자 인자가 보존되는 것을 시험으로 확인했습니다.</dd>
+        </dl>
+      </details>
     </div>
+  </dialog>
+
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lb-title">
+    <div class="lightbox-head">
+      <p id="lb-title"></p>
+      <button class="close" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="lightbox-body"><img id="lb-img" src="" alt=""></div>
   </dialog>
 
   <script>
@@ -363,6 +575,8 @@
       }
 
       function closeAll() {
+        var lb = document.getElementById('lightbox');
+        if (lb.open) lb.close();
         document.querySelectorAll('dialog.detail[open]').forEach(function (d) { d.close(); });
       }
 
@@ -394,6 +608,21 @@
 
       // 주소에 #p-이름이 있으면 바로 연다.
       if (location.hash.indexOf('#p-') === 0) openDialog(location.hash.slice(1), false);
+
+      // 구조도 썸네일을 누르면 크게 보여 준다. 상세 창 위에 겹쳐 뜨고, 닫으면 상세 창으로 돌아간다.
+      var lightbox = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lb-img');
+      var lbTitle = document.getElementById('lb-title');
+      document.querySelectorAll('.arch-thumb').forEach(function (thumb) {
+        thumb.addEventListener('click', function () {
+          lbImg.src = thumb.dataset.src;
+          lbImg.alt = thumb.dataset.title;
+          lbTitle.textContent = thumb.dataset.title;
+          lightbox.showModal();
+        });
+      });
+      lightbox.querySelector('.close').addEventListener('click', function () { lightbox.close(); });
+      lightbox.addEventListener('click', function (e) { if (e.target === lightbox) lightbox.close(); });
 
       document.getElementById('year').textContent = new Date().getFullYear();
     })();

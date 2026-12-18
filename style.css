@@ -143,6 +143,81 @@ figcaption { margin-top: 6px; color: var(--muted); font-size: .82rem; }
 
 .todo li { color: var(--muted); }
 
+/* 기술 칩 */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0 !important; }
+.chips li {
+  margin: 0; padding: 1px 10px; font-size: .8rem; line-height: 1.7; white-space: nowrap;
+  background: var(--bg); border: 1px solid var(--line); border-radius: 999px; color: var(--fg);
+}
+.card .chips { margin-top: auto; }
+.card .chips li { font-size: .74rem; padding: 0 8px; background: var(--soft); color: var(--muted); }
+
+/* README 스타일 배지 링크 */
+.badges { display: flex; flex-wrap: wrap; gap: 8px; }
+.badge {
+  display: inline-flex; align-items: stretch; overflow: hidden; border-radius: 4px;
+  font-size: .78rem; line-height: 1; text-decoration: none; color: #fff;
+}
+.badge span { display: inline-flex; align-items: center; gap: 5px; padding: 5px 8px; }
+.badge .k { background: #3a3f45; }
+.badge .v { background: #0b57d0; font-weight: 600; }
+.badge svg { width: 13px; height: 13px; fill: currentColor; }
+.badge:hover .v { background: #0842a0; }
+.badge.gray .v { background: #6b7280; }
+@media (prefers-color-scheme: dark) {
+  .badge .k { background: #2f3439; }
+  .badge .v { background: #1a5fd0; }
+}
+
+/* 주요 성과 숫자 */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 4px 0 12px; }
+.stat { padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; }
+.stat b { display: block; font-size: 1.25rem; line-height: 1.3; }
+.stat span { font-size: .8rem; color: var(--muted); }
+
+/* 기술 하이라이트, 도전과제 */
+.points-list { list-style: none; padding: 0 !important; margin: 0; display: grid; gap: 10px; }
+.points-list li { margin: 0; padding: 12px 14px; background: var(--soft); border-radius: 8px; }
+.points-list li strong { display: block; margin-bottom: 2px; font-size: .94rem; }
+.points-list li span { color: var(--muted); font-size: .9rem; }
+
+/* 아키텍처 썸네일: 누르면 크게 보기 */
+.arch-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin: 4px 0 8px; }
+.arch-thumb {
+  all: unset; box-sizing: border-box; cursor: zoom-in; display: block;
+  border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--soft);
+}
+.arch-thumb img { display: block; width: 100%; height: 110px; object-fit: cover; object-position: center; }
+.arch-thumb span { display: block; padding: 7px 10px; font-size: .82rem; color: var(--muted); background: var(--bg); border-top: 1px solid var(--line); }
+.arch-thumb:hover { border-color: var(--muted); }
+.arch-thumb:hover span { color: var(--fg); }
+.arch-thumb:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+dialog.lightbox {
+  width: min(96vw, 1000px); max-height: 94vh; padding: 0; overflow: auto;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--fg);
+}
+dialog.lightbox:focus, dialog.lightbox:focus-visible { outline: none; }
+dialog.lightbox::backdrop { background: rgba(0, 0, 0, .7); }
+.lightbox-head { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.lightbox-head p { margin: 0; font-size: .9rem; font-weight: 600; }
+.lightbox-body { padding: 16px; overflow-x: auto; }
+.lightbox-body img { display: block; width: 100%; min-width: 560px; height: auto; border-radius: 6px; }
+
+/* 트러블슈팅: 눌러서 펼치기 */
+details.ts { border: 1px solid var(--line); border-radius: 8px; margin-bottom: 8px; }
+details.ts summary {
+  cursor: pointer; padding: 11px 14px; font-weight: 600; font-size: .94rem; list-style: none;
+  display: flex; gap: 10px; align-items: baseline;
+}
+details.ts summary::-webkit-details-marker { display: none; }
+details.ts summary::before { content: "+"; color: var(--muted); font-weight: 400; width: 10px; flex: none; }
+details.ts[open] summary::before { content: "−"; }
+details.ts summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 8px; }
+details.ts dl { display: grid; grid-template-columns: 44px 1fr; gap: 6px 12px; margin: 0; padding: 0 14px 14px 34px; font-size: .9rem; }
+details.ts dt { color: var(--muted); }
+details.ts dd { margin: 0; }
+
 /* 연락처 */
 .contact-list { list-style: none; padding: 0; margin: 0; }
 .contact-list li { margin-bottom: 4px; }
@@ -163,6 +238,8 @@ figcaption { margin-top: 6px; color: var(--muted); font-size: .82rem; }
   figure img { min-width: 560px; }
   .facts { grid-template-columns: 1fr; gap: 0; }
   .facts dd { margin-bottom: 8px; }
+  details.ts dl { grid-template-columns: 1fr; gap: 0; padding-left: 14px; }
+  details.ts dd { margin-bottom: 8px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
