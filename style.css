@@ -306,7 +306,7 @@ dialog.detail.tabbed .detail-body {
 }
 .pt-text::before { display: block; }
 .pt-text strong { display: block; margin-bottom: 2px; font-size: .94rem; }
-.pt-text span { color: var(--muted); font-size: .9rem; }
+.pt-text span { color: var(--muted); font-size: .9rem; word-break: keep-all; }
 .pt-fig { width: 100%; max-width: 270px; height: auto; justify-self: end; overflow: visible; }
 .pt-fig text { font-family: inherit; }
 .f-box { fill: var(--bg); stroke: var(--line); stroke-width: 1.2; }
