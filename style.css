@@ -369,7 +369,7 @@ dialog.detail.tabbed .detail-body {
 }
 .motto-banner > * { position: relative; }
 .motto-label { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
-.motto-banner .motto { margin: 0 !important; font-size: 1.35rem !important; font-weight: 700; line-height: 1.45; color: #fff; }
+.motto-banner .motto { word-break: keep-all; margin: 0 !important; font-size: 1.35rem !important; font-weight: 700; line-height: 1.45; color: #fff; }
 /* 배너 배경을 영상(또는 포스터)으로 채운다 */
 .motto-banner.has-media::before { display: none; }
 .motto-banner > video.banner-media {
