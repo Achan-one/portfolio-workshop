@@ -108,7 +108,7 @@ h1, h2, h3, h4 { line-height: 1.4; }
 
 /* 상세 창 */
 dialog.detail {
-  width: min(94vw, 800px); max-height: 90vh; padding: 0; overflow: auto; overscroll-behavior: contain;
+  width: min(94vw, 960px); max-height: 90vh; padding: 0; overflow: auto; overscroll-behavior: contain;
   border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--fg);
 }
 dialog.detail:focus, dialog.detail:focus-visible { outline: none; }
@@ -212,7 +212,7 @@ figcaption { margin-top: 6px; color: var(--muted); font-size: .82rem; }
 
 /* 상세 창 탭: 스크립트가 h3 단위로 패널을 만든다 */
 /* 창 높이를 고정하고, 본문이 남는 높이를 채운다 */
-dialog.detail.tabbed { height: min(84vh, 720px); }
+dialog.detail.tabbed { height: min(88vh, 820px); } /* 데스크톱 화면 비율에 가깝게 */
 dialog.detail.tabbed[open] { display: flex; flex-direction: column; overflow: hidden; }
 dialog.detail.tabbed .detail-head { position: static; flex: none; }
 dialog.detail.tabbed .detail-body {
@@ -375,6 +375,7 @@ dialog.detail.tabbed .detail-body {
 .motto-banner > video.banner-media {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 32%;
 }
+.motto-banner > video.media-r1a { object-position: 64% 18%; }
 .motto-banner.has-media::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(to top, rgba(8, 6, 16, .88) 0%, rgba(8, 6, 16, .45) 38%, rgba(8, 6, 16, 0) 70%);
