@@ -1212,15 +1212,15 @@ html[lang="ja"] *, html[lang="ja"] *::before, html[lang="ja"] *::after { word-br
 .facts dd:has(> .chips) { margin-bottom: -6px; }
 
 /* ───────── 상세설명 탭: 배경, 사용 흐름 4단계, 구성 ───────── */
-.tab-panel.is-detail:not([hidden]) { display: flex; flex-direction: column; gap: 14px; flex: 1 1 0; min-height: 0; }
+.tab-panel.is-detail:not([hidden]) { display: flex; flex-direction: column; gap: 14px; flex: 1 0 auto; }
 .dt-label { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: .78rem; font-weight: 700; letter-spacing: .08em; color: var(--accent); }
 .dt-label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 .dt-bg { display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: center; padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; background: linear-gradient(135deg, var(--accent-soft), transparent 70%); }
 .dt-bg .feat-ico { width: 44px; height: 44px; }
 .detail-body .dt-bg p { margin: 0; font-size: .93rem; line-height: 1.75; word-break: keep-all; }
-.dt-flow-wrap { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
-.dt-flow { flex: 1; min-height: 0; list-style: none; margin: 0; padding: 0 !important; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; counter-reset: dt; }
-.dt-flow li { position: relative; min-height: 0; display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 14px 14px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--soft); counter-increment: dt; }
+.dt-flow-wrap { flex: 1 0 auto; display: flex; flex-direction: column; }
+.dt-flow { flex: 1 0 auto; list-style: none; margin: 0; padding: 0 !important; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; counter-reset: dt; }
+.dt-flow li { position: relative; display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 14px 14px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--soft); counter-increment: dt; }
 .dt-flow li::before { display: none; }
 .dt-flow li:not(:last-child)::after { content: ""; position: absolute; z-index: 1; right: -12px; top: 34px; width: 10px; height: 10px; border-top: 2px solid var(--accent); border-right: 2px solid var(--accent); transform: rotate(45deg); }
 .dt-flow .feat-ico { align-self: flex-start; }
@@ -1291,7 +1291,7 @@ html[lang="ja"] *, html[lang="ja"] *::before, html[lang="ja"] *::after { word-br
 .detail-body .dt-st .dt-st-h { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; font-size: .78rem; font-weight: 700; letter-spacing: .04em; color: var(--accent); }
 .dt-st-h svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 /* 사용 흐름을 세로로 날씬하게: 아이콘은 제목 옆, 미리보기는 남는 높이만 */
-.dt-flow li { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); column-gap: 10px; row-gap: 6px; padding: 12px; }
+.dt-flow li { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 10px; row-gap: 6px; padding: 12px; }
 .dt-flow li > .feat-ico { width: 32px; height: 32px; border-radius: 9px; align-self: center; }
 .dt-flow li > .feat-ico svg { width: 17px; height: 17px; }
 .dt-flow li > strong { align-self: center; }
@@ -1300,3 +1300,20 @@ html[lang="ja"] *, html[lang="ja"] *::before, html[lang="ja"] *::after { word-br
 .dt-flow .feat-ico::after { margin: -22px 0 0 22px; width: 16px; height: 16px; font-size: .62rem; }
 .dt-flow li:not(:last-child)::after { top: 22px; }
 @media (max-width: 720px) { .dt-story { grid-template-columns: 1fr; } .dt-st:not(:last-child)::after { right: auto; left: 22px; top: auto; bottom: -11px; transform: rotate(135deg); } }
+/* 상세설명을 데스크톱 높이 안에 담기 위한 간격 조정 */
+.tab-panel.is-detail:not([hidden]) { gap: 10px; padding-top: 16px; }
+.detail-body .dt-st p { font-size: .8rem; line-height: 1.55; }
+.dt-st { padding: 10px 12px; }
+.dt-label { margin-bottom: 6px; }
+.dt-flow { gap: 12px; }
+.dt-flow li { padding: 10px 11px; row-gap: 5px; }
+.dt-flow span { font-size: .8rem; line-height: 1.55; }
+.dt-flow li > .dt-shot { min-height: 0; padding: 6px; }
+.dt-scope li { padding: 7px 10px; }
+.dt-scope b { font-size: .82rem; }
+.dt-scope span { font-size: .75rem; line-height: 1.45; }
+@media (max-width: 720px) {
+  .tab-panel.is-detail:not([hidden]), .dt-flow-wrap, .dt-flow { flex: none; }
+  .dt-flow li > .dt-shot { min-height: 52px; }
+}
+@media (max-width: 720px) { .sh-kinds { gap: 3px; } .sh-kinds i { padding: 3px 5px; } }
