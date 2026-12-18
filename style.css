@@ -71,6 +71,7 @@ h1, h2, h3, h4 { line-height: 1.4; }
 .tech { display: grid; grid-template-columns: 100px 1fr; gap: 6px 16px; margin: 0; font-size: .95rem; }
 .tech dt { color: var(--muted); }
 .tech dd { margin: 0; }
+.section .sub-h2 { margin-top: 48px; }
 
 /* 프로젝트 카드 */
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }

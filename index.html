@@ -4,11 +4,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Achan | 백엔드 개발자 포트폴리오</title>
-  <meta name="description" content="테스트와 측정으로 확인하며 Java·Spring Boot 서버를 만드는 백엔드 개발자 Achan의 포트폴리오입니다.">
-  <meta name="author" content="Achan">
+  <title>NEKORY | 백엔드 개발자 포트폴리오</title>
+  <meta name="description" content="테스트와 측정으로 확인하며 Java·Spring Boot 서버를 만드는 백엔드 개발자 NEKORY의 포트폴리오입니다.">
+  <meta name="author" content="NEKORY">
 
-  <meta property="og:title" content="Achan | 백엔드 개발자 포트폴리오">
+  <meta property="og:title" content="NEKORY | 백엔드 개발자 포트폴리오">
   <meta property="og:description" content="테스트와 측정으로 확인하며 Java·Spring Boot 서버를 만드는 백엔드 개발자">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
@@ -19,8 +19,10 @@
   {
     "@context": "https://schema.org",
     "@type": "Person",
-    "name": "Achan",
+    "name": "NEKORY",
     "jobTitle": "Backend Developer",
+    "alumniOf": "강원대학교",
+    "knowsLanguage": ["ko", "ja"],
     "email": "mailto:bluehero99@gmail.com",
     "sameAs": ["https://github.com/Achan-one"]
   }
@@ -32,19 +34,24 @@
 
   <nav class="nav" aria-label="주 메뉴">
     <div class="wrap nav-inner">
-      <a class="brand" href="#top">Achan</a>
+      <a class="brand" href="#top">NEKORY</a>
       <ul class="nav-links">
         <li><a href="#approach">일하는 방식</a></li>
         <li><a href="#projects">프로젝트</a></li>
+        <li><a href="#profile">이력</a></li>
         <li><a href="#contact">연락처</a></li>
       </ul>
     </div>
   </nav>
 
   <header class="wrap hero" id="top">
-    <h1>백엔드 개발자 Achan</h1>
+    <h1>백엔드 개발자 NEKORY</h1>
     <p>
-      Java와 Spring Boot로 서버를 만듭니다. 만든 것이 실제로 맞게 동작하는지 테스트와 측정으로 확인하는 편이고,
+      관광경영학을 전공하고 도쿄 긴자의 호텔에서 1년 반 동안 호텔리어로 일하다가 개발자의 길을 택했습니다.
+      지금은 프로그래머스 데브코스에서 공부하며 Java와 Spring Boot로 서버를 만들고 있습니다.
+    </p>
+    <p>
+      만든 것이 실제로 맞게 동작하는지 테스트와 측정으로 확인하는 편이고,
       요청이 동시에 들어와도 데이터가 어긋나지 않게 하는 것과 인증, 권한 같은 보안을 처음부터 챙기려고 합니다.
     </p>
     <p class="sub">
@@ -90,14 +97,6 @@
       </div>
     </div>
 
-    <h2 style="margin-top:56px">기술</h2>
-    <dl class="tech">
-      <dt>언어</dt><dd>Java, TypeScript</dd>
-      <dt>백엔드</dt><dd>Spring Boot, Spring Security, Spring Data JPA, Flyway</dd>
-      <dt>데이터베이스</dt><dd>MySQL</dd>
-      <dt>프론트엔드</dt><dd>React, Electron</dd>
-      <dt>테스트·배포</dt><dd>JUnit, Testcontainers, Docker, GitHub Actions</dd>
-    </dl>
   </section>
 
   <main class="wrap section" id="projects" aria-labelledby="projects-title">
@@ -121,7 +120,7 @@
         <div class="body">
           <h3><button class="open" type="button" data-dialog="p-hotel">Hotel PMS</button></h3>
           <p class="meta">호텔 객실 자동 배정 · 개인 프로젝트</p>
-          <p class="summary">191실 호텔의 예약, 객실 배정, 회계를 다루는 백엔드입니다. 투숙객의 요청 메모를 AI가 태그로 바꾸고 배정은 점수 알고리즘이 합니다.</p>
+          <p class="summary">호텔리어로 일했던 분야의 시스템을 직접 만들었습니다. 191실 호텔의 예약, 객실 배정, 회계를 다루고, 투숙객의 요청 메모를 AI가 태그로 바꾸면 배정은 점수 알고리즘이 합니다.</p>
           <p class="stack">Spring Boot, MySQL, Gemini, React</p>
           <p class="more">구조와 상세 보기</p>
         </div>
@@ -152,6 +151,26 @@
     </div>
   </main>
 
+  <section class="wrap section" id="profile" aria-labelledby="profile-title">
+    <h2 id="profile-title">이력</h2>
+    <dl class="tech">
+      <dt>교육</dt><dd>프로그래머스 데브코스 (수강 중)</dd>
+      <dt>경력</dt><dd>호텔리어, 일본 도쿄 긴자 (1년 반)</dd>
+      <dt>학력</dt><dd>강원대학교 강릉캠퍼스 관광경영학과 졸업</dd>
+      <dt>자격</dt><dd>JLPT N1</dd>
+      <dt>활동</dt><dd>유튜브 채널 '네코리' 운영. 구독자 최대 7만 명 (현재 휴식 중)</dd>
+    </dl>
+
+    <h2 class="sub-h2">기술</h2>
+    <dl class="tech">
+      <dt>언어</dt><dd>Java, TypeScript</dd>
+      <dt>백엔드</dt><dd>Spring Boot, Spring Security, Spring Data JPA, Flyway</dd>
+      <dt>데이터베이스</dt><dd>MySQL</dd>
+      <dt>프론트엔드</dt><dd>React, Electron</dd>
+      <dt>테스트·배포</dt><dd>JUnit, Testcontainers, Docker, GitHub Actions</dd>
+    </dl>
+  </section>
+
   <section class="wrap section" id="contact" aria-labelledby="contact-title">
     <h2 id="contact-title">연락처</h2>
     <ul class="contact-list">
@@ -161,7 +180,7 @@
   </section>
 
   <footer class="wrap foot">
-    <p>© <span id="year">2026</span> Achan</p>
+    <p>© <span id="year">2026</span> NEKORY</p>
   </footer>
 
   <!-- 상세 창 -->
@@ -220,6 +239,7 @@
     <div class="detail-body">
       <dl class="facts">
         <dt>구분</dt><dd>개인 프로젝트, 2026.09.18 ~ 10.01</dd>
+        <dt>배경</dt><dd>도쿄 긴자의 호텔에서 1년 반 동안 일한 분야입니다.</dd>
         <dt>기술</dt><dd>Java 21, Spring Boot 3.3, MySQL, Gemini, React, TypeScript</dd>
         <dt>저장소</dt><dd><a href="https://github.com/Achan-one/hotel-pms-ai" target="_blank" rel="noopener">백엔드</a>, <a href="https://github.com/Achan-one/hotel-pms-web" target="_blank" rel="noopener">프론트엔드</a></dd>
       </dl>
