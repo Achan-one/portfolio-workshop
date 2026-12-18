@@ -276,10 +276,21 @@ dialog.detail.tabbed .detail-body {
 .ts-block strong { display: block; margin-bottom: 6px; font-size: .78rem; letter-spacing: .04em; color: var(--accent); }
 .ts-block p { margin: 0; font-size: .9rem; line-height: 1.65; }
 .tab-panel > .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0 0 14px; }
-.tab-panel .stat { display: flex; flex-direction: column; justify-content: center; padding: 18px 22px; background: var(--soft); border: 0; border-radius: 10px; }
+.tab-panel .stat { display: flex; flex-direction: column; justify-content: flex-end; padding: 20px 22px; background: var(--soft); border: 0; border-radius: 10px; }
+.tab-panel .stat .stat-ico { margin-bottom: auto; }
+.tab-panel .stat .stat-ico + b { margin-top: 14px; }
 .tab-panel .stat b { font-size: 1.9rem; letter-spacing: -.01em; margin-bottom: 4px; }
 .tab-panel .stat span { font-size: .88rem; }
 .tab-panel > .stats + p { flex: none; margin: 0; color: var(--muted); font-size: .9rem; }
+.stat-ico {
+  display: inline-grid; place-items: center; width: 42px; height: 42px; margin-bottom: 14px;
+  border-radius: 11px; background: var(--accent-soft); color: var(--accent);
+}
+.stat-ico svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.stat-bars { display: grid; gap: 5px; margin-top: 12px; max-width: 220px; }
+.stat-bars i { display: block; height: 6px; border-radius: 3px; }
+.stat-bars .before { background: var(--line); }
+.stat-bars .after { background: var(--accent); }
 
 .detail-icon { flex: none; width: 44px; height: 44px; border-radius: 22%; }
 .detail-icon.padded { width: 52px; height: 52px; margin: -4px; border-radius: 0; }
@@ -324,6 +335,27 @@ dialog.detail.tabbed .detail-body {
 .arch-thumb:hover .arch-zoom { color: var(--fg); border-color: var(--muted); }
 .arch-card:hover { border-color: var(--muted); }
 
+/* 아키텍처 탭: 버튼 바로 그림을 고르고, 그림은 남는 높이에 맞춰 줄어든다 */
+.seg {
+  flex: none; align-self: flex-start; display: inline-flex; flex-wrap: wrap; gap: 4px;
+  padding: 4px; margin: 0 0 12px; background: var(--soft); border-radius: 10px;
+}
+.seg-btn {
+  all: unset; box-sizing: border-box; cursor: pointer; padding: 7px 14px; border-radius: 7px;
+  font-size: .86rem; font-weight: 600; color: var(--muted); white-space: nowrap;
+}
+.seg-btn:hover { color: var(--fg); }
+.seg-btn[aria-selected="true"] { background: var(--bg); color: var(--fg); box-shadow: 0 1px 3px rgba(0, 0, 0, .18); }
+.seg-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.tab-panel.is-arch:not([hidden]) { flex: 1 1 0; min-height: 0; }
+.tab-panel.is-arch > .arch-list { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+.tab-panel.is-arch .arch-card { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+.tab-panel.is-arch .arch-card[hidden] { display: none; }
+.tab-panel.is-arch .arch-thumb { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+.tab-panel.is-arch .arch-img { flex: 1 1 0; min-height: 0; display: flex; }
+.tab-panel.is-arch .arch-img img { flex: 1 1 0; min-width: 0; width: 100%; height: 100%; object-fit: contain; padding: 10px; box-sizing: border-box; }
+.tab-panel.is-arch .arch-cap { flex: none; }
+
 /* 상세설명의 설계 원칙 배너: 남는 높이를 채운다 */
 .motto-banner {
   position: relative; overflow: hidden; flex: 1 1 auto; min-height: 130px; margin: 0 0 16px;
@@ -348,6 +380,10 @@ dialog.detail.tabbed .detail-body {
   background: linear-gradient(to top, rgba(8, 6, 16, .88) 0%, rgba(8, 6, 16, .45) 38%, rgba(8, 6, 16, 0) 70%);
 }
 .motto-banner.has-media > span, .motto-banner.has-media > p { z-index: 1; }
+/* 표지 이미지를 쓰는 카드는 제목 오른쪽에 프로젝트 아이콘을 둔다 (제목+부제 두 줄 높이) */
+.body.has-icon { position: relative; }
+.body.has-icon .card-icon { position: absolute; top: 16px; right: 18px; width: 46px; height: 46px; border-radius: 22%; }
+.body.has-icon h3, .body.has-icon .meta { padding-right: 60px; }
 .thumb-cover { display: block; padding: 0; }
 .thumb-cover img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; border-radius: 0; }
 
@@ -399,12 +435,17 @@ details.ts dd { margin: 0; }
   .tab-panel .stat b { font-size: 1.4rem; }
   .tab-panel > .stats { grid-template-columns: 1fr; }
   .ts-layout { grid-template-columns: 1fr; }
+  .seg { align-self: stretch; }
+  .tab-panel.is-arch .arch-img { align-items: center; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
+  .tab-panel.is-arch .arch-img img { flex: none; width: auto; height: 300px; max-width: none; padding: 8px; }
+  .seg-btn { flex: 1; text-align: center; }
   .tab-panel .points-list li.has-fig, .points-list li.has-fig { grid-template-columns: 1fr; gap: 12px; }
   .pt-fig { justify-self: center; }
   .ts-card { grid-template-columns: 1fr; }
   .motto-banner .motto { font-size: 1.15rem !important; }
   .motto-banner { padding: 18px 20px; }
   .tab-panel .stat { padding: 14px 16px; }
+  .stat-ico { width: 36px; height: 36px; margin-bottom: 8px; }
   .detail-head, .detail-body { padding-left: 18px; padding-right: 18px; }
   figure { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   figure:not(.arch-card) img { min-width: 560px; }
