@@ -1054,9 +1054,10 @@ html[lang="ja"] *, html[lang="ja"] *::before, html[lang="ja"] *::after { word-br
 .lvs-click.c1 { animation-name: lv-s-c1; } .lvs-click.c2 { animation-name: lv-s-c2; }
 
 @media (max-width: 720px) {
-  .motto-banner:has(.lv) { min-height: 320px; }
-  .motto-banner:has(.lvr) { min-height: 360px; }
-  .lv { top: 16px; left: 16px; right: 16px; bottom: auto; width: auto; height: 210px; }
+  /* 모바일: 장면을 문구 바로 위에 붙이고, 둘을 함께 세로 가운데에 둔다 */
+  .motto-banner:has(.lv) { min-height: 0; justify-content: center; padding-top: 16px; }
+  .motto-banner .lv { position: relative !important; inset: auto; flex: none; width: 100%; height: 210px; margin-bottom: 14px; }
+  .motto-banner .lv.lvr { height: 236px; }
   .lvh-rule { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
