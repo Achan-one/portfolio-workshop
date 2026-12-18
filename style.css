@@ -181,8 +181,29 @@ figcaption { margin-top: 6px; color: var(--muted); font-size: .82rem; }
 .points-list li strong { display: block; margin-bottom: 2px; font-size: .94rem; }
 .points-list li span { color: var(--muted); font-size: .9rem; }
 
+/* 버튼 */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px;
+  font-size: .92rem; font-weight: 600; line-height: 1.2; text-decoration: none; color: var(--fg);
+  background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+.btn svg { width: 16px; height: 16px; fill: currentColor; flex: none; }
+.btn:hover { background: var(--soft); border-color: var(--muted); }
+.btn-primary { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.btn-primary:hover { background: var(--fg); border-color: var(--fg); opacity: .88; }
+.hero-links { margin-top: 24px !important; display: flex; flex-wrap: wrap; gap: 10px; }
+.contact-lead { margin: 0 0 16px; color: var(--muted); }
+.contact-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* 주요 기능 카드 */
+.feature-grid { list-style: none; padding: 0 !important; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.feature-grid li { margin: 0; padding: 12px 14px; background: var(--soft); border-radius: 8px; }
+.feature-grid strong { display: block; font-size: .93rem; margin-bottom: 2px; }
+.feature-grid span { font-size: .86rem; color: var(--muted); line-height: 1.6; }
+
 /* 상세 창 탭: 스크립트가 h3 단위로 패널을 만든다 */
-dialog.detail.tabbed { height: min(82vh, 700px); }
+dialog.detail { margin: 6vh auto auto; } /* 위쪽을 고정해 탭을 바꿔도 아래쪽만 늘고 준다 */
 .detail-head.has-tabs { flex-wrap: wrap; padding-bottom: 0; }
 .tabs {
   flex-basis: 100%; display: flex; gap: 2px; margin: 10px -4px 0; overflow-x: auto;
@@ -268,7 +289,7 @@ details.ts dd { margin: 0; }
   .tech { grid-template-columns: 1fr; gap: 0; }
   .tech dd { margin-bottom: 10px; }
 
-  dialog.detail, dialog.detail.tabbed { width: 100%; max-width: 100%; height: 100%; max-height: 100%; border: 0; border-radius: 0; }
+  dialog.detail { width: 100%; max-width: 100%; max-height: 92vh; margin: auto 0 0; border: 0; border-top: 1px solid var(--line); border-radius: 14px 14px 0 0; }
   .detail-head, .detail-body { padding-left: 18px; padding-right: 18px; }
   figure { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   figure:not(.arch-card) img { min-width: 560px; }
@@ -278,6 +299,8 @@ details.ts dd { margin: 0; }
   dialog.lightbox { width: 100%; max-width: 100%; max-height: 100%; border-radius: 0; border-left: 0; border-right: 0; }
   .stat b { font-size: 1.05rem; }
   .lightbox-body::after { content: "좌우로 밀어서 볼 수 있습니다"; display: block; margin-top: 10px; font-size: .8rem; color: var(--muted); position: sticky; left: 0; }
+  .feature-grid { grid-template-columns: 1fr; }
+  .btn { padding: 9px 14px; }
   details.ts dl { grid-template-columns: 1fr; gap: 0; padding-left: 14px; }
   details.ts dd { margin-bottom: 8px; }
 }
