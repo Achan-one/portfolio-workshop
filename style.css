@@ -1283,3 +1283,20 @@ html[lang="ja"] *, html[lang="ja"] *::before, html[lang="ja"] *::after { word-br
   .sh-in.neon { font-size: .6rem; letter-spacing: 0; }
   .sh-bub { padding: 5px 7px; }
 }
+/* 상세설명: 발단 → 아이디어 → 문제와 해결 */
+.dt-story { flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.dt-st { position: relative; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: linear-gradient(160deg, var(--accent-soft), transparent 70%); }
+.dt-st:not(:last-child)::after { content: ""; position: absolute; z-index: 1; right: -11px; top: 18px; width: 8px; height: 8px; border-top: 2px solid var(--accent); border-right: 2px solid var(--accent); transform: rotate(45deg); }
+.detail-body .dt-st p { margin: 0; font-size: .84rem; line-height: 1.6; word-break: keep-all; }
+.detail-body .dt-st .dt-st-h { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; font-size: .78rem; font-weight: 700; letter-spacing: .04em; color: var(--accent); }
+.dt-st-h svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* 사용 흐름을 세로로 날씬하게: 아이콘은 제목 옆, 미리보기는 남는 높이만 */
+.dt-flow li { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); column-gap: 10px; row-gap: 6px; padding: 12px; }
+.dt-flow li > .feat-ico { width: 32px; height: 32px; border-radius: 9px; align-self: center; }
+.dt-flow li > .feat-ico svg { width: 17px; height: 17px; }
+.dt-flow li > strong { align-self: center; }
+.dt-flow li > span:not(.feat-ico):not(.dt-shot) { grid-column: 1 / -1; }
+.dt-flow li > .dt-shot { grid-column: 1 / -1; min-height: 40px; margin-top: 2px; padding: 6px; }
+.dt-flow .feat-ico::after { margin: -22px 0 0 22px; width: 16px; height: 16px; font-size: .62rem; }
+.dt-flow li:not(:last-child)::after { top: 22px; }
+@media (max-width: 720px) { .dt-story { grid-template-columns: 1fr; } .dt-st:not(:last-child)::after { right: auto; left: 22px; top: auto; bottom: -11px; transform: rotate(135deg); } }
