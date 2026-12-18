@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
 
-  <link rel="stylesheet" href="style.css?v=20261218-8">
+  <link rel="stylesheet" href="style.css?v=20261218-9">
 
   <script type="application/ld+json">
   {
@@ -106,7 +106,7 @@
     <div class="grid">
 
       <article class="card">
-        <div class="thumb"><img src="images/cyberpunk-icon.png" alt="" width="96" height="96" decoding="async"></div>
+        <div class="thumb thumb-cover"><img src="images/cyberpunk-title-sm.jpg" alt="CyberPunk 2078 타이틀 화면" width="800" height="457" decoding="async"></div>
         <div class="body">
           <h3><button class="open" type="button" data-dialog="p-cyberpunk">CyberPunk 2078</button></h3>
           <p class="meta">텍스트 어드벤처 서버 · 개인 프로젝트</p>
@@ -217,7 +217,10 @@
       </dl>
 
       <h3>상세설명</h3>
-      <div class="motto-banner theme-cyber">
+      <div class="motto-banner theme-cyber has-media">
+        <video class="banner-media" muted loop playsinline preload="none" poster="images/cyberpunk-title.jpg" aria-label="CyberPunk 2078 타이틀 화면 (Live2D)">
+          <source src="video/cyberpunk-live2d.mp4?v=2" type="video/mp4">
+        </video>
         <span class="motto-label">설계 원칙</span>
         <p class="motto">플레이어는 지금까지의 이야기로 알 수 있는 것만 본다.</p>
       </div>
@@ -646,6 +649,21 @@
           panels.push(panel);
         });
 
+        var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        function syncVideos(i) {
+          panels.forEach(function (panel, j) {
+            panel.querySelectorAll('video').forEach(function (v) {
+              if (j === i && dialog.open && !reduceMotion.matches) {
+                var played = v.play();
+                if (played && played.catch) played.catch(function () {});
+              } else {
+                v.pause();
+              }
+            });
+          });
+        }
+        dialog.addEventListener('close', function () { syncVideos(-1); });
+
         function select(i, focus) {
           tabs.forEach(function (t, j) {
             var on = i === j;
@@ -653,6 +671,7 @@
             t.tabIndex = on ? 0 : -1;
             panels[j].hidden = !on;
           });
+          syncVideos(i);
           if (!dialog.open) return;
           if (focus) tabs[i].focus();
           tabs[i].scrollIntoView({ block: 'nearest', inline: 'nearest' });

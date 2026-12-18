@@ -338,6 +338,19 @@ dialog.detail.tabbed .detail-body {
 .motto-banner > * { position: relative; }
 .motto-label { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
 .motto-banner .motto { margin: 0 !important; font-size: 1.35rem !important; font-weight: 700; line-height: 1.45; color: #fff; }
+/* 배너 배경을 영상(또는 포스터)으로 채운다 */
+.motto-banner.has-media::before { display: none; }
+.motto-banner > video.banner-media {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 32%;
+}
+.motto-banner.has-media::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to top, rgba(8, 6, 16, .88) 0%, rgba(8, 6, 16, .45) 38%, rgba(8, 6, 16, 0) 70%);
+}
+.motto-banner.has-media > span, .motto-banner.has-media > p { z-index: 1; }
+.thumb-cover { display: block; padding: 0; }
+.thumb-cover img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; border-radius: 0; }
+
 .theme-cyber  { background: radial-gradient(120% 140% at 100% 0%, #8a1424 0%, #2a070d 55%, #120306 100%); }
 .theme-hotel  { background: radial-gradient(120% 140% at 100% 0%, #2f7fb8 0%, #163d62 55%, #0c2238 100%); }
 .theme-sulsul { background: radial-gradient(120% 140% at 100% 0%, #4b8df0 0%, #1f55c2 55%, #12317a 100%); }
