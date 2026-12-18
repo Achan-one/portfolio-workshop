@@ -1321,3 +1321,6 @@ body { padding-bottom: env(safe-area-inset-bottom); }
 @media (max-width: 720px) {
   dialog.detail, dialog.detail.tabbed { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
 }
+/* 카드 배너의 객실 칸: 좁아서 타입 코드는 빼고 호수와 투숙객만 */
+.bn-ht .rm small { display: none; }
+.bn-ht .rm b { justify-content: center; }
