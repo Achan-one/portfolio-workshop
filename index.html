@@ -14,6 +14,8 @@
   <meta property="og:locale" content="ko_KR">
   <meta name="twitter:card" content="summary">
 
+  <link rel="stylesheet" href="css/style.css">
+
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon.png">
@@ -242,6 +244,70 @@
   <footer class="wrap foot">
     <p>© <span id="year">2026</span> Achan</p>
   </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.remove('no-js');
+      root.classList.add('js');
+
+      function save(key, value) {
+        try { localStorage.setItem(key, value); } catch (e) { /* 저장 불가 환경은 무시 */ }
+      }
+
+      // 테마 전환: 저장된 값이 없으면 시스템 설정을 따른다.
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+      document.querySelector('.theme-toggle').addEventListener('click', function () {
+        var current = root.dataset.theme || (systemDark.matches ? 'dark' : 'light');
+        var next = current === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = next;
+        save('theme', next);
+      });
+
+      // 프로젝트 필터
+      var filters = document.querySelectorAll('.filter');
+      var cards = document.querySelectorAll('.card');
+      var empty = document.querySelector('.empty');
+
+      filters.forEach(function (button) {
+        button.addEventListener('click', function () {
+          var tag = button.dataset.filter;
+          filters.forEach(function (b) {
+            var active = b === button;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-pressed', String(active));
+          });
+          var shown = 0;
+          cards.forEach(function (card) {
+            var match = tag === 'all' || card.dataset.tags.split(' ').indexOf(tag) !== -1;
+            card.hidden = !match;
+            if (match) {
+              shown += 1;
+              card.classList.add('in');
+            }
+          });
+          empty.hidden = shown > 0;
+        });
+      });
+
+      // 스크롤 등장 효과
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { rootMargin: '0px 0px -8% 0px' });
+        cards.forEach(function (card) { io.observe(card); });
+      } else {
+        cards.forEach(function (card) { card.classList.add('in'); });
+      }
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+  </script>
 
 </body>
 
