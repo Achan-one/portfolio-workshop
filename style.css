@@ -1314,3 +1314,10 @@ html[lang="ja"] *, html[lang="ja"] *::before, html[lang="ja"] *::after { word-br
   .lvh .rm small { display: none; }
   .lvh .rm b { justify-content: center; }
 }
+
+/* 화면 끝까지 그리기(viewport-fit=cover): 아래 버튼 줄과 노치에 내용이 가려지지 않게 안전 여백을 둔다 */
+body { padding-bottom: env(safe-area-inset-bottom); }
+.wrap { padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
+@media (max-width: 720px) {
+  dialog.detail, dialog.detail.tabbed { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
+}
